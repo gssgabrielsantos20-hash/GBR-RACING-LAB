@@ -104,7 +104,8 @@ function setMoreActive(){
  const open=!$('mobileMorePanel').hidden;
  const tab=activeArea();
  const direct=new Set(Array.from(document.querySelectorAll('#mobileNav [data-tab]')).map(b=>b.dataset.tab));
- const active=open||(tab!=='login'&&tab!=='gp-events'&&!direct.has(tab));
+ // F2 17/12/2026: abrir o painel não marca o "Mais" como ativo; ele só destaca quando a tela atual pertence ao "Mais".
+ const active=tab!=='login'&&tab!=='gp-events'&&!direct.has(tab);
  $('mobileMoreBtn').classList.toggle('active',active);
  $('mobileMoreBtn').setAttribute('aria-expanded',String(open));
 }

@@ -1,6 +1,6 @@
 /* GBR Racing Lab 5.5.11B — fiel ao mockup aprovado; sem mudar regras do jogo.
    Racing Sans One (Google Fonts/OFL 1.1) não é a fonte proprietária oficial da F1. */
-#dashboard{--t-cyan:#05dcd1;--t-cyan-strong:#00f1e3;--t-stroke:#244c5a;--t-text:#eef8ff;--t-surface:#071923;font-size:12px}
+#dashboard{--t-cyan:var(--gt-acc, #05dcd1);--t-cyan-strong:var(--gt-acc, #00f1e3);--t-stroke:var(--gt-line, #244c5a);--t-text:var(--gt-text, #eef8ff);--t-surface:var(--gt-s1, #071923);font-size:12px}
 #dashboard .telemetry-hero{border-radius:0;border:0;border-bottom:1px solid #184957;min-height:318px;padding:37px 32px;display:flex;align-items:center;background-color:#06131e;background-image:linear-gradient(90deg,#06121b 0%,rgba(6,18,27,.99) 14%,rgba(6,18,27,.89) 34%,rgba(6,18,27,.55) 46%,rgba(6,18,27,.01) 65%),url('assets/telemetry/hero-sidecar.webp');background-repeat:no-repeat;background-size:100% 100%,cover;background-position:center,right center;box-shadow:none}
 #dashboard .telemetry-hero:before{height:0}
 #dashboard .telemetry-hero .hero-copy{max-width:62%;min-width:380px}

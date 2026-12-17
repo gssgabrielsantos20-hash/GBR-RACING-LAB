@@ -160,8 +160,12 @@ async function shareSummary(text){
  const el=$('gbrpw-share-text');if(el){el.hidden=false;el.value=text;el.focus();el.select()}
 }
 function downloadICS(){const today=localDay(),list=events().filter(e=>e.ends>=today);if(!list.length){alert('Nenhum evento futuro cadastrado no momento.');return}const data=datesToICS(list);const blob=new Blob([data],{type:'text/calendar;charset=utf-8'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='GBR_F1_Clash_Proximos_Eventos.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),10000)}
+let bound=false;
+// F1 (17/12/2026): init() é chamado de novo a cada abertura da aba (app.js tab()). Redesenha sempre;
+// os eventos só são registrados na primeira vez, para não duplicar cliques/downloads.
 function init(){if(!$('gbr-pit-wall'))return;
  auditRender();eventOptions();planRender();compareOptions();historyRender();radarRender();
+ if(bound)return;bound=true;
  $('gbrpw-event')?.addEventListener('change',e=>{selected.event=e.target.value;trackOptions();planRender()});
  $('gbrpw-category')?.addEventListener('change',e=>{selected.category=e.target.value;planRender()});
  $('gbrpw-track')?.addEventListener('change',e=>{selected.track=e.target.value;planRender()});

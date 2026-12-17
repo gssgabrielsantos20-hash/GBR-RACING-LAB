@@ -320,7 +320,7 @@ function syncRoute(){
  $('gbrNavEvents')?.classList.toggle('active',section==='events');
  $('gbrMobileMoreEvents')?.classList.toggle('active',section==='events');
 }
-function changeView(target){section=target==='events'?'events':'library';syncRoute();if(section==='events')render();}
+function changeView(target){section=target==='events'?'events':'library';syncRoute();if(section==='events')render();if(typeof window!=='undefined')window.scrollTo?.(0,0);}
 function eventCardHtml(e){return `<button type="button" class="gp-event-choice ${e.id===selectedEventId?'selected':''}" data-gp-select="${esc(e.id)}" aria-pressed="${String(e.id===selectedEventId)}"><img src="${esc(e.image)}" alt="Imagem divulgada do evento ${esc(e.label)}" loading="lazy"><span class="gp-event-choice-title"><b>${esc(e.label)}</b><small>${dateShort(e.starts)} a ${dateShort(e.ends)} · ${esc(eventStatus(e))}</small></span></button>`}
 function eventCardsHtml(){
  const live=EVENTS.filter(e=>eventStatus(e)!=='Encerrado'),past=EVENTS.filter(e=>eventStatus(e)==='Encerrado');
@@ -558,7 +558,7 @@ function makeNav(){const trackSection=$('event');if(!trackSection)return;
  switcher.querySelectorAll('button').forEach(button=>button.onclick=()=>changeView(button.dataset.gpView));
  const navButton=document.querySelector('#nav button[data-tab="event"]');
  if(navButton){const sub=document.createElement('button');sub.type='button';sub.id='gbrNavEvents';sub.className='gp-sidebar-sub';sub.innerHTML='<span aria-hidden="true">↳</span> Eventos de GP';navButton.after(sub);sub.onclick=openEvents;navButton.addEventListener('click',()=>changeView('library'))}
- const more=$('mobileMorePanel');if(more){const btn=document.createElement('button');btn.type='button';btn.id='gbrMobileMoreEvents';btn.className='gp-more-entry';btn.innerHTML='<span aria-hidden="true">🏆</span><b>Eventos de GP</b><small>GPs, bônus e setup por classe</small><i>›</i>';more.querySelector('[data-go="builder"]')?.before(btn);btn.onclick=openEvents}
+ const more=$('mobileMorePanel');if(more){const btn=document.createElement('button');btn.type='button';btn.id='gbrMobileMoreEvents';btn.className='gp-more-entry';btn.innerHTML='<span aria-hidden="true"><img class="gbr-menu-icon-img" src="assets/gbr-brand/icons/eventos-gp.svg" data-gbr-theme-icon="eventos-gp" alt="" aria-hidden="true" decoding="async"></span><b>Eventos de GP</b><small>GPs, bônus e setup por classe</small><i>›</i>';more.querySelector('[data-go="builder"]')?.before(btn);btn.onclick=openEvents}
  document.querySelectorAll('#mobileNav button[data-tab="event"]').forEach(btn=>btn.addEventListener('click',()=>changeView('library')));
  // Não interferir em demais tabs, contas, Supabase ou manutenção das pistas.
  syncRoute();render();

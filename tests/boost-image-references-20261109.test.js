@@ -10,11 +10,13 @@ const read=name=>fs.readFileSync(path.join(root,name),'utf8');
 test('catálogo visual lista os 65 nomes da planilha e mantém o motor com 11 boosts',()=>{
  const ctx={window:{}};vm.createContext(ctx);vm.runInContext(read('gbr-boost-catalog.js'),ctx);
  const C=ctx.window.GBRBoostCatalog;
- assert.equal(C.visualItems.length,65);
+ assert.equal(C.visualItems.length,73); // 71 + Livewire Lite e Peru (capturas do jogo, 11/12)
  const refManifest=JSON.parse(read('docs/references/boost-imagens-externas-pendentes-20261105.json'));
- assert.deepEqual(JSON.parse(JSON.stringify(C.visualItems.map(x=>x.name))),refManifest.workbookBoostNames);
- assert.equal(new Set(C.visualItems.map(x=>x.id)).size,65);
- assert.equal(new Set(C.visualItems.map(x=>x.name)).size,65);
+ assert.deepEqual(JSON.parse(JSON.stringify(C.visualItems.filter(x=>!x.outsideWorkbook).map(x=>x.name))),refManifest.workbookBoostNames);
+ assert.deepEqual(JSON.parse(JSON.stringify(C.visualItems.filter(x=>x.outsideWorkbook&&!x.gameCapture).map(x=>x.name))),refManifest.allclashExtraNames);
+ assert.deepEqual(JSON.parse(JSON.stringify(C.visualItems.filter(x=>x.gameCapture).map(x=>x.name))),refManifest.gameCaptureNames);
+ assert.equal(new Set(C.visualItems.map(x=>x.id)).size,73);
+ assert.equal(new Set(C.visualItems.map(x=>x.name)).size,73);
  assert.equal(C.items.length,11,'não ampliar nem alterar o motor de recomendação');
  assert.equal(new Set(C.items.map(x=>x.id)).size,11);
  assert.equal(C.getVisual('warrior').name,'Warrior');
@@ -22,8 +24,8 @@ test('catálogo visual lista os 65 nomes da planilha e mantém o motor com 11 bo
  assert.equal(C.getVisual('__proto__'),null);
  const withImage=C.visualItems.filter(x=>x.imageReferenceUrl);
  const withoutImage=C.visualItems.filter(x=>!x.imageReferenceUrl);
- assert.equal(withImage.length,50);
- assert.equal(withoutImage.length,15);
+ assert.equal(withImage.length,58); // 50 + Crown, Ghoulfuel + 6 fora da planilha (01/12)
+ assert.equal(withoutImage.length,15); // sem link AllClash; Livewire, Livewire Lite e Heartbreaker usam captura do jogo
  for(const item of withImage){
   const u=new URL(item.imageReferenceUrl);
   assert.equal(u.protocol,'https:');assert.equal(u.hostname,'www.allclash.com');

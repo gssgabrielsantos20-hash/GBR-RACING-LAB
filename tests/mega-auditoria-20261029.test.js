@@ -6,13 +6,13 @@ const state={};const ctx={window:{},URL,console,localStorage:{getItem:key=>state
 for(const n of ['legendary-drivers.js','catalog.js','special-editions.js','card-art.js'])vm.runInContext(read(n),ctx,{filename:n});
 const ref=ctx.window.F1Reference,art=ctx.window.GBRCardArt,legends=ctx.window.GBRLegendaryDrivers;
 assert.equal(Object.keys(ref.parts).length,53);
-assert.equal(Object.keys(ref.drivers).length,111);
+assert.equal(Object.keys(ref.drivers).length,115);
 assert.equal(legends.all.length,23);assert.equal(legends.lookup('R. Barrichello').name,'Rubens Barrichello');
 assert.equal(legends.lookup('Barrichello').name,'Rubens Barrichello');
-const editions=Object.values(ref.drivers).filter(d=>d.rarity==='Special');assert.equal(editions.length,22);
+const editions=Object.values(ref.drivers).filter(d=>d.rarity==='Special');assert.equal(editions.length,26);
 assert.equal(editions.filter(d=>ctx.window.GBRSpecialEditions.groupOf(d)==='paddock').length,8);
 assert.equal(editions.filter(d=>ctx.window.GBRSpecialEditions.groupOf(d)==='paddock-turbo').length,8);
-assert.equal(editions.filter(d=>ctx.window.GBRSpecialEditions.groupOf(d)==='green').length,6);
+assert.equal(editions.filter(d=>ctx.window.GBRSpecialEditions.groupOf(d)==='green').length,10);
 const unique=new Set();let partMissing=0,driverMissing=0;
 for(const [name,p] of Object.entries(ref.parts)){
  const key=name.normalize('NFD').toLowerCase().replace(/[^a-z0-9]/g,'')+'|'+p.rarity;
@@ -32,6 +32,9 @@ for(const driver of ['Verstappen','Leclerc','Lawson','Hadjar','Piastri','Sainz']
  const item={name:driver,rarity:'Special',editionLabel:'Edições Especiais'};
  assert.match(art.getSource(item,'drivers').url,/f1clash-driver-[a-z]+-signature-stars\.jpg$/);
 }
+// Lindblad Signature (30/11/2026): arte local recortada do cartaz oficial do GP de Abu Dhabi.
+assert.equal(art.getSource({name:'Hulkenberg',rarity:'Special',editionLabel:'Edições Especiais'},'drivers').url,'assets/cards/hulkenberg-signature-2026.webp');
+assert.equal(art.getSource({name:'Lindblad',rarity:'Special',editionLabel:'Edições Especiais'},'drivers').url,'assets/cards/lindblad-signature-2026.webp');
 for(const name of ['Andretti','Mansell','Fittipaldi','Brabham','Fangio'])assert.equal(art.getSource({name,rarity:'Legendary'},'drivers').origin,'reference');
 // Imagem cadastrada pelo jogador mantém precedência sobre links públicos.
 const fav={name:'Fangio',rarity:'Legendary',editionLabel:''};

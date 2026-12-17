@@ -19,6 +19,6 @@ vm.runInContext(read('boosts-plus.js'),ctx);const panel=ids.gbrBoostPanel;assert
 for(const forbidden of ['data-boost-id','type="number"','estoque informado','unidade(s) para um piloto','Paradas previstas','quantidade positiva'])assert.equal(panel.innerHTML.includes(forbidden),false,'UI não deve conter: '+forbidden);
 assert.match(panel.innerHTML,/academy\.example\.test\/butterfly\.webp|Sem foto/);
 assert(!JSON.stringify(window.F1App.getGarage()).includes('boost'));
-const html=read('index.html');assert(html.includes('gbr-boost-catalog.js?v=20261110boostcatalog3'));assert(html.includes('boosts-plus.js?v=20261110boosttrack1'));assert(html.includes('boosts-plus.css?v=20261110boostcatalog2'));
+const html=read('index.html');assert(/gbr-boost-catalog\.js\?v=[0-9a-f]{8}"/.test(html));assert(/boosts-plus\.js\?v=[0-9a-f]{8}"/.test(html));assert(/boosts-plus\.css\?v=[0-9a-f]{8}"/.test(html));
 assert(!read('cloud.js').includes('gbr-boost-catalog'));
 console.log('PASS BOOSTS: recomendação contextual por circuito, sem quantidade/estoque/paradas, sem persistência e com fallback visual.');

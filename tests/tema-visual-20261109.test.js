@@ -11,8 +11,8 @@ test('settings provide accessible dark and light choices to all screens',()=>{
  const html=read('index.html');
  assert.match(html,/name="gbrTheme" value="dark"/);
  assert.match(html,/name="gbrTheme" value="light"/);
- assert.match(html,/gbr-visual-20261109\.css\?v=20261109visual1/);
- assert.match(html,/gbr-theme\.js\?v=20261109visual1/);
+ assert.match(html,/gbr-visual-20261109\.css\?v=[0-9a-f]{8}"/);
+ assert.match(html,/gbr-theme\.js\?v=[0-9a-f]{8}"/);
  assert.doesNotMatch(html,/escuro fixo|O tema claro está temporariamente suspenso|Aparência escura fixa/);
  const library=read('auditoria-imagens.html');
  assert.match(library,/name="gbrTheme" value="dark"/);

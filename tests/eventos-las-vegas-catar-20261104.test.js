@@ -21,7 +21,7 @@ for(const e of [vegas,qatar]){
  assert.equal(e.partBoosts.length,3);
  assert.equal(e.driverBoosts.length,2);
  assert(fs.statSync(path.join(root,e.image)).size>30000);
- if(e.id==='las-vegas-grand-prix-2026'){assert.equal(e.stageRounds.qualifying.length,4);assert.equal(e.stageRounds.opening.length,8);assert.equal(e.stageRounds.final.length,8);}else{assert(!e.stageRounds&&!e.rounds,'Ordem desconhecida não foi criada');}
+ assert.equal(e.stageRounds.qualifying.length,4);assert.equal(e.stageRounds.opening.length,8);assert.equal(e.stageRounds.final.length,8);
  for(const tier of ['junior','competidor','contendor','campeao']){
   const t=e.sponsor[tier];assert(t);
   for(const stage of ['qualifying','opening','final']){assert(t[stage]);assert(t.stageRequirements[stage]);}
@@ -33,7 +33,11 @@ assert.equal(vegas.eventBoost,'Glamour');assert.equal(vegas.allowLegendary,false
 assert.equal(qatar.eventBoost,'Turquia');assert.equal(qatar.allowLegendary,true);assert.equal(qatar.allowSpecial,true);
 assert.equal(vegas.sponsor.junior.stageRequirements.final,'Hadjar comum Nv. 1');
 assert.equal(vegas.sponsor.contendor.stageRequirements.final,'Hadjar Escolhas do Paddock Standard Nv. 4');
-assert.equal(qatar.sponsor.campeao.final,'6 pontos de corrida por entrada exibida');
+assert.equal(qatar.sponsor.campeao.final,'+6 pontos de corrida');
+assert.equal(qatar.sponsor.junior.stageRequirements.final,'Stratos Nv. 4');
+assert.equal(qatar.sponsor.contendor.stageRequirements.final,'Barrichello lendário Nv. 3');
+assert.equal(qatar.stageRounds.qualifying.map(r=>r.track).join(','),'lusail,sakhir,silverstone,mexico');
+assert.equal(qatar.stageRounds.final.find(r=>r.track==='silverstone').rain,100);
 assert.equal(qatar.tracks[0],'lusail');
 const d=(name,rarity,editionLabel='')=>({name,rarity,editionLabel,owned:true,level:3,series:8,speed:100,overtaking:60});
 assert(api.isFeaturedDriver(d('Carlos Sainz','Epic'),vegas));
@@ -46,9 +50,10 @@ assert(!api.isFeaturedDriver(d('Carlos Sainz','Legendary'),vegas));
 assert(api.isFeaturedDriver(d('Michael Schumacher','Legendary'),qatar));
 assert(!api.isFeaturedDriver(d('Rubens Barrichello','Common'),qatar));
 assert(api.isFeaturedPart({name:'Stratos'},qatar));
-const input=d('Carlos Sainz','Epic');const boosted=api.boostedDriver(input,vegas,true);
+const vegasAberto=Object.assign({},vegas,{starts:'2000-01-01',ends:'2099-12-31'}); // independe da data de execução
+const input=d('Carlos Sainz','Epic');const boosted=api.boostedDriver(input,vegasAberto,true);
 assert.equal(boosted.overtaking,66);assert.equal(input.overtaking,60,'Dados da garagem não alterados');
-const noFeatured=api.boostedDriver(d('Carlos Sainz','Special','Escolhas do Paddock'),vegas,true);
+const noFeatured=api.boostedDriver(d('Carlos Sainz','Special','Escolhas do Paddock'),vegasAberto,true);
 assert.equal(noFeatured.overtaking,60);
 assert(!vegas.description.toLowerCase().includes('azzaw'));assert(!qatar.description.toLowerCase().includes('azzaw'));
 console.log('PASS: Vegas/Catar dados, 7 pistas, imagens, 8 tabelas de premiação, raridades e bônus isolado sem mutação.');

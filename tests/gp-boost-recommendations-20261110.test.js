@@ -10,5 +10,5 @@ assert(ui.includes('Sem cadastro de quantidade ou disponibilidade.'));
 assert(!ui.includes('inventário'));
 assert(engine.includes('Não exige inventário nem cadastro de quantidade.'));
 assert(html.indexOf('gbr-boost-catalog.js')<html.indexOf('gbr-pre-gp-ui.js'));
-assert(html.includes('gbr-pre-gp-ui.js?v=20261110gpboosts1'));
+assert(/gbr-pre-gp-ui\.js\?v=[0-9a-f]{8}"/.test(html));
 console.log('GP boost recommendations: OK');

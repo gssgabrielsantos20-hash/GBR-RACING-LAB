@@ -25,11 +25,11 @@ assert.equal(edition.groupOf({rarity:'Epic',editionLabel:'Edições Especiais'})
 assert.equal(edition.equivalentEdition('Signature Collection','Edições Especiais'),true);
 assert.equal(edition.equivalentEdition('Escolhas do Paddock','Escolhas do Paddock: Turbo'),false);
 const special=Object.values(ref.drivers).filter(x=>x.rarity==='Special');
-assert.equal(special.length,22);
+assert.equal(special.length,26);
 assert.equal(special.filter(x=>edition.groupOf(x)==='paddock').length,8);
 assert.equal(special.filter(x=>edition.groupOf(x)==='paddock-turbo').length,8);
-assert.equal(special.filter(x=>edition.groupOf(x)==='green').length,6,'six green cards evidenced by game print');
-assert.deepEqual(Array.from(special.filter(x=>edition.groupOf(x)==='green'),x=>x.name).sort(),['Hadjar','Lawson','Leclerc','Piastri','Sainz','Verstappen']);
+assert.equal(special.filter(x=>edition.groupOf(x)==='green').length,10,'ten green cards: six from game print + Lindblad, Hulkenberg, Russell and Norris (official posters)');
+assert.deepEqual(Array.from(special.filter(x=>edition.groupOf(x)==='green'),x=>x.name).sort(),['Hadjar','Hulkenberg','Lawson','Leclerc','Lindblad','Norris','Piastri','Russell','Sainz','Verstappen']);
 assert.equal(Object.values(ref.drivers).filter(x=>x.rarity==='Legendary').length,23);
 assert.equal(edition.register(ref),0);
 assert.equal(Object.values(ref.drivers).filter(x=>x.name==='Rubens Barrichello'&&x.rarity==='Legendary').length,1);
@@ -43,7 +43,7 @@ for(const name of partNames){
 const pre=load('app.js').split('let currentSetup=null;')[0];vm.runInContext(pre+'\nwindow.__test={emptyGarage,migrateGaragem};',sandbox);
 const fresh=sandbox.window.__test.emptyGarage();
 assert.equal(new Set(fresh.drivers.map(x=>x.id)).size,fresh.drivers.length);
-assert.equal(fresh.drivers.filter(x=>x.rarity==='Special').length,22);
+assert.equal(fresh.drivers.filter(x=>x.rarity==='Special').length,26);
 const old={parts:[{id:'s12',name:'Adrenaline',rarity:'Epic',series:12,level:4,owned:true,speed:50,corner:22,power:18,qualifying:25,pit:0.33}],drivers:[{id:'green',name:'Leclerc',rarity:'Special',editionLabel:'Signature Collection',level:4,series:12,owned:true,overtaking:77},{id:'turbo',name:'Bearman',rarity:'Special',editionLabel:'Escolhas do Paddock: Turbo',level:2,owned:true,overtaking:49}],deletedCards:{parts:[],drivers:[]},schemaVersion:7};
 const newData=sandbox.window.__test.migrateGaragem(old);
 assert.equal(newData.parts.find(p=>p.id==='s12').speed,50,'never overwrite entered S12 levels');
@@ -69,7 +69,6 @@ const index=load('index.html');for(const group of edition.collections)assert(ind
 assert(index.includes('gbrS12ReferenceNotice'));
 const editor=load('garage-plus.js');assert(editor.includes('if(levelWasChanged&&ref?.introduced'), 'S12 invalidates stale stats when level changes');
 assert(load('events-gp.js').includes('mexico-grand-prix-2026'));
-assert(load('notices.js').includes('seis pilotos identificados'));
 assert(load('card-art.js').includes("groupOf?.(item)==='green'"));
 assert(load('auditoria-imagens.html').includes('special-editions.js?v=20261029mega1'));
 assert(load('auditoria-imagens.js').includes('editionLabel:v.editionLabel||')); 

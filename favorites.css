@@ -6,16 +6,16 @@
 .fav-head-actions .btn:disabled{opacity:.48;cursor:not-allowed}
 .fav-note{font-size:11px;color:#aebdc0;line-height:1.5;margin:13px 0}
 .fav-feedback{min-height:20px;color:#60dfc7;font-size:12px}
-.fav-grid{display:grid;gap:14px}.fav-record{border:1px solid #2e4c4b;background:linear-gradient(155deg,#172127,#12171e);border-radius:13px;padding:20px;overflow:hidden}
-.fav-record-top{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap}
-.fav-record h3{font:800 26px 'Barlow Condensed',sans-serif;color:#eef8f8;margin:6px 0}.fav-record small{color:#95a9ac;font-size:11px}
-.fav-record-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.fav-record-actions .btn{font-size:10px;padding:9px 11px;white-space:nowrap}
+.fav-grid{display:grid;gap:14px}
+
+
+
 .fav-delete{border:1px solid #78505b;border-radius:7px;background:transparent;color:#ffabb0;padding:7px 12px;cursor:pointer;font-size:20px}
 .fav-delete:hover{background:#57262d}
 .fav-detail{border-top:1px solid #314348;margin-top:15px;padding-top:15px}.fav-detail[hidden]{display:none}
 .fav-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.fav-metrics>div{border:1px solid #32474b;background:#0d1d22;border-radius:9px;padding:12px}
 .fav-metrics small{display:block;font-size:10px}.fav-metrics strong{font:800 29px 'Barlow Condensed',sans-serif;color:#f4fffc}
-.fav-pit{font-size:11px;color:#a5b9b9;margin:10px 0}.fav-record-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.fav-pit{font-size:11px;color:#a5b9b9;margin:10px 0}
 .fav-item{display:flex;align-items:center;gap:10px;min-width:0;padding:10px;border:1px solid #2c3c43;background:#102026;border-radius:9px}
 .fav-item-label{font-size:9px;text-transform:uppercase;color:#59d3c1;min-width:77px;max-width:95px}.fav-card-thumb{flex-shrink:0}.fav-item-text{min-width:0}.fav-item-text b{display:block;font-size:12px;overflow-wrap:anywhere}.fav-item-text small{display:block;margin-top:5px}
 .fav-memo{background:#162b2c;border-radius:9px;padding:12px;color:#d0e6e1;font-size:12px;overflow-wrap:anywhere}
@@ -29,8 +29,8 @@
 .fav-field input:focus,.fav-field select:focus,.fav-field textarea:focus{outline:2px solid #00d2be;outline-offset:1px}
 .fav-field textarea{resize:vertical}.fav-block-title{margin:17px 0 12px;padding-bottom:9px;border-bottom:1px solid #2f4c4b;font-weight:800;color:#17dbc7;font-size:12px;letter-spacing:1px}.fav-block-title small{font-weight:400;letter-spacing:0;color:#9eb9b7;margin-left:6px}
 .fav-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}.fav-error{font-size:12px;color:#ffb1ac}
-@media(max-width:900px){.fav-record-items{grid-template-columns:1fr}.fav-item-label{min-width:70px}}
-@media(max-width:600px){.fav-head-actions{align-items:stretch;width:100%}.fav-head-actions .btn{width:100%}.fav-record{padding:13px}.fav-record-actions{width:100%;justify-content:flex-start}.fav-record-actions .btn{flex:1}.fav-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fav-form-meta,.fav-fields{grid-template-columns:1fr}.fav-editor{padding:13px}.fav-item{gap:8px}.fav-item-text b{font-size:11px}}
+@media(max-width:900px){.fav-item-label{min-width:70px}}
+@media(max-width:600px){.fav-head-actions{align-items:stretch;width:100%}.fav-head-actions .btn{width:100%}.fav-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.fav-form-meta,.fav-fields{grid-template-columns:1fr}.fav-editor{padding:13px}.fav-item{gap:8px}.fav-item-text b{font-size:11px}}
 
 
 /* 5.5.8 — vitrine de favoritos dentro da garagem */

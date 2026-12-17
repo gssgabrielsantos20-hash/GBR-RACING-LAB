@@ -5,7 +5,7 @@
 (()=>{'use strict';
  const names=Object.freeze(['Piastri','Bortoleto','Gasly','Bearman','Colapinto','Antonelli','Hadjar','Lindblad']);
  // Print próprio IMG_9794(3).jpeg: seis cartas assinadas de fundo verde.
- const greenNames=Object.freeze(['Verstappen','Leclerc','Lawson','Hadjar','Piastri','Sainz']);
+ const greenNames=Object.freeze(['Verstappen','Leclerc','Lawson','Hadjar','Piastri','Sainz','Lindblad','Hulkenberg','Russell','Norris']); // Lindblad: cartaz oficial do GP de Abu Dhabi (30/11/2026); Hulkenberg: cartaz oficial do The Duelists 2 (01/12/2026); Russell e Norris: cartazes do Santa’s Forge e do Ano-Novo (08/12/2026)
  const variants=Object.freeze([
   Object.freeze({id:'paddock-standard',label:'Escolhas do Paddock',official:'Standard'}),
   Object.freeze({id:'paddock-turbo',label:'Escolhas do Paddock: Turbo',official:'Turbo Charged'})

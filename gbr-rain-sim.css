@@ -1,0 +1,16 @@
+/* GBR — Simulador de chuva por trechos (Pit Wall). Reaproveita classes gbrpw-*; aqui só o que é novo. */
+.gbrrs-seg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:8px 0}
+.gbrrs-seg label{display:flex;flex-direction:column;gap:5px;font-size:.8rem;min-width:0}
+.gbrrs-seg input{width:100%;min-width:0;max-width:100%;padding:10px 12px;border-radius:9px;border:1px solid rgba(155,185,207,.29);background:#162535;color:#f7fafc;font:inherit}
+.gbrrs-del{font-size:.75rem!important;white-space:nowrap}
+.gbrrs-life{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gbrrs-strip{display:flex;flex-wrap:wrap;gap:4px;margin:12px 0;max-width:100%}
+.gbrrs-lap{display:inline-flex;align-items:center;justify-content:center;min-width:28px;height:28px;border-radius:6px;font-size:.72rem;font-weight:700;border:1px solid rgba(144,171,194,.3)}
+.gbrrs-lap.dry{background:rgba(228,181,90,.16);color:#f3d28f}
+.gbrrs-lap.wet{background:rgba(80,150,240,.28);color:#bcd8ff;border-color:rgba(110,170,250,.6)}
+.gbrrs-pit{margin:10px 0;overflow-wrap:anywhere}
+.gbrrs .gbrpw-warning p{margin:4px 0}
+html[data-theme="light"] .gbrrs-seg input{background:#fff;color:#14202b;border-color:rgba(40,60,80,.3)}
+html[data-theme="light"] .gbrrs-lap.dry{background:#fbefd3;color:#7a5410}
+html[data-theme="light"] .gbrrs-lap.wet{background:#dbe9ff;color:#1d4f9a}
+@media(max-width:520px){.gbrrs-life{grid-template-columns:1fr 1fr}.gbrrs-seg{grid-template-columns:1fr 1fr}.gbrrs-del{grid-column:1/-1}}

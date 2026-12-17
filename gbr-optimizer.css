@@ -1,0 +1,34 @@
+/* GBR Racing Lab — Otimizador pelo inventário e backup da garagem (16/12/2026). Mobile primeiro. */
+.gbr-opt{margin:0 0 16px;border:1px solid #2f6762;border-radius:13px;background:linear-gradient(115deg,#0f2a2e,#161f28 72%);min-width:0}
+.gbr-opt>summary{display:flex;align-items:center;gap:12px;padding:14px 16px;cursor:pointer;list-style:none;min-height:44px}
+.gbr-opt>summary::-webkit-details-marker{display:none}
+.gbr-opt>summary>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}
+.gbr-opt>summary strong{font:900 20px/1.1 'Barlow Condensed',Impact,sans-serif;color:#e7f8f5}
+.gbr-opt>summary small{font-size:11px;line-height:1.45;color:#a6c1bd}
+.gbr-opt-chip{flex:none;padding:4px 8px;border-radius:7px;background:#0b4943;color:#bffcf3;font-size:10px;font-weight:900;letter-spacing:.08em}
+.gbr-opt-body{padding:0 16px 16px;min-width:0}
+.gbr-opt-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end;margin-bottom:12px}
+.gbr-opt-controls .field{min-width:0}.gbr-opt-controls select{width:100%;min-height:44px;font-size:16px}
+.gbr-opt-controls .btn{min-height:44px;width:100%}
+.gbr-opt-meta,.gbr-opt-note{font-size:11px;line-height:1.5;color:#a6c1bd;margin:6px 0 10px}
+.gbr-opt-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:12px}
+.gbr-opt-card{min-width:0;border:1px solid #31474e;border-radius:12px;background:#121a22;padding:12px;display:flex;flex-direction:column;gap:9px}
+.gbr-opt-card.is-q{border-color:#5d5a2f}.gbr-opt-pair{border-color:#2f6b58}
+.gbr-opt-card header{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}
+.gbr-opt-card h4{margin:0;font:800 17px/1.15 'Barlow Condensed',Impact,sans-serif;color:#f1fbfa;grid-column:1;overflow-wrap:anywhere}
+.gbr-opt-tag{grid-column:1;font-size:9px;font-weight:900;letter-spacing:.1em;color:#8fd8cc}
+.gbr-opt-score{grid-column:2;grid-row:1/3;font:900 22px/1 'Barlow Condensed',Impact,sans-serif;color:#0af4db}
+.gbr-opt-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.gbr-opt-stats span{display:flex;flex-direction:column;align-items:center;padding:5px 2px;border-radius:7px;background:#18252d;min-width:0}
+.gbr-opt-stats small{font-size:9px;color:#9fb6b6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.gbr-opt-stats b{font-size:14px;color:#eefcfa}
+.gbr-opt-parts,.gbr-opt-drivers{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.gbr-opt-parts li{display:grid;grid-template-columns:minmax(0,92px) minmax(0,1fr);gap:0 8px;font-size:12px;line-height:1.35;border-top:1px solid #222f36;padding-top:5px;min-width:0}
+.gbr-opt-parts small{grid-row:1/3;color:#8aa4a5;font-size:10px;overflow-wrap:anywhere}
+.gbr-opt-parts b{color:#eaf6f4;overflow-wrap:anywhere}.gbr-opt-parts em,.gbr-opt-drivers em{font-style:normal;color:#9fb6b6;font-size:11px}
+.gbr-opt-drivers li{display:flex;gap:9px;align-items:flex-start;min-width:0}.gbr-opt-drivers li>div{display:flex;flex-direction:column;min-width:0}
+.gbr-opt-drivers b{color:#eaf6f4;overflow-wrap:anywhere}.gbr-opt-drivers small{font-size:11px;color:#a6c1bd}
+.gbr-opt-num{flex:none;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#0b4943;color:#bffcf3;font-weight:900;font-size:12px}
+.gbr-opt-warn{margin:0;padding:8px 10px;border-radius:8px;background:#3b2f24;color:#f1c996;font-size:12px;line-height:1.45}
+.gbr-opt-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}.gbr-opt-actions .btn{flex:1 1 140px;min-height:40px;font-size:11px}
+@media(max-width:420px){.gbr-opt>summary{padding:12px}.gbr-opt-body{padding:0 12px 12px}.gbr-opt-parts li{grid-template-columns:minmax(0,78px) minmax(0,1fr)}}

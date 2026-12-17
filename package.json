@@ -6,7 +6,8 @@
   "scripts": {
     "test": "node tests/run-all.mjs",
     "worker:check": "node tools/sincronizar-worker.mjs --check",
-    "worker:sync": "node tools/sincronizar-worker.mjs --write"
+    "worker:sync": "node tools/sincronizar-worker.mjs --write",
+    "entrega": "node tools/entrega.mjs"
   },
   "engines": { "node": ">=20" }
 }

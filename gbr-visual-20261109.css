@@ -117,8 +117,8 @@ html[data-theme="light"] #dashboard :is(.stats-dashboard .stat,.telemetry-panel,
   background:linear-gradient(147deg,#fff,#eaf5ff)!important;border-color:#b8d3e5!important;color:#142c44!important;
 }
 html[data-theme="light"] #dashboard .stats-dashboard .stat :is(b,small,.telemetry-stat-icon,.telemetry-stat-detail){color:#142c44!important}
-html[data-theme="light"] #dashboard :is(.telemetry-panel-heading h2,.telemetry-shortcut-copy strong,.telemetry-event-main h3,.telemetry-team-name){color:#122b45!important}
-html[data-theme="light"] #dashboard :is(.telemetry-shortcut-copy small,.telemetry-event-main p,.telemetry-team-count){color:#466478!important}
+
+
 html[data-theme] #dashboard .telemetry-team-card[data-color]{border-top:3px solid var(--team-color,#18bfbf)!important}
 html[data-theme] .stat:after{background:linear-gradient(#39dad6,transparent 65%)!important}
 

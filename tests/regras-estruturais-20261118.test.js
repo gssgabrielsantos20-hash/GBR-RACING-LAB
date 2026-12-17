@@ -27,12 +27,13 @@ for(const image of new Set([...events.matchAll(/image:'([^']+)'/g)].map(m=>m[1])
 // 3. Eventos: início <= fim e datas ISO.
 for(const m of events.matchAll(/starts:'(\d{4}-\d{2}-\d{2})',ends:'(\d{4}-\d{2}-\d{2})'/g))assert(m[1]<=m[2],'Evento com fim antes do início: '+m[0]);
 
-// 4. Rotações: toda janela tem início <= fim e a vigente tem data de término.
+// 4. Rotações: períodos em ROTATION_PERIODS com início <= fim, ordenados e sem sobreposição; clima nunca inventado.
 const intel=read('gbr-intelligence.js');
-for(const k of ['LEGACY_ROTATION','PREVIOUS_ROTATION','ROTATION']){
- const s=intel.match(new RegExp('const '+k+"_START='(\\d{4}-\\d{2}-\\d{2})'"))[1],e=intel.match(new RegExp('const '+k+"_END='(\\d{4}-\\d{2}-\\d{2})'"))[1];
- assert(s<=e,k+': fim antes do início');
-}
+{const vm=require('node:vm');const c={window:{},document:{readyState:'loading',addEventListener(){},getElementById(){return null}},console,Date,URL};vm.createContext(c);vm.runInContext(intel,c);
+ const periods=c.window.GBRIntelligence.periods;assert(periods&&periods.length,'ROTATION_PERIODS ausente');
+ periods.forEach((p,i)=>{assert(p.start<=p.end,'Período com fim antes do início: '+p.start);if(i)assert(periods[i-1].end<p.start,'Períodos sobrepostos: '+p.start);
+  for(const v of Object.values(p.rotations))for(const r of v.rotation)assert.equal(r.weather,null,'Clima inventado em '+r.name);});
+ assert.equal(c.window.GBRIntelligence.rotationAt('2099-01-01'),null,'Fora dos períodos não pode haver rotação vigente');}
 
 // 4b. SDK do Supabase: toda fonte é <script> HTTPS com SRI sha256/384/512 (ADR 0023).
 const loaderSrc=read('supabase-sdk-loader.js');
@@ -61,6 +62,8 @@ assert(/script\.integrity=integrity/.test(loaderSrc),'Loader não aplica o atrib
  const w=ctx.__worker,u='https://example.pages.dev';
  const js=await w.fetch(new Request(u+'/app.js?v=x'));assert.equal(js.headers.get('cache-control'),'no-cache');
  const tag=js.headers.get('etag');assert(tag,'ETag ausente');
+ const hashed=await w.fetch(new Request(u+'/app.js?v='+tag.slice(1,9)));assert.equal(hashed.headers.get('cache-control'),'public, max-age=31536000, immutable','?v= igual ao hash deve ter cache longo');
+ { const html=require('node:fs').readFileSync(require('node:path').join(__dirname,'..','index.html'),'utf8');const crypto=require('node:crypto');for(const m of html.matchAll(/(?:src|href)="([^"?#:]+)\?v=([^"#]*)"/g)){const f=require('node:path').join(__dirname,'..',m[1]);if(!require('node:fs').existsSync(f))continue;assert.equal(m[2],crypto.createHash('sha256').update(require('node:fs').readFileSync(f)).digest('hex').slice(0,8),'?v= desatualizado: '+m[1]+' (rode tools/sincronizar-worker.mjs --write)');} }
  const again=await w.fetch(new Request(u+'/app.js',{headers:{'if-none-match':tag}}));assert.equal(again.status,304);assert.equal((await again.arrayBuffer()).byteLength,0);
  assert.equal(again.headers.get('x-content-type-options'),'nosniff');
  assert.equal((await w.fetch(new Request(u+'/'))).headers.get('cache-control'),'no-cache');

@@ -17,6 +17,7 @@
 //   node tools/sincronizar-worker.mjs --check   # só verifica; sai com código 1 se divergir
 //   node tools/sincronizar-worker.mjs --write   # regrava _worker.js com os arquivos locais
 //   node tools/sincronizar-worker.mjs --write --add=assets/js/vendor/supabase.js:application/javascript
+//   node tools/sincronizar-worker.mjs --write --remove=assets/antigo.png   # retira rota publicada (ADR 0030)
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -33,6 +34,23 @@ const match = source.match(literal);
 if (!match) {
   console.error('ERRO: literal `compressed` não encontrado em _worker.js. Nada foi alterado.');
   process.exit(2);
+}
+
+// ?v= automático (ADR 0030): em --write, cada ?v= do index.html que aponta para um arquivo local
+// passa a ser os 8 primeiros hex do SHA-256 do arquivo. O Worker só dá cache longo quando ?v= bate com o conteúdo.
+if (mode === 'write') {
+  const indexPath = path.join(root, 'index.html');
+  const html = fs.readFileSync(indexPath, 'utf8');
+  let changedV = 0;
+  const next = html.replace(/((?:src|href)=")([^"?#]+)\?v=[^"#]*"/g, (all, attr, rel) => {
+    const file = path.join(root, rel.replace(/^\/+/, ''));
+    if (/^https?:/.test(rel) || !fs.existsSync(file)) return all;
+    const v = crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 8);
+    const out = attr + rel + '?v=' + v + '"';
+    if (out !== all) changedV++;
+    return out;
+  });
+  if (next !== html) { fs.writeFileSync(indexPath, next); console.log('  ?v= recalculado em ' + changedV + ' referência(s) do index.html'); }
 }
 
 const map = JSON.parse(zlib.gunzipSync(Buffer.from(match[1].replace(/\s+/g, ''), 'base64')).toString('utf8'));
@@ -57,6 +75,19 @@ for (const arg of process.argv.filter(a => a.startsWith('--add='))) {
   console.log('  NOVA ROTA ' + route + ' (' + type + ')');
 }
 
+// Retirada EXPLÍCITA de rota (ADR 0030): --remove=caminho. Só com --write; a rota precisa existir.
+// O index.html e o service worker nunca são retirados por esta opção.
+const removed = [];
+for (const arg of process.argv.filter(a => a.startsWith('--remove='))) {
+  const route = '/' + arg.slice('--remove='.length).replace(/^\/+/, '');
+  if (mode !== 'write') { console.error('ERRO: --remove exige --write'); process.exit(2); }
+  if (['/', '/index.html', '/sw.js', '/manifest.webmanifest'].includes(route)) { console.error('ERRO: rota essencial não pode ser retirada: ' + route); process.exit(2); }
+  if (!map[route]) { console.error('ERRO: rota inexistente no Worker: ' + route); process.exit(2); }
+  delete map[route];
+  removed.push(route);
+  console.log('  ROTA RETIRADA ' + route);
+}
+
 const routes = Object.keys(map);
 const divergent = [];
 const missing = [];
@@ -77,10 +108,10 @@ if (missing.length) {
   process.exit(2);
 }
 if (mode === 'check') process.exit(divergent.length ? 1 : 0);
-if (!divergent.length && !added.length) { console.log('Nada a sincronizar.'); process.exit(0); }
+if (!divergent.length && !added.length && !removed.length) { console.log('Nada a sincronizar.'); process.exit(0); }
 
 for (const { route, local } of divergent) map[route] = { ...map[route], b: local.toString('base64') };
 const packed = zlib.gzipSync(Buffer.from(JSON.stringify(map), 'utf8'), { level: 9 }).toString('base64');
 const output = source.replace(literal, () => 'const compressed = `' + packed + '`;');
 fs.writeFileSync(workerPath, output);
-console.log(`_worker.js regravado: ${divergent.length} rota(s) atualizada(s), ${added.length} nova(s). SHA-256 do Worker: ${sha(Buffer.from(output))}`);
+console.log(`_worker.js regravado: ${divergent.length} rota(s) atualizada(s), ${added.length} nova(s), ${removed.length} retirada(s). SHA-256 do Worker: ${sha(Buffer.from(output))}`);

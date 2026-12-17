@@ -32,8 +32,8 @@
   $('dashGpBoost').textContent=chosen.eventBoost?'Boost: '+chosen.eventBoost:'Informações do evento';
   const img=$('dashGpImage');
   const image=String(chosen.image||'');
-  // Aceita as extensões usadas em events-gp.js (Las Vegas e Catar são .webp); caminho continua restrito a assets/events/.
-  if(/^assets\/events\/[a-z0-9/-]+\.(png|webp|jpe?g)$/.test(image))img.setAttribute('src',image);
+  // Aceita as extensões usadas em events-gp.js (Las Vegas e Catar são .webp; anunciados usam .svg); caminho continua restrito a assets/events/.
+  if(/^assets\/events\/[a-z0-9/-]+\.(png|webp|jpe?g|svg)$/.test(image))img.setAttribute('src',image);
   img.alt='Arte de '+String(chosen.label||chosen.name||'evento GP');
   for(const id of ['dashGpOpen','dashGpDetails']){$(id).onclick=()=>{go('event');window.GBREvents?.select?.(chosen.id);};}
  }
@@ -103,7 +103,7 @@
    statTemplate('Peças cadastradas',parts,'parts','Na sua garagem'),
    statTemplate('Pilotos cadastrados',drivers,'drivers','Na sua garagem'),
    statTemplate('Setups favoritos',fav,'fav',fav?'Até 8 favoritos':'Crie seu primeiro'),
-   statTemplate('Atalhos do lab',4,'teams','Montador · Duelos · Baús · Setups')
+   statTemplate('Setups no histórico',(garage.saved||[]).length,'teams','Salvos pelo Montador')
   ].join('');
   renderEvent();renderActivity(garage);renderShortcuts();
  }

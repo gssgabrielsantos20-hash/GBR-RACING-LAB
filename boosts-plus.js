@@ -21,13 +21,13 @@ const driverEffects={
 };
 function recommends({track,car,driver,weather}={}){
  const carRec=carEffects[car]||{name:'Equilíbrio do carro',detail:'Considere boosts que melhorem a combinação dos atributos do seu perfil manual.',level:'Perfil personalizado',icon:'◇'};
- const drvRec=driverEffects[driver]||driverEffects.raceStart;
+ const drvRec=driverEffects[driver]||{name:'Foco do piloto não definido',detail:'Escolha uma pista ou confira no jogo o atributo da série antes de escolher o boost do piloto.',level:'A definir',icon:'?'};
  let weatherRec;
  if(weather==='wet')weatherRec={name:'Gerenciamento de pneus',detail:'Em pista molhada, confira um reforço com efeito de gerenciamento de pneus. Aderência na chuva não é uma categoria de efeito separada na lista oficial.',level:'Condição de chuva',icon:'☂'};
  else if(weather==='variable')weatherRec={name:'Gerenciamento de pneus',detail:'No clima variável, confirme as condições e considere o gerenciamento de pneus, sem presumir um efeito oficial de clima variável.',level:'Clima variável',icon:'☁'};
  else if(weather==='dry')weatherRec={name:'Gerenciamento de pneus',detail:'Para stints longos em pista seca informada, avalie menor desgaste e valide a durabilidade.',level:'Pista seca informada',icon:'◉'};
  else weatherRec={name:'Condição meteorológica',detail:'Clima não informado. Confirme no jogo antes de definir compostos e estratégias de pneus.',level:'A confirmar',icon:'?'};
- return [{...carRec,type:'CARRO',key:car||'corner'},{...drvRec,type:'PILOTO',key:driver||'raceStart'},{...weatherRec,type:'ESTRATÉGIA',key:['dry','wet','variable'].includes(weather)?weather:'unknown'}];
+ return [{...carRec,type:'CARRO',key:car||'corner'},{...drvRec,type:'PILOTO',key:driver||'unknown'},{...weatherRec,type:'ESTRATÉGIA',key:['dry','wet','variable'].includes(weather)?weather:'unknown'}];
 }
 // Contexto público e minimizado para uma IA generativa EXTERNA, apenas por cópia voluntária.
 // Nunca inclui garagem, histórico, nome de usuário, credenciais ou informação de outras contas.
@@ -77,10 +77,43 @@ function suggestionsHTML(info){
  }).join(''):'<li>Não há boosts nominais suficientes com atributos publicados para esta combinação. Use as prioridades de efeito acima.</li>';
  return `<section class="gbr-boost-catalog" aria-label="Boosts recomendados para o circuito"><h3>Boosts sugeridos para esta pista</h3><p>Seleção orientativa por foco de carro e piloto definido para o circuito. Não exige cadastro de boosts, quantidade ou disponibilidade.</p><ol>${names}</ol><small>O catálogo nominal é parcial e baseado em referências comunitárias ainda não validadas integralmente no jogo. Boosts com atributos conflitantes são excluídos. A recomendação não altera Qualificação nem garante vantagem.</small><p><a href="auditoria-imagens.html?kind=boosts" aria-label="Abrir imagens de boosts na Biblioteca Visual">Abrir Biblioteca Visual de Boosts</a></p></section>`;
 }
+// ---- Top 10 por atributo (16/12/2026): só valores já publicados em gbr-boost-catalog.js ----
+// Itens com atributo em disputa ficam fora, como em GBRBoostCatalog.rank.
+const FOCUS_CAR=Object.freeze({speed:'speed',corner:'corner',power:'power',qualifying:'speed'});
+const FOCUS_DRIVER=Object.freeze({overtaking:'overtaking',defending:'defending',raceStart:'raceStart',tyreUse:'tyreUse',qualifying:'raceStart'});
+function favoredAttributes(info){return [...new Set([FOCUS_CAR[info?.car],FOCUS_DRIVER[info?.driver]].filter(Boolean))]}
+function usableItems(items){return (Array.isArray(items)?items:[]).filter(item=>item&&!item.disputed&&item.stats&&typeof item.stats==='object')}
+function topByAttribute(items,attr,limit=10){
+ return usableItems(items).filter(item=>Number.isFinite(item.stats[attr])&&item.stats[attr]>0)
+  .sort((a,b)=>b.stats[attr]-a.stats[attr]||String(a.name).localeCompare(String(b.name),'pt-BR')).slice(0,limit);
+}
+// Abas: foco da pista primeiro, depois os atributos favorecidos e o restante (somente os que têm boosts).
+function attributeTabs(items,info,attrs){
+ const keys=Object.keys(attrs||{}).filter(k=>topByAttribute(items,k,1).length);
+ const fav=favoredAttributes(info).filter(k=>keys.includes(k));
+ return [...fav,...keys.filter(k=>!fav.includes(k))];
+}
+window.GBRBoostRanking=Object.freeze({favoredAttributes,topByAttribute,attributeTabs});
+let boostTab='track';
+function statsWithFocus(item,favored,active){
+ const dict=window.GBRBoostCatalog?.attributes||{};
+ return Object.entries(item?.stats||{}).map(([key,val])=>{const label=`${esc(dict[key]||key)} +${esc(val)}`;return favored.includes(key)||key===active?`<mark class="gbr-boost-focus">${label}</mark>`:label}).join(' · ');
+}
+function topTabsHTML(info){
+ const catalog=window.GBRBoostCatalog;if(!catalog?.items)return '';
+ const attrs=catalog.attributes||{},favored=favoredAttributes(info),tabs=attributeTabs(catalog.items,info,attrs);
+ if(boostTab!=='track'&&!tabs.includes(boostTab))boostTab='track';
+ const rows=boostTab==='track'?(catalog.rank?.(info)||[]).slice(0,10).map(r=>catalog.get(r.id)).filter(Boolean):topByAttribute(catalog.items,boostTab,10);
+ const tabBtn=(id,label,isFav)=>`<button type="button" role="tab" class="gbr-boost-tab${isFav?' is-favored':''}" data-boost-tab="${esc(id)}" aria-selected="${boostTab===id}" tabindex="${boostTab===id?0:-1}">${esc(label)}</button>`;
+ const list=rows.length?rows.map((item,i)=>`<li><span class="gbr-boost-rank">${i+1}</span>${boostArt(item,true)}<span class="gbr-boost-top-text"><b>${esc(item.name)}</b><small>${statsWithFocus(item,favored,boostTab==='track'?null:boostTab)}</small></span></li>`).join(''):'<li class="gbr-boost-top-empty">Nenhum boost do catálogo com este atributo publicado.</li>';
+ const focusText=favored.length?favored.map(k=>attrs[k]||k).join(' e '):'foco não definido';
+ return `<section class="gbr-boost-top" aria-label="Top 10 boosts por atributo"><h3>Top 10 por atributo</h3><p>Destaque nos atributos que ${esc(info.track.name)} favorece: <b>${esc(focusText)}</b>. Valores do catálogo comunitário parcial; itens com atributo em disputa ficam fora.</p><div class="gbr-boost-tabs" role="tablist" aria-label="Escolha o atributo">${tabBtn('track','Foco da pista',true)}${tabs.map(k=>tabBtn(k,attrs[k]||k,favored.includes(k))).join('')}</div><ol class="gbr-boost-top-list" role="tabpanel">${list}</ol></section>`;
+}
 function render(){
  const info=context(),host=$('gbrBoostPanel');if(!info||!host)return;
  const entries=recommends(info);
- host.innerHTML=`<div class="gbr-boost-head"><div><div class="kicker">03 / IMPULSOS TÁTICOS</div><h2>Boosts indicados para ${esc(info.track.name)}</h2><p>Recomendações conforme o foco de carro e piloto desta pista${info.weather?' e condição informada':''}. A quantidade que você possui não é considerada.</p></div><span class="pill">SÉRIE ${info.series}</span></div><div class="gbr-boost-grid">${entries.map(card).join('')}</div>${suggestionsHTML(info)}<p class="gbr-boost-note">As prioridades acima indicam tipos de efeito; os nomes abaixo são candidatos do catálogo parcial. Os Boosts não alteram a Qualificação. Confirme os atributos e a disponibilidade diretamente no jogo. <a href="${OFFICIAL_SOURCE}" target="_blank" rel="noopener noreferrer">Fonte: Hutch</a>.</p><div class="gbr-boost-ai-tools"><button type="button" class="btn outline" id="gbrBoostCopyAI">COPIAR CONTEXTO PARA IA GENERATIVA</button><output id="gbrBoostAIStatus" role="status" aria-live="polite">Somente dados públicos da pista. Nada é enviado automaticamente a serviços de IA.</output></div>`;
+ host.innerHTML=`<div class="gbr-boost-head"><div><div class="kicker">03 / IMPULSOS TÁTICOS</div><h2>Boosts indicados para ${esc(info.track.name)}</h2><p>Recomendações conforme o foco de carro e piloto desta pista${info.weather?' e condição informada':''}. A quantidade que você possui não é considerada.</p></div><span class="pill">SÉRIE ${info.series}</span></div><div class="gbr-boost-grid">${entries.map(card).join('')}</div>${suggestionsHTML(info)}${topTabsHTML(info)}<p class="gbr-boost-note">As prioridades acima indicam tipos de efeito; os nomes abaixo são candidatos do catálogo parcial. Os Boosts não alteram a Qualificação. Confirme os atributos e a disponibilidade diretamente no jogo. <a href="${OFFICIAL_SOURCE}" target="_blank" rel="noopener noreferrer">Fonte: Hutch</a>.</p><div class="gbr-boost-ai-tools"><button type="button" class="btn outline" id="gbrBoostCopyAI">COPIAR CONTEXTO PARA IA GENERATIVA</button><output id="gbrBoostAIStatus" role="status" aria-live="polite">Somente dados públicos da pista. Nada é enviado automaticamente a serviços de IA.</output></div>`;
+ host.querySelector?.('.gbr-boost-tabs')?.addEventListener('click',e=>{const b=e.target.closest?.('[data-boost-tab]');if(!b)return;boostTab=b.dataset.boostTab;render();host.querySelector?.(`[data-boost-tab="${CSS.escape(boostTab)}"]`)?.focus?.()});
  const copy=$('gbrBoostCopyAI');
  copy?.addEventListener('click',async()=>{
   const status=$('gbrBoostAIStatus');

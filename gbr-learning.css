@@ -73,3 +73,5 @@
 
 /* R3: correção explícita de estatística suspeita, sem sobrepor colunas no histórico mobile. */
 .rl-correction-actions{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.rl-correct-stat{font-size:.69rem;white-space:normal;line-height:1.2}
+/* 08/12/2026 — celular: os 4 cartões de piloto em uma coluna, sem texto cortado (auditoria M9). */
+@media(max-width:560px){.rl-driver-roster{grid-template-columns:1fr!important}.rl-driver-card .rl-driver-card-fields{grid-template-columns:minmax(0,1fr) 64px!important}}

@@ -1,6 +1,10 @@
 /* GBR Racing Lab 5.3 — referência visual AllClash 2026. Apenas URLs confirmadas, sem cópia de fotos no ZIP. */
 (()=>{
 'use strict';
+// 08/12/2026 (auditoria, otimização 7): o login fazia 3 chamadas iguais a am_i_academy_admin. Esta checagem
+// só decide o que mostrar na tela e fica guardada por 60 s por usuário; toda ação administrativa continua validada no banco (RLS/RPC).
+if(!window.GBRAdminCheck){const memo={key:null,t:0,p:null};window.GBRAdminCheck=async client=>{let uid='';try{uid=(await client.auth.getSession())?.data?.session?.user?.id||''}catch(_){}
+ if(memo.p&&memo.key===uid&&Date.now()-memo.t<60000)return memo.p;memo.key=uid;memo.t=Date.now();memo.p=Promise.resolve(client.rpc('am_i_academy_admin'));return memo.p;};}
 const host='https://www.allclash.com/wp-content/uploads/2026/04/';
 // Imagens de peças confirmadas no índice AllClash S12 (26/10/2026); todas mapeadas por nome e tipo.
 const partUrls={
@@ -34,6 +38,8 @@ const partUrls={
  'Energy Reserve':'battery-energy-reserve','Charge Core':'battery-charge-core','Spare Pack':'battery-spare-pack','Tailwind':'rearwing-tailwind'
 };
 const signatureNames=new Set(['verstappen','leclerc','piastri','sainz','hadjar','lawson']);
+// Arte local recortada do cartaz oficial do GP de Abu Dhabi (enviado pelo usuário em 30/11/2026).
+const localSignature=Object.freeze({lindblad:'assets/cards/lindblad-signature-2026.webp',hulkenberg:'assets/cards/hulkenberg-signature-2026.webp',russell:'assets/cards/russell-signature-2026.webp',norris:'assets/cards/norris-signature-2026.webp'}); // Russell/Norris: cartazes oficiais de 08/12/2026 // Hulkenberg: cartaz oficial do The Duelists 2 (01/12/2026)
 const driverUrls={
  'bortoleto|Special|escolhas do paddock':'driver-bortoleto-paddock-picks',
  'bearman|Special|escolhas do paddock':'driver-bearman-paddock-picks',
@@ -115,8 +121,8 @@ function getSource(item,kind){if(!item)return {url:'',origin:'none'};const key=o
  if(kind==='boosts'){
   const catalogItem=window.GBRBoostCatalog?.get?.(item.id);
   const visual=window.GBRBoostCatalog?.getVisual?.(item.id)||window.GBRBoostCatalog?.getVisual?.(item.name);
-  const localAsset=catalogItem?.localAsset;
-  if(typeof localAsset==='string'&&/^assets\/boosts\/[a-z0-9-]+\.png$/.test(localAsset))return {url:localAsset,origin:'local'};
+  const localAsset=catalogItem?.localAsset||visual?.localAsset;
+  if(typeof localAsset==='string'&&/^assets\/boosts\/[a-z0-9-]+\.(png|webp)$/.test(localAsset))return {url:localAsset,origin:'local'};
   const reference=visual?.imageReferenceUrl;
   if(validUrl(reference)&&isUnlicensedBoostReference(reference,'boosts'))return {url:reference,origin:'reference'};
   return {url:'',origin:'none'};
@@ -128,6 +134,7 @@ function getSource(item,kind){if(!item)return {url:'',origin:'none'};const key=o
  }
  if(kind==='drivers'&&window.GBRSpecialEditions?.groupOf?.(item)==='green'){
   const key=slug(item.name);
+  if(localSignature[key])return {url:localSignature[key],origin:'local'};
   return signatureNames.has(key)?{url:host+'f1clash-driver-'+key+'-signature-stars.jpg',origin:'reference'}:{url:'',origin:'none'};
  }
  if(kind==='parts'){
@@ -172,7 +179,7 @@ function thumb(item,kind,options={}){
  const first=urls[0]||'',other=urls.slice(1);
  const placeholder=kind==='parts'?'◇':'◉';
  const description=origin==='shared'?'Foto compartilhada da academia':origin==='local'?'Foto local deste dispositivo':eventArt?'Foto ilustrativa do evento com imagem de reserva':origin==='reference'?'Imagem externa de referência':'Foto não cadastrada';
- return `<span class="gbr-card-thumb ${first?'has-photo':''}" title="${esc(description)}"><span class="gbr-thumb-placeholder" aria-hidden="true">${placeholder}</span>${first?`<img src="${esc(first)}" data-fallback-urls="${esc(JSON.stringify(other))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(label+' '+item.name)}" onerror="window.GBRCardArt.tryNextImage(this)">`:''}</span>`;
+ return `<span class="gbr-card-thumb ${first?'has-photo':''}" title="${esc(description)}"><span class="gbr-thumb-placeholder" aria-hidden="true">${placeholder}</span>${first?`<img src="${esc(first)}" data-fallback-urls="${esc(JSON.stringify(other))}" loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="${esc(label+' '+item.name)}" data-gbr-fallback="1">`:''}</span>`;
 }
 function fireUpdate(){document.dispatchEvent(new CustomEvent('gbr-card-art-updated',{detail:status()}));if(window.F1App?.refresh){try{window.F1App.refresh()}catch(e){console.warn('Refresh de miniaturas:',e)}}}
 function status(){return {connected:cloud.connected,loaded:cloud.loaded,admin:cloud.admin,error:cloud.error,shared:cloud.rows.size,local:Object.keys(overrides()).length};}
@@ -184,7 +191,7 @@ function saveLocal(item,kind,url){
  const current=overrides(),key=overrideKey(item,kind);current[key]=url;
  localStorage.setItem('gbr_visual_images_v53',JSON.stringify(current));fireUpdate();return {key,url,scope:'this-browser'};
 }
-function disconnect(){cloud.generation++;if(cloud.channel&&cloud.client){cloud.client.removeChannel(cloud.channel).catch(()=>{});}cloud.channel=null;cloud.client=null;cloud.loaded=false;cloud.connected=false;cloud.admin=false;cloud.error='';cloud.rows.clear();if(cloud.poll)clearInterval(cloud.poll);cloud.poll=null;fireUpdate();}
+function disconnect(){cloud.generation++;cloud.realtime=null;if(cloud.channel&&cloud.client){cloud.client.removeChannel(cloud.channel).catch(()=>{});}cloud.channel=null;cloud.client=null;cloud.loaded=false;cloud.connected=false;cloud.admin=false;cloud.error='';cloud.rows.clear();if(cloud.poll)clearInterval(cloud.poll);cloud.poll=null;fireUpdate();}
 async function refreshRemote(silent=false){const client=cloud.client,gen=cloud.generation;if(!client)return status();try{
  const {data,error}=await client.from('gbr_card_images').select('card_key,kind,card_name,rarity,edition_label,image_url,storage_path,updated_at').limit(1500);
  if(error)throw error;if(gen!==cloud.generation)return status();const next=new Map();for(const row of data||[])if(validUrl(row.image_url))next.set(row.card_key,row);
@@ -192,10 +199,11 @@ async function refreshRemote(silent=false){const client=cloud.client,gen=cloud.g
  cloud.rows=next;cloud.loaded=true;cloud.connected=true;cloud.error='';if(changed&&!silent)fireUpdate();return status();
  }catch(e){if(gen!==cloud.generation)return status();cloud.error=e.message||'Falha de leitura';cloud.connected=false;console.warn('Biblioteca visual sem sincronização:',cloud.error);if(!silent)fireUpdate();return status();}}
 async function connect({client,demo=false}={}){disconnect();if(!client||demo)return status();cloud.client=client;const gen=cloud.generation;
- const perm=await client.rpc('am_i_academy_admin');if(gen!==cloud.generation)return status();cloud.admin=!perm.error&&perm.data===true;
+ const perm=await window.GBRAdminCheck(client);if(gen!==cloud.generation)return status();cloud.admin=!perm.error&&perm.data===true;
  await refreshRemote();if(gen!==cloud.generation)return status();
- try{cloud.channel=client.channel('gbr-card-art-v54').on('postgres_changes',{event:'*',schema:'public',table:'gbr_card_images'},()=>{refreshRemote().catch(console.warn)}).subscribe();}catch(e){console.warn('Realtime imagens:',e)}
- cloud.poll=setInterval(()=>{if(document.visibilityState==='visible')refreshRemote(true).then(()=>fireUpdate()).catch(()=>{})},120000);
+ try{cloud.channel=client.channel('gbr-card-art-v54').on('postgres_changes',{event:'*',schema:'public',table:'gbr_card_images'},()=>{refreshRemote().catch(console.warn)}).subscribe(st=>{cloud.realtime=st});}catch(e){console.warn('Realtime imagens:',e)}
+ // Releitura completa só como reserva, quando o canal em tempo real não está ativo.
+ cloud.poll=setInterval(()=>{if(document.visibilityState==='visible'&&cloud.realtime!=='SUBSCRIBED')refreshRemote(true).then(()=>fireUpdate()).catch(()=>{})},120000);
  return status();}
 async function ensureAdmin(){if(!cloud.client||!cloud.admin)throw Error('Entre com uma conta de administrador da academia.');}
 async function saveRemote(item,kind,url,storagePath=null){await ensureAdmin();url=String(url||'').trim();if(!validUrl(url))throw Error('Informe uma URL HTTPS válida.');if(isUnlicensedBoostReference(url,kind))throw Error('Este link AllClash é apenas referência externa e não pode ser publicado como foto de boost sem autorização.');const card_key=overrideKey(item,kind);const {data:{user},error:authError}=await cloud.client.auth.getUser();if(authError||!user)throw Error('Sessão expirada. Entre novamente.');
@@ -224,5 +232,7 @@ async function migrateLocal(items,progress){await ensureAdmin();const legacy=ove
   progress?.({count,skip,failed:failed.length});
  }
  return {count,skip,failed};}
+// CSP sem 'unsafe-inline': fallback de imagem por delegação (evento error não borbulha; usar captura).
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='IMG'&&t.dataset&&t.dataset.gbrFallback)tryNextImage(t)},true);
 window.GBRCardArt=Object.freeze({thumb,tryNextImage,getImage,getSource,getRow,isRemote,overrideKey,overrides,status,connect,disconnect,refreshRemote,saveLocal,saveRemote,deleteRemote,uploadRemote,migrateLocal,isUnlicensedBoostReference,coverage:()=>({parts:Object.keys(partUrls).length,driverVariants:Object.keys(driverUrls).length}),source:'https://www.allclash.com/'});
 })();

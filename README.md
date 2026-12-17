@@ -33,6 +33,14 @@ npm test              # roda a suíte inteira
 
 Arquivo novo servido pelo site entra no Worker de forma explícita:
 `node tools/sincronizar-worker.mjs --write --add=caminho/arquivo.ext:content/type`.
+Arquivo retirado do site sai também de forma explícita: `--remove=caminho/arquivo.ext` (ADR 0030).
+
+Pacote completo de homologação (tema claro, `?v=` automático, Worker, testes, manifest e ZIP; não publica):
+`npm run entrega`.
+
+Imagem nova: `python3 tools/otimizar-imagens.py caminho.png evento|boost|bau|carta` gera o WebP no tamanho certo.
+
+Nova rotação de Duelos: acrescente um período em `ROTATION_PERIODS` (`gbr-intelligence.js`). Fora de qualquer período, o app mostra "sem rotação cadastrada".
 
 ## Regras do projeto
 

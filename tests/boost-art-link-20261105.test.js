@@ -4,9 +4,9 @@ const root=path.resolve(__dirname,'..'),read=n=>fs.readFileSync(path.join(root,n
 const ctx={window:{}};vm.runInNewContext(read('gbr-boost-catalog.js'),ctx);
 const C=ctx.window.GBRBoostCatalog;
 assert.equal(C.items.length,11,'motor de recomendação preservado');
-assert.equal(C.visualItems.length,65,'catálogo visual completo da planilha');
-assert.equal(C.visualItems.filter(x=>x.imageReferenceUrl).length,50);
-assert.equal(C.visualItems.filter(x=>!x.imageReferenceUrl).length,15);
+assert.equal(C.visualItems.length,73,'catálogo visual: 65 da planilha + 6 vistos no AllClash (01/12/2026) + Livewire Lite (captura do jogo, 11/12/2026)');
+assert.equal(C.visualItems.filter(x=>x.imageReferenceUrl).length,58);
+assert.equal(C.visualItems.filter(x=>!x.imageReferenceUrl).length,15); // +Livewire Lite e Peru (captura do jogo, 11/12)
 assert.equal(fs.existsSync(path.join(root,'assets/boosts-original')),false);
 assert(read('boosts-plus.js').includes("GBRCardArt?.getSource?."));
 assert(read('boosts-plus.js').includes("'boosts'"));
@@ -14,7 +14,7 @@ assert(read('boosts-plus.js').includes('Sem foto'));
 assert(read('boosts-plus.js').includes("['shared','local','reference']"));
 assert(read('card-art.js').includes("if(kind==='boosts'){"));
 assert(read('card-art.js').includes("isUnlicensedBoostReference(url,'boosts')"));
-const html=read('index.html');for(const n of ['gbr-boost-catalog.js','boosts-plus.css'])assert(html.includes(n+'?v=20261110boosttrack1'));assert(html.includes('card-art.js?v=20261110boostimages2'));assert(html.includes('boosts-plus.js?v=20261110boosttrack1'));
+const html=read('index.html');for(const n of ['gbr-boost-catalog.js','boosts-plus.css'])assert(new RegExp(n.replace('.','\\.')+'\\?v=[A-Za-z0-9]+').test(html),n+' precisa de parâmetro de versão (cache)');assert(/card\-art\.js\?v=[A-Za-z0-9]+/.test(html));assert(/boosts\-plus\.js\?v=[A-Za-z0-9]+/.test(html));
 const refs=JSON.parse(read('docs/references/boost-imagens-externas-pendentes-20261105.json'));
 assert.equal(refs.candidates.length,64);assert(refs.candidates.every(x=>x.permission==='not_verified'));
 console.log('PASS BOOST ART: 65 itens visuais, 50 URLs de referência localizadas, fallback neutro, fotos próprias compartilhadas prioritárias e sem arte fictícia');

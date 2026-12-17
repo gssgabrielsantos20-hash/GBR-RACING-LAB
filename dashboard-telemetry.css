@@ -51,9 +51,9 @@
 #dashboard .telemetry-team-card:before{content:'';height:3px;width:23px;position:absolute;left:0;top:0;background:var(--team-color,#00e8d8)}
 #dashboard .telemetry-team-head{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;line-height:1.2}
 #dashboard .telemetry-team-number{font:900 italic 22px/1 'Racing Sans One','Inter Display',Impact,sans-serif;color:var(--team-color,#00e8d8)}
-#dashboard .telemetry-team-name{font-size:10px;font-weight:900;letter-spacing:.15px;overflow:hidden;max-width:100%;text-overflow:ellipsis;white-space:nowrap}
+
 #dashboard .telemetry-team-car{height:45px;width:100%;object-fit:cover;object-position:center;mix-blend-mode:lighten;filter:saturate(1.13);border-radius:3px}
-#dashboard .telemetry-team-count{font-size:9px;color:#9cb8c4;position:relative;z-index:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
 
 #dashboard .telemetry-shortcut-card{justify-content:space-between}
 #dashboard .telemetry-shortcut-body{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-width:0;flex:1}
@@ -81,7 +81,7 @@
 /* Reduce excessive headline sizing throughout the rest of the site without changing layouts. */
 #favorites .fav-head h1,#event .tracks-head h1,.page-head h1{font-size:clamp(26px,3vw,38px)!important}
 .gp-panel h3,.gp-section-top h2,.section-heading h2{font-size:clamp(21px,2.2vw,28px)!important}
-.rail-brand strong{font-size:22px!important}.side-feature strong{font-size:22px!important}
+.rail-brand strong{font-size:22px!important}
 @media(max-width:1250px){
  #dashboard .telemetry-dashboard-panels{grid-template-columns:1.1fr .9fr}
  #dashboard .telemetry-activity{grid-column:1/-1;min-height:0}

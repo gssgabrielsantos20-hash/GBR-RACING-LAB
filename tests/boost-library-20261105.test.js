@@ -14,7 +14,7 @@ assert.match(html,/value="boosts">Boosts/);
 assert.match(html,/gbr-boost-catalog\.js\?v=20261110boostimages2/);
 assert.match(html,/auditoria-imagens\.js\?v=20261110boostimages2/);
 assert.match(main,/auditoria-imagens\.html/);
-assert.match(main,/boosts-plus\.js\?v=20261110boosttrack1/);
+assert.match(main,/boosts-plus\.js\?v=[0-9a-f]{8}"/);
 assert.match(read('boosts-plus.js'),/auditoria-imagens\.html\?kind=boosts/);
 assert.match(adminScript,/GBRBoostCatalog\?\.visualItems/);
 assert.doesNotMatch(adminScript,/hasRightForBoost|data-usage-right|Declaro que posso compartilhar/);
@@ -44,8 +44,8 @@ const ctx={window,document,console,URLSearchParams,URL};vm.createContext(ctx);
 vm.runInContext(read('gbr-boost-catalog.js'),ctx,{filename:'gbr-boost-catalog.js'});
 vm.runInContext(adminScript,ctx,{filename:'auditoria-imagens.js'});
 assert.equal(node('kind').value,'boosts');
-assert.equal(node('countAll').textContent,67);
-assert.equal(node('countReference').textContent,49);
+assert.equal(node('countAll').textContent,75); // +Livewire Lite e Peru (11/12)
+assert.equal(node('countReference').textContent,57);
 assert.equal(node('countShared').textContent,1);
 const inventory=node('items').innerHTML;
 for(const item of window.GBRBoostCatalog.visualItems){
@@ -54,7 +54,7 @@ for(const item of window.GBRBoostCatalog.visualItems){
 }
 assert(!inventory.includes('data-upload='),'usuário anônimo não deve ver opção de upload');
 assert(!inventory.includes('boosts-original'));
-assert.equal((inventory.match(/data-card-art/g)||[]).length,50,'50 boosts com referência externa ou foto compartilhada aparecem com imagem');
+assert.equal((inventory.match(/data-card-art/g)||[]).length,58,'58 boosts com referência externa ou foto compartilhada aparecem com imagem');
 assert(inventory.includes('Imagem externa de referência (AllClash)'));
 assert(/img[^>]+src=\"https:\/\/academy\.example\.test\/boosts\/ballast\.webp/.test(inventory));
 assert(!inventory.includes('Ver imagem de referência no AllClash'));

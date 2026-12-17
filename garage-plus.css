@@ -14,7 +14,7 @@ body.gbr-sheet-open{overflow:hidden}
 @media(max-width:820px){.gbr-quick-bar{display:grid;gap:12px;padding:13px}.gbr-bar-buttons{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gbr-bar-buttons .btn{padding:9px 6px;font-size:10px}.gbr-sheet{align-items:end;padding:0}.gbr-sheet-panel{width:100%;max-height:calc(100dvh - env(safe-area-inset-top));border-radius:18px 18px 0 0}.gbr-sheet-body{padding:14px 14px calc(20px + env(safe-area-inset-bottom))}.gbr-form-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gbr-span2{grid-column:span 2}.gbr-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gbr-btnbar{display:grid;grid-template-columns:1fr 1fr}.gbr-btnbar .btn{width:100%}.gbr-original-preview{grid-template-columns:38% 1fr}.gbr-original-preview img{max-height:220px}}
 @media(max-width:390px){.gbr-quick-bar strong{font-size:20px}.gbr-form-grid,.gbr-stat-grid{grid-template-columns:1fr 1fr}.gbr-sheet-head h2{font-size:23px}.gbr-sheet-head{padding:13px}.gbr-original-preview{gap:10px}}
 
-.gbr-edition-inline{font-size:10px;line-height:1.4;color:#00dac7;font-weight:800;margin:3px 0 5px;letter-spacing:.02em}
+
 
 .gbr-row-remove{color:#f1b2b2;border:1px solid #705458;background:#37252a;border-radius:8px;padding:7px 9px;min-height:32px;font-size:11px;white-space:nowrap;cursor:pointer}.gbr-row-remove:hover,.gbr-row-remove:focus-visible{background:#553039}.gbr-duplicate-summary{display:block;color:#a5d8d1;font-size:11px;margin-top:7px}.gbr-existing-hint{color:#83ddcf;font-size:12px;padding:9px 10px;background:#13312e;border-radius:8px;margin:9px 0 14px}.gbr-existing-hint.has-match{color:#f1c996;background:#3b2f24}
 
@@ -28,3 +28,30 @@ body.gbr-sheet-open{overflow:hidden}
 .gbr-s12-note{padding:10px 13px;background:rgba(255,172,64,.08);border:1px solid rgba(255,172,64,.35);border-radius:8px;color:#fce5bc;font-size:.87rem}
 .gbr-s12-known{color:#bcebd4}.gbr-s12-pending{color:#ffd28f;font-weight:700}
 #gbrEditionFilterField[hidden],#gbrS12ReferenceNotice[hidden]{display:none!important}
+/* 08/12/2026 — Garagem no celular: cada carta vira um cartão com rótulos (auditoria A4). Mesmos campos e ids; só o layout muda. */
+@media(max-width:700px){
+#garageTable table,#garageTable tbody,#garageTable tr,#garageTable td{display:block!important;width:auto!important;min-width:0!important}
+#garageTable table{border-collapse:separate!important}
+#garageTable thead{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+#garageTable tbody tr{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 10px;padding:12px;margin:0 0 10px;border:1px solid rgba(127,140,160,.28);border-radius:14px}
+#garageTable td{padding:0!important;border:0!important;text-align:left!important}
+#garageTable td::before{content:attr(data-label);display:block;font-size:10px;letter-spacing:.04em;text-transform:uppercase;opacity:.7;margin-bottom:3px}
+#garageTable td.garage-card-name{grid-column:1/-1;order:-1}
+#garageTable td.garage-card-name::before,#garageTable td[data-label="Possuo"]::before{display:none}
+#garageTable td[data-label="Possuo"]{grid-column:1/-1;order:-2;display:flex!important;align-items:center;gap:8px}
+#garageTable td[data-label="Possuo"]::after{content:"Possuo esta carta";font-size:12px}
+#garageTable td[data-label="Raridade"]{grid-column:1/-1}
+#garageTable td.garage-card-actions{grid-column:1/-1;display:flex!important;gap:8px;justify-content:flex-end}
+#garageTable td.garage-card-actions::before{display:none}
+#garageTable input[type=number],#garageTable select{width:100%!important;min-width:0!important;min-height:40px;font-size:16px}
+#garageTable input[type=checkbox]{width:22px;height:22px}
+#garageTable .gbr-row-edit{display:block;margin-top:6px;min-height:36px}
+.tablewrap:has(#garageTable),#garageTable{overflow:visible!important}
+}
+/* 16/12/2026 — Prévia de importação do backup (garage-plus.js). */
+.gbr-backup-preview{display:grid;gap:12px}.gbr-backup-preview table{width:100%;border-collapse:collapse;font-size:12px}
+.gbr-backup-preview th,.gbr-backup-preview td{padding:6px 4px;border-bottom:1px solid #26363c;text-align:left}
+.gbr-backup-preview td:not(:first-child),.gbr-backup-preview th:not(:first-child){text-align:right}
+.gbr-backup-preview .gbr-backup-warn{padding:9px 10px;border-radius:8px;background:#3b2f24;color:#f1c996;font-size:12px;line-height:1.5}
+.gbr-backup-preview label.gbr-backup-ack{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45}
+.gbr-backup-preview label.gbr-backup-ack input{width:22px;height:22px;flex:none}

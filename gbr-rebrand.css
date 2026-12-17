@@ -71,7 +71,7 @@ body{font-feature-settings:'tnum';-webkit-font-smoothing:antialiased}
 #dashboard .stats-dashboard{gap:13px}
 #dashboard .telemetry-panel{border-radius:16px!important}
 /* Estilos coerentes nos outros cards; não tocar em imagens dos jogadores */
-:where(.fav-record,.gp-event-overview-card,.rl-panel,.gbr-boost-card,.chest-entry,.team-card){border-radius:14px!important}
+
 :where(.rl-panel,.fav-editor,.gp-event-overview-card,.gbr-backup-panel){box-shadow:0 10px 30px rgba(0,13,23,.12)}
 /* Login: texto de confiança simples e ação mais fácil de identificar. */
 .access-gate .auth-card{border-radius:18px!important;box-shadow:0 30px 70px rgba(0,4,11,.35)!important}

@@ -241,16 +241,173 @@ function decorateGarage(){
   if(!id)return;
   const cell=tr.querySelector('td:nth-child(2)');if(!cell||cell.querySelector('.gbr-row-edit'))return;
   // A etiqueta de coleção já é apresentada por renderGarage (app.js). Não duplicá-la.
-  const btn=document.createElement('button');btn.type='button';btn.className='gbr-row-edit';btn.textContent='✎ Editar nome / ficha';btn.setAttribute('aria-label','Editar nome e dados desta carta');
+  const btn=document.createElement('button');btn.type='button';btn.className='gbr-row-edit';btn.textContent='✎ Editar nome / ficha';btn.setAttribute('aria-label','Editar nome e dados de '+(cell.querySelector('b')?.textContent||'esta carta'));
   btn.addEventListener('click',()=>editExisting($('garageType').value,id));cell.append(btn);
  });
  // O seletor principal é preenchido e validado em renderGarage (app.js).
 }
+/* 16/12/2026 — Backup da garagem: exportação com envelope versionado e importação validada.
+   Sem tokens, e-mail ou sessão; limita tamanho/profundidade; bloqueia __proto__/constructor/prototype;
+   mostra prévia do que muda e só grava após confirmação, pelo caminho oficial (F1App.setGarage + scheduleSave). */
+const BACKUP_FORMAT='gbr-racing-lab/garage-backup',BACKUP_SCHEMA=1,BACKUP_MAX_BYTES=2*1024*1024;
+const FORBIDDEN_KEYS=new Set(['__proto__','constructor','prototype']);
+const SENSITIVE_KEY=/token|password|passwd|secret|e-?mail|session|jwt|api_?key|access_?key|refresh|^user_?id$|^auth(?:orization)?$/i;
+const GARAGE_KEYS=['parts','drivers','saved','favoriteSetups','raceAnalyses','gpPodiumObservations','trackPlans','deletedCards','chests','schemaVersion','legacyV2Import'];
+const CARD_FIELDS={
+ parts:{str:['id','category','name','rarity'],num:['level','series','speed','corner','power','qualifying','pit','overtakeMode','progressCurrent','progressMax'],bool:['owned','importedByPrint']},
+ drivers:{str:['id','name','rarity','editionLabel'],num:['level','series','overtaking','defending','qualifying','raceStart','tyreUse','progressCurrent','progressMax'],bool:['owned','importedByPrint']}
+};
+const CARD_RARITIES=new Set(['Common','Rare','Epic','Legendary','Special']);
+const LIMITS={depth:12,array:5000,string:4000,keys:400};
+class BackupError extends Error{}
+function byteLength(text){try{return new TextEncoder().encode(text).length}catch{return String(text).length*3}}
+// Cópia JSON-pura. mode 'export' descarta chaves sensíveis/proibidas; 'import' rejeita as proibidas.
+function cleanTree(value,mode,stats,depth=0,path='raiz'){
+ if(depth>LIMITS.depth)throw new BackupError('Estrutura aninhada demais em '+path+'.');
+ if(value===null||typeof value==='boolean')return value;
+ if(typeof value==='number'){if(!Number.isFinite(value))throw new BackupError('Número inválido em '+path+'.');return value}
+ if(typeof value==='string'){if(value.length>LIMITS.string)throw new BackupError('Texto longo demais em '+path+'.');return value}
+ if(Array.isArray(value)){if(value.length>LIMITS.array)throw new BackupError('Lista grande demais em '+path+'.');return value.map((v,i)=>cleanTree(v,mode,stats,depth+1,path+'['+i+']'))}
+ if(typeof value!=='object')throw new BackupError('Tipo não permitido em '+path+'.');
+ const keys=Object.keys(value);if(keys.length>LIMITS.keys)throw new BackupError('Objeto com chaves demais em '+path+'.');
+ const out={};
+ for(const key of keys){
+  if(FORBIDDEN_KEYS.has(key)){if(mode==='import')throw new BackupError('Chave proibida "'+key+'" em '+path+'. Arquivo recusado.');continue}
+  if(SENSITIVE_KEY.test(key)){stats.sensitive++;continue}
+  out[key]=cleanTree(value[key],mode,stats,depth+1,path+'.'+key);
+ }
+ return out;
+}
+function cleanCard(raw,kind,index,stats){
+ const label=(kind==='parts'?'Peça':'Piloto')+' #'+(index+1);
+ if(!raw||typeof raw!=='object'||Array.isArray(raw))throw new BackupError(label+': formato inválido.');
+ const spec=CARD_FIELDS[kind],out={};
+ for(const key of Object.keys(raw)){
+  if(spec.str.includes(key)){if(raw[key]==null)continue;if(typeof raw[key]!=='string'||raw[key].length>120)throw new BackupError(label+': campo "'+key+'" inválido.');out[key]=raw[key]}
+  else if(spec.num.includes(key)){if(raw[key]==null||raw[key]==='')continue;const v=typeof raw[key]==='string'&&/^\s*-?\d+(?:[.,]\d+)?\s*$/.test(raw[key])?Number(raw[key].replace(',','.')):raw[key];if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>99999)throw new BackupError(label+': "'+key+'" precisa ser número entre 0 e 99999.');out[key]=v}
+  else if(spec.bool.includes(key)){if(typeof raw[key]!=='boolean')throw new BackupError(label+': "'+key+'" precisa ser verdadeiro/falso.');out[key]=raw[key]}
+  else stats.ignoredFields++;
+ }
+ if(!out.id)throw new BackupError(label+': identificador ausente.');
+ if(!out.name||!out.name.trim())throw new BackupError(label+': nome ausente.');
+ if(out.rarity!==undefined&&!CARD_RARITIES.has(out.rarity))throw new BackupError(label+' ('+out.name+'): raridade desconhecida.');
+ if(out.level!==undefined&&(out.level>99||!Number.isInteger(out.level)))throw new BackupError(label+' ('+out.name+'): nível inválido.');
+ if(out.series!==undefined&&(out.series<0||out.series>99))throw new BackupError(label+' ('+out.name+'): série inválida.');
+ if(typeof out.owned!=='boolean')out.owned=false;
+ return out;
+}
+function exportBackup(garage,now=new Date()){
+ const stats={sensitive:0};
+ const data=cleanTree(garage&&typeof garage==='object'?garage:{},'export',stats);
+ return {format:BACKUP_FORMAT,backupSchema:BACKUP_SCHEMA,exportedAt:now.toISOString(),app:'GBR Racing Lab',garageSchemaVersion:Number(data.schemaVersion)||null,garage:data};
+}
+function diffCards(current,incoming,kind){
+ const before=new Map((Array.isArray(current?.[kind])?current[kind]:[]).filter(x=>x&&x.id!=null).map(x=>[String(x.id),x]));
+ const stats=kind==='parts'?CARD_FIELDS.parts.num.filter(k=>!['level','series','progressCurrent','progressMax'].includes(k)):CARD_FIELDS.drivers.num.filter(k=>!['level','series','progressCurrent','progressMax'].includes(k));
+ const r={total:incoming.length,owned:incoming.filter(x=>x.owned).length,ownedBefore:[...before.values()].filter(x=>x.owned).length,added:0,removed:0,levelChanged:0,ownedChanged:0,statsChanged:0};
+ const seen=new Set();
+ for(const card of incoming){const old=before.get(String(card.id));seen.add(String(card.id));
+  if(!old){r.added++;continue}
+  if(Number(old.level||0)!==Number(card.level||0))r.levelChanged++;
+  if(!!old.owned!==!!card.owned)r.ownedChanged++;
+  if(stats.some(k=>Number(old[k]||0)!==Number(card[k]||0)))r.statsChanged++;
+ }
+ r.removed=[...before.keys()].filter(id=>!seen.has(id)).length;
+ return r;
+}
+function parseBackup(text,current){
+ if(typeof text!=='string')return {ok:false,error:'Arquivo ilegível.'};
+ if(byteLength(text)>BACKUP_MAX_BYTES)return {ok:false,error:'Arquivo maior que 2 MB. Importação recusada.'};
+ let raw;try{raw=JSON.parse(text)}catch{return {ok:false,error:'O arquivo não é um JSON válido.'}}
+ try{
+  const stats={sensitive:0,ignoredFields:0};
+  const tree=cleanTree(raw,'import',stats);
+  if(!tree||typeof tree!=='object'||Array.isArray(tree))throw new BackupError('Estrutura principal inválida.');
+  let source=tree,envelope=false;
+  if(tree.format!==undefined||tree.garage!==undefined){
+   if(tree.format!==BACKUP_FORMAT)throw new BackupError('Formato de backup desconhecido.');
+   if(!Number.isInteger(tree.backupSchema)||tree.backupSchema<1||tree.backupSchema>BACKUP_SCHEMA)throw new BackupError('Versão de backup não suportada por esta versão do app.');
+   source=tree.garage;envelope=true;
+   if(!source||typeof source!=='object'||Array.isArray(source))throw new BackupError('Backup sem dados de garagem.');
+  }
+  if(!Array.isArray(source.parts)||!Array.isArray(source.drivers))throw new BackupError('Backup sem listas de peças e pilotos.');
+  const allowed=new Set([...GARAGE_KEYS,...Object.keys(current&&typeof current==='object'?current:{}).filter(k=>!FORBIDDEN_KEYS.has(k)&&!SENSITIVE_KEY.test(k))]);
+  const ignoredKeys=[],garage={};
+  for(const key of Object.keys(source)){if(!allowed.has(key)){ignoredKeys.push(key);continue}garage[key]=source[key]}
+  for(const kind of ['parts','drivers']){
+   garage[kind]=source[kind].map((c,i)=>cleanCard(c,kind,i,stats));
+   const ids=new Set();for(const c of garage[kind]){if(ids.has(String(c.id)))throw new BackupError('Identificador repetido em '+(kind==='parts'?'peças':'pilotos')+': '+c.id+'.');ids.add(String(c.id))}
+  }
+  for(const key of ['saved','favoriteSetups','raceAnalyses','gpPodiumObservations'])if(garage[key]!==undefined&&!Array.isArray(garage[key]))throw new BackupError('"'+key+'" precisa ser uma lista.');
+  for(const key of ['trackPlans','deletedCards','chests'])if(garage[key]!==undefined&&(garage[key]===null||typeof garage[key]!=='object'||Array.isArray(garage[key])))throw new BackupError('"'+key+'" precisa ser um objeto.');
+  if(garage.schemaVersion!==undefined&&!(Number.isInteger(garage.schemaVersion)&&garage.schemaVersion>=0&&garage.schemaVersion<1000))throw new BackupError('schemaVersion inválido.');
+  const count=(g,k)=>Array.isArray(g?.[k])?g[k].length:0;
+  const preview={envelope,exportedAt:envelope&&typeof tree.exportedAt==='string'?tree.exportedAt.slice(0,40):null,
+   parts:diffCards(current,garage.parts,'parts'),drivers:diffCards(current,garage.drivers,'drivers'),
+   lists:['saved','favoriteSetups','raceAnalyses','gpPodiumObservations'].map(k=>({key:k,before:count(current,k),after:count(garage,k)})),
+   ignoredKeys,ignoredFields:stats.ignoredFields,sensitiveRemoved:stats.sensitive};
+  return {ok:true,garage,preview};
+ }catch(e){if(e instanceof BackupError)return {ok:false,error:e.message};return {ok:false,error:'Falha ao validar o backup.'}}
+}
+function downloadBackup(){
+ const garage=window.F1App?.getGarage?.();if(!garage){alertMsg('Garagem indisponível.');return}
+ const doc=exportBackup(garage);const blob=new Blob([JSON.stringify(doc,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='gbr-garagem-backup-'+doc.exportedAt.slice(0,10)+'.json';
+ document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+ alertMsg('Backup exportado (sem dados de login).');
+}
+const LIST_LABEL={saved:'Setups salvos (histórico)',favoriteSetups:'Meus setups (favoritos)',raceAnalyses:'Corridas analisadas',gpPodiumObservations:'Observações de pódio GP'};
+function closeBackup(){document.getElementById('gbrBackupModal')?.remove();if(!view)document.body.classList.remove('gbr-sheet-open')}
+function showImportPreview(result){
+ closeBackup();const p=result.preview;
+ const row=(label,r)=>`<tr><td>${safe(label)}</td><td>${r.total}</td><td>${r.ownedBefore} → ${r.owned}</td><td>${r.levelChanged}</td><td>${r.statsChanged}</td><td>+${r.added} / −${r.removed}</td></tr>`;
+ const warns=[];
+ if(p.parts.removed||p.drivers.removed)warns.push(`${p.parts.removed+p.drivers.removed} carta(s) da garagem atual não existem no arquivo e deixarão de aparecer.`);
+ if(p.ignoredKeys.length)warns.push('Seções desconhecidas ignoradas: '+p.ignoredKeys.slice(0,8).map(safe).join(', ')+(p.ignoredKeys.length>8?'…':'')+'.');
+ if(p.ignoredFields)warns.push(p.ignoredFields+' campo(s) desconhecido(s) em cartas serão ignorados.');
+ if(p.sensitiveRemoved)warns.push(p.sensitiveRemoved+' campo(s) com aparência de credencial foram descartados.');
+ if(!p.envelope)warns.push('Arquivo no formato antigo (sem versão de backup). Confira com atenção.');
+ const modal=document.createElement('div');modal.id='gbrBackupModal';modal.className='gbr-sheet';
+ modal.innerHTML=`<div class="gbr-sheet-back" data-close></div><section class="gbr-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="gbrBackupTitle"><header class="gbr-sheet-head"><div><div class="kicker">MINHA GARAGEM / BACKUP</div><h2 id="gbrBackupTitle">Conferir importação</h2></div><button type="button" class="gbr-x" data-close aria-label="Fechar">×</button></header><div class="gbr-sheet-body"><div class="gbr-backup-preview">
+ <p class="gbr-review-note">${p.exportedAt?'Backup gerado em '+safe(new Date(p.exportedAt).toLocaleString('pt-BR'))+'. ':''}Nada foi alterado ainda. Confira o que muda e confirme para substituir a garagem atual.</p>
+ <div style="overflow-x:auto"><table><thead><tr><th>Cartas</th><th>Total</th><th>Possuo</th><th title="Cartas com nível alterado">Nível</th><th title="Cartas com atributos alterados">Atrib.</th><th title="Novas / saem">+/−</th></tr></thead><tbody>${row('Peças',p.parts)}${row('Pilotos',p.drivers)}</tbody></table></div>
+ <table><thead><tr><th>Outros dados</th><th>Atual</th><th>Arquivo</th></tr></thead><tbody>${p.lists.map(l=>`<tr><td>${safe(LIST_LABEL[l.key]||l.key)}</td><td>${l.before}</td><td>${l.after}</td></tr>`).join('')}</tbody></table>
+ ${warns.map(w=>`<p class="gbr-backup-warn">${w}</p>`).join('')}
+ <label class="gbr-backup-ack"><input type="checkbox" id="gbrBackupAck"> Entendo que a garagem atual será substituída por este arquivo.</label>
+ <div class="gbr-btnbar"><button type="button" class="btn outline" id="gbrBackupSaveFirst">↓ Exportar a atual antes</button><button type="button" class="btn outline" data-close>Cancelar</button><button type="button" class="btn primary" id="gbrBackupConfirm" disabled>Substituir garagem</button></div>
+ </div></div></section>`;
+ document.body.appendChild(modal);document.body.classList.add('gbr-sheet-open');
+ modal.querySelectorAll('[data-close]').forEach(b=>b.onclick=closeBackup);
+ $('gbrBackupAck').onchange=e=>{$('gbrBackupConfirm').disabled=!e.target.checked};
+ $('gbrBackupSaveFirst').onclick=downloadBackup;
+ $('gbrBackupConfirm').onclick=()=>{
+  if(!$('gbrBackupAck').checked)return;
+  if(typeof window.F1App?.setGarage!=='function'){alertMsg('Não foi possível aplicar o backup.');return}
+  window.F1App.setGarage(result.garage);window.F1Session?.scheduleSave?.();closeBackup();
+  alertMsg('Backup importado. Confira o status de sincronização.');
+ };
+ $('gbrBackupAck').focus();
+}
+async function importFromFile(file){
+ if(!file)return;
+ if(file.size>BACKUP_MAX_BYTES){alertMsg('Arquivo maior que 2 MB. Importação recusada.');return}
+ let text;try{text=await file.text()}catch{alertMsg('Não foi possível ler o arquivo.');return}
+ const result=parseBackup(text,window.F1App?.getGarage?.());
+ if(!result.ok){alertMsg('Importação recusada: '+result.error);return}
+ showImportPreview(result);
+}
+function wireBackup(){
+ const exp=$('exportBtn'),input=$('fileImport');
+ // Substitui os manipuladores simples do app.js (mesmos botões/ids) pela versão validada.
+ if(exp)exp.onclick=downloadBackup;
+ if(input)input.onchange=e=>{const f=e.target.files?.[0];e.target.value='';importFromFile(f)};
+}
+window.GBRGarageBackup=Object.freeze({FORMAT:BACKUP_FORMAT,SCHEMA:BACKUP_SCHEMA,MAX_BYTES:BACKUP_MAX_BYTES,exportBackup,parseBackup,download:downloadBackup,importFromFile});
 function bootstrap(){
- decorateGarage();const target=$('garageTable');if(!target)return;
+ wireBackup();decorateGarage();const target=$('garageTable');if(!target)return;
  const observer=new MutationObserver(()=>decorateGarage());observer.observe(target,{childList:true});
  // Alt. de categoria e busca usam a renderização original do app.
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&view&&!busy)closeModal()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('gbrBackupModal'))closeBackup();else if(view&&!busy)closeModal()}});
  window.GBRGaragePlus={parseOCR,loadOCR,openPrint:openModal,openManual,deleteCard,editExisting,editionKey,sameCard,cardKey};
 }
 bootstrap();

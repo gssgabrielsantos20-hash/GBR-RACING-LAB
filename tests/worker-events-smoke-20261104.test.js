@@ -11,7 +11,7 @@ const ctx={Blob,DecompressionStream,Response,Request,URL,atob,Uint8Array};
 vm.createContext(ctx);
 vm.runInContext(code.replace('export default {async fetch(request){','globalThis.__worker={async fetch(request){'),ctx,{filename:'_worker.js'});
 (async()=>{
- for(const file of ['index.html','gbr-boost-catalog.js','boosts-plus.js','boosts-plus.css','auditoria-imagens.html','auditoria-imagens.js','events-gp.js','events-gp.css','assets/events/las-vegas-gp-2026.webp','assets/events/qatar-legendary-2026.webp','assets/events/moustache-madness-2026.png','assets/events/featured/moustache-madness-2026-nigel-mansell.webp','assets/events/featured/moustache-madness-2026-axis-3000.webp','assets/events/featured/moustache-madness-2026-wobble.webp','assets/events/featured/moustache-madness-2026-bounce.webp']){
+ for(const file of ['index.html','gbr-boost-catalog.js','boosts-plus.js','boosts-plus.css','auditoria-imagens.html','auditoria-imagens.js','events-gp.js','events-gp.css','assets/events/las-vegas-gp-2026.webp','assets/events/qatar-legendary-2026.webp','assets/events/moustache-madness-2026.webp','assets/events/featured/moustache-madness-2026-nigel-mansell.webp','assets/events/featured/moustache-madness-2026-axis-3000.webp','assets/events/featured/moustache-madness-2026-wobble.webp','assets/events/featured/moustache-madness-2026-bounce.webp']){
   const resp=await ctx.__worker.fetch(new Request('https://gbr-racing-lab.pages.dev/'+file));
   assert.equal(resp.status,200,file);
   assert.deepEqual(Buffer.from(await resp.arrayBuffer()),fs.readFileSync(path.join(dir,file)),file);

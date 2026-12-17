@@ -53,7 +53,7 @@ body.gbr-help-open{overflow:hidden}
  .hero p{font-size:12px;line-height:1.55;max-width:320px;margin:0}
  .hero .eyebrow{letter-spacing:1.4px;font-size:9px}
  .hero-copy{max-width:100%}
- .hero-circuit{opacity:.14;right:-116px;top:-17px;pointer-events:none}
+ 
  .hero-actions{gap:8px;margin-top:17px}
  .hero-actions .btn{font-size:11px;min-height:43px;padding:9px 12px}
  .section-heading{margin:18px 0 10px;align-items:center}
@@ -72,7 +72,7 @@ body.gbr-help-open{overflow:hidden}
  .stat small{font-size:11px;line-height:1.35;display:block}
  .stats-dashboard{grid-template-columns:repeat(2,minmax(0,1fr))}
  .two,.grid{gap:11px}
- .two.dashboard-two{margin-top:11px!important}
+ 
  .kicker,.tinycaps{font-size:9px;letter-spacing:1.15px}
  .eyebrow{font-size:9px;letter-spacing:1.1px}
  .btn{min-height:44px;font-size:11px;padding:10px 12px;border-radius:8px;white-space:normal}
@@ -224,3 +224,27 @@ body.gbr-help-open{overflow:hidden}
  #dashStats small{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.25;display:block}
  .gbr-ux-login-helper span:not(.gbr-ux-login-dot){color:rgba(225,244,246,.86)!important;font-size:12px!important}
 }
+/* 08/12/2026 — toque: links de texto com área de toque maior sem mudar o layout (auditoria M11). */
+@media(pointer:coarse){main a:not(.btn),.gbrpw-news a{padding-block:8px}}
+/* 08/12/2026 — Apoio por Pix */
+.gbr-support-link{display:inline-flex;align-items:center;gap:6px;margin:6px 0;padding:9px 16px;border:0;border-radius:999px;background:linear-gradient(135deg,#19e0cd,#0aa596);color:#04201d;font-family:inherit;font-weight:800;font-size:13px;line-height:1;letter-spacing:.04em;text-transform:none;cursor:pointer;box-shadow:0 6px 18px rgba(25,224,205,.28)}
+.gbr-support-link:hover,.gbr-support-link:focus-visible{filter:brightness(1.08);outline:2px solid #19e0cd;outline-offset:2px}
+.gbr-support-banner{display:flex;align-items:center;gap:14px;margin:14px 0 6px;padding:14px 16px;border:1px solid rgba(25,224,205,.55);border-radius:14px;background:linear-gradient(120deg,rgba(25,224,205,.16),rgba(25,224,205,.04))}
+.gbr-support-banner-icon{display:grid;place-items:center;flex:0 0 42px;height:42px;border-radius:50%;background:#19e0cd;color:#04201d;font-size:20px}
+.gbr-support-banner div{flex:1;min-width:0}
+.gbr-support-banner b{display:block;font-size:15px;margin-bottom:3px}
+.gbr-support-banner small{display:block;font-size:12.5px;line-height:1.45;opacity:.85}
+.gbr-support-banner .btn{flex:0 0 auto;min-height:42px;padding-inline:18px}
+.gbr-support-actions{gap:8px;flex-wrap:wrap}
+.gbr-support-never{opacity:.8}
+.gbr-support-dialog{border:1px solid rgba(127,140,160,.35);border-radius:16px;padding:0;max-width:min(440px,calc(100vw - 32px));background:var(--panel,#14161b);color:inherit}
+.gbr-support-dialog::backdrop{background:rgba(0,0,0,.6)}
+.gbr-support-card{padding:22px}
+.gbr-support-card h2{margin:6px 0 10px;font-size:24px}
+.gbr-support-card p{line-height:1.55}
+.gbr-support-label{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;margin:16px 0 6px}
+.gbr-support-key{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gbr-support-key code{flex:1 1 220px;padding:10px 12px;border:1px dashed rgba(127,140,160,.5);border-radius:8px;font-size:14px;overflow-wrap:anywhere;user-select:all}
+.gbr-support-key .btn{min-height:42px}
+.gbr-support-feedback{min-height:1.4em;font-size:13px;color:#4fe4ac;margin:8px 0 4px}
+.gbr-support-actions{display:flex;justify-content:flex-end;margin-top:12px}

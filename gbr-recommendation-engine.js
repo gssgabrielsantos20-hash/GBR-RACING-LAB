@@ -91,5 +91,114 @@ function podiumPairs(garage,category,event,summary){
  return {eligible:pairs.every(p=>p.complete),pairs,reason:'Ranking exploratório de atributos de pilotos próprios. Use as peças e bônus do Engenheiro de GP; não é simulação de tempos nem garantia de pódio.'};
 }
 
-window.GBRRecommendations=Object.freeze({CAR,LABEL,evidence,candidates,eligibleFavorite,normalizedWeights,sameSnapshot,podiumPairs});
+// ---- Opções de cálculo (16/12/2026): níveis, filtro de Lendários/Especiais e destaques do evento ----
+// Funções puras; só leem a garagem e as referências do catálogo. Nada aqui grava na garagem.
+const PREFS_KEY='gbr-reco-prefs-v1';
+const PART_STATS=Object.freeze(['speed','corner','power','qualifying','pit']);
+const DRIVER_STATS=Object.freeze(['overtaking','defending','qualifying','raceStart','tyreUse']);
+// Mesmas chaves que events-gp.js (withBonus): o bônus não incide sobre o tempo de pit.
+const FEATURED_PART_KEYS=Object.freeze(['speed','corner','power','qualifying']);
+const PART_CATEGORIES=Object.freeze(['Suspensão','Motor','Asa traseira','Asa dianteira','Freios','Câmbio','Bateria']);
+// Padrão = comportamento anterior: níveis da garagem e sem filtro. O destaque só age com evento em andamento.
+const DEFAULT_PREFS=Object.freeze({levelMode:'garage',excludeSpecial:false,featured:true});
+function sanitizePrefs(p){return {levelMode:p?.levelMode==='max'?'max':'garage',excludeSpecial:p?.excludeSpecial===true,featured:p?.featured!==false}}
+function storageOf(storage){try{return storage!==undefined?storage:globalThis.localStorage}catch{return null}}
+function loadPrefs(storage){try{const raw=storageOf(storage)?.getItem?.(PREFS_KEY);return sanitizePrefs(raw?JSON.parse(raw):DEFAULT_PREFS)}catch{return sanitizePrefs(DEFAULT_PREFS)}}
+function savePrefs(prefs,storage){const clean=sanitizePrefs(prefs);try{storageOf(storage)?.setItem?.(PREFS_KEY,JSON.stringify(clean))}catch{}return clean}
+const localToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+function referenceFor(item,kind,reference){
+ if(!item)return null;
+ const entries=Object.entries((kind==='parts'?reference?.parts:reference?.drivers)||{});
+ for(const [key,ref] of entries){
+  if(!ref||ref.rarity!==item.rarity||normalize(kind==='parts'?key:ref.name)!==normalize(item.name))continue;
+  if(kind==='drivers'){
+   const same=normalize(ref.editionLabel)===normalize(item.editionLabel)||
+    (item.rarity==='Special'&&Boolean(globalThis.window?.GBRSpecialEditions?.equivalentEdition?.(item.editionLabel,ref.editionLabel)));
+   if(!same)continue;
+  }
+  return ref;
+ }
+ return null;
+}
+// Maior nível com os cinco valores verificados. Nunca extrapola níveis ausentes.
+function maxReferenceLevel(ref){
+ let best=null;
+ for(const [lvl,values] of Object.entries(ref?.levels||{})){
+  const level=Number(lvl);
+  if(!Number.isInteger(level)||level<1||!Array.isArray(values)||values.length!==5||values.some(v=>typeof v!=='number'||!Number.isFinite(v)||v<0))continue;
+  if(!best||level>best.level)best={level,values};
+ }
+ return best;
+}
+const isLegendaryOrSpecial=d=>d?.rarity==='Legendary'||d?.rarity==='Special';
+// Candidatos do cálculo. Modo "garage": exatamente o filtro anterior (posse, nível > 0, série).
+// Modo "max": cada carta liberada até a série no maior nível de referência verificado;
+// sem referência, usa a carta própria (se houver). Se a carta própria estiver acima da referência, prevalece.
+function pool(garage,kind,{series=12,levelMode='garage',reference}={}){
+ const S=Number(series)||12,stats=kind==='parts'?PART_STATS:DRIVER_STATS,out=[];
+ for(const item of (Array.isArray(garage?.[kind])?garage[kind]:[])){
+  if(!item)continue;
+  const ownedOk=Boolean(item.owned)&&n(item.level)>0;
+  if(levelMode!=='max'){if(ownedOk&&n(item.series)<=S)out.push(item);continue}
+  const ref=referenceFor(item,kind,reference),top=maxReferenceLevel(ref);
+  if(top&&(!ownedOk||top.level>n(item.level))){
+   const unlock=n(ref.series)>0?n(ref.series):n(item.series);
+   if(unlock<1||unlock>S)continue;
+   const clone={...item,level:top.level,series:unlock,levelSource:'reference-max',garageLevel:n(item.level)};
+   stats.forEach((k,i)=>clone[k]=top.values[i]);
+   out.push(clone);
+  }else if(ownedOk&&n(item.series)<=S)out.push({...item,levelSource:'garage'});
+ }
+ return out;
+}
+function filterDrivers(drivers,{excludeSpecial=false}={}){return (drivers||[]).filter(d=>d&&!(excludeSpecial&&isLegendaryOrSpecial(d)))}
+// Evento vigente com destaques: mesma seleção de app.js garageFeaturedEvent, mas SÓ em andamento
+// (o bônus do jogo só vale durante o evento) e só com featuredPercent numérico explícito.
+function currentFeaturedEvent(events,today=localToday()){
+ const ev=(Array.isArray(events)?events:[]).find(e=>e&&e.rulesConfirmed&&e.starts<=today&&today<=e.ends&&((e.partBoosts||[]).length||(e.driverBoosts||[]).length));
+ if(!ev||ev.featuredPercent===null||ev.featuredPercent===undefined||ev.featuredPercent==='')return null;
+ const percent=Number(ev.featuredPercent);
+ if(!Number.isFinite(percent)||percent<=0||percent>100)return null;
+ return {event:ev,percent,label:String(ev.label||ev.name||'Evento')};
+}
+// Aplica o percentual uma única vez: itens já marcados por GBREvents.boostedPart/Driver
+// (eventFeatured/eventBoostPercentage) ou por esta função (featuredBonus) não recebem de novo.
+function applyFeatured(item,kind,featured,matchers){
+ if(!item||!featured)return item;
+ if(item.featuredBonus>0||item.eventFeatured===true||n(item.eventBoostPercentage)>0)return item;
+ const match=kind==='parts'?matchers?.isFeaturedPart:matchers?.isFeaturedDriver;
+ let ok=false;try{ok=typeof match==='function'&&Boolean(match(item,featured.event))}catch{ok=false}
+ if(!ok)return item;
+ const clone={...item,featuredBonus:featured.percent,featuredEvent:featured.label};
+ for(const k of (kind==='parts'?FEATURED_PART_KEYS:DRIVER_STATS))clone[k]=n(item[k])*(1+featured.percent/100);
+ return clone;
+}
+function scorePart(p,w,pit){const sum=Object.values(w||{}).reduce((a,b)=>a+n(b),0)||1;return ((n(p.speed)*n(w.speed)+n(p.corner)*n(w.corner)+n(p.power)*n(w.power)+n(p.qualifying)*n(w.qualifying))/sum)-(pit==='strong'?30:pit==='soft'?10:0)*n(p.pit)}
+// Mesmo critério de app.js optimize(), porém sobre a lista de candidatos recebida.
+function optimizeParts(parts,weights,series=12,pit='none',scoreFn){
+ const S=Number(series)||12,score=typeof scoreFn==='function'?scoreFn:scorePart;
+ const required=S<=3?PART_CATEGORIES.filter(c=>c!=='Bateria'):[...PART_CATEGORIES];
+ const chosen=required.map(category=>(parts||[]).filter(p=>p&&p.category===category&&n(p.level)>0&&n(p.series)<=S).sort((a,b)=>score(b,weights,pit)-score(a,weights,pit))[0]).filter(Boolean);
+ const totals={speed:0,corner:0,power:0,qualifying:0,pit:0};
+ chosen.forEach(p=>Object.keys(totals).forEach(k=>totals[k]+=n(p[k])));
+ return {chosen,totals,required};
+}
+// Uma pessoa não entra duas vezes na dupla (ex.: Hamilton Raro e Épico no modo nível máximo).
+function driverIdentity(d){return normalize(d?.name).replace(/[^a-z0-9 ]/g,' ').trim().split(/\s+/).pop()||''}
+function distinctTop(sorted,count=2){const out=[],seen=new Set();for(const d of sorted){const id=driverIdentity(d);if(!id||seen.has(id))continue;seen.add(id);out.push(d);if(out.length===count)break}return out}
+// Monta tudo para a tela: candidatos, evento em destaque e se o cálculo difere do padrão anterior.
+function prepare(garage,{series=12,prefs,reference,events,matchers,today}={}){
+ const p=sanitizePrefs(prefs);
+ const featured=p.featured?currentFeaturedEvent(events,today):null;
+ const availableFeatured=currentFeaturedEvent(events,today);
+ const parts=pool(garage,'parts',{series,levelMode:p.levelMode,reference}).map(x=>applyFeatured(x,'parts',featured,matchers));
+ const drivers=filterDrivers(pool(garage,'drivers',{series,levelMode:p.levelMode,reference}),p).map(x=>applyFeatured(x,'drivers',featured,matchers));
+ const boostedParts=parts.filter(x=>x.featuredBonus>0).length,boostedDrivers=drivers.filter(x=>x.featuredBonus>0).length;
+ return {prefs:p,parts,drivers,featured,availableFeatured,boostedParts,boostedDrivers,
+  customParts:p.levelMode==='max'||boostedParts>0,
+  customDrivers:p.levelMode==='max'||p.excludeSpecial||boostedDrivers>0};
+}
+const options=Object.freeze({PREFS_KEY,DEFAULT_PREFS,sanitizePrefs,loadPrefs,savePrefs,referenceFor,maxReferenceLevel,pool,filterDrivers,isLegendaryOrSpecial,currentFeaturedEvent,applyFeatured,scorePart,optimizeParts,driverIdentity,distinctTop,prepare});
+
+window.GBRRecommendations=Object.freeze({CAR,LABEL,evidence,candidates,eligibleFavorite,normalizedWeights,sameSnapshot,podiumPairs,options});
 })();

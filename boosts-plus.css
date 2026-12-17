@@ -14,7 +14,20 @@
 .gbr-boost-suggestion-line>span:last-child{min-width:0;overflow-wrap:anywhere}
 .gbr-boost-art-compact{flex-basis:40px;width:40px;height:40px;border-radius:8px}
 .gbr-boost-art-compact .gbr-boost-art-fallback{font-size:8px;padding:2px}
-.gbr-boost-suggestions ol{list-style-position:outside}
+
 
 
 html[data-theme="light"] .gbr-boost-art{background:linear-gradient(145deg,#e8f5fc,#d9eaf5);border-color:#a7c2d2;color:#29475b}
+/* 16/12/2026 — Top 10 por atributo com destaque do foco da pista. */
+.gbr-boost-top{margin-top:14px;min-width:0}.gbr-boost-top h3{margin:0 0 4px;font-size:15px}.gbr-boost-top>p{margin:0 0 8px;font-size:11px;line-height:1.5;color:#a4c1bc}
+.gbr-boost-tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:thin;max-width:100%}
+.gbr-boost-tab{flex:none;min-height:36px;padding:6px 11px;border-radius:999px;border:1px solid #345550;background:#11201f;color:#c9dfdb;font-size:11px;font-weight:700;cursor:pointer;white-space:nowrap}
+.gbr-boost-tab.is-favored{border-color:#21b5a3}.gbr-boost-tab[aria-selected="true"]{background:#00b8a6;border-color:#00e0c9;color:#04201d}
+.gbr-boost-top-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}
+.gbr-boost-top-list li{display:flex;align-items:center;gap:8px;min-width:0;padding:6px 8px;border:1px solid #2b4544;border-radius:9px;background:rgba(10,24,26,.5)}
+.gbr-boost-rank{flex:0 0 22px;text-align:center;font-weight:900;color:#19ead6;font-size:13px}
+.gbr-boost-top-text{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere}.gbr-boost-top-text b{font-size:13px}.gbr-boost-top-text small{font-size:11px;color:#adc3c1;line-height:1.45}
+.gbr-boost-focus{background:rgba(0,229,212,.16);color:#5ff5e4;border-radius:4px;padding:0 3px}
+.gbr-boost-top-empty{font-size:12px;color:#adc3c1}
+html[data-theme="light"] .gbr-boost-tab{background:#eef6fa;border-color:#a7c2d2;color:#29475b}html[data-theme="light"] .gbr-boost-tab[aria-selected="true"]{background:#007f74;color:#fff}
+html[data-theme="light"] .gbr-boost-top-list li{background:#f4f9fc;border-color:#c5d8e3}html[data-theme="light"] .gbr-boost-focus{background:#d4f4ef;color:#00594f}html[data-theme="light"] .gbr-boost-top-text small{color:#3d5868}

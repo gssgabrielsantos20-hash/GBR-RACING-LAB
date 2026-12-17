@@ -39,6 +39,14 @@ function explain(record,previous=[],reference=null){
   facts.push(`Pneus: ${tyres.totalLaps} voltas; ${tyres.own.map((p,i)=>`piloto ${i+1} ${p.stops.length} parada(s)`).join(', ')}.`);
   const common=tyres.own[0].stops.map(s=>s.lap).filter(l=>tyres.own[1].stops.some(t=>t.lap===l));
   if(common.length)hypotheses.push(`Ambos os seus carros pararam ao final da(s) volta(s) ${common.join(', ')}. Se dividiram o mesmo box, pode ter ocorrido espera; o relatório não comprova fila ou tempo perdido.`);
+  if(common.length){
+   // Pit duplo: sugere defasar 1 volta somente se a durabilidade cadastrada pelo usuário
+   // (garagem trackPlans, mesma chave série:pista do app.js) permitir avaliar os novos stints.
+   const life=window.F1App?.getGarage?.()?.trackPlans?.[`${record.series}:${record.trackId}`]||null;
+   const dp=window.GBRPitEstimate?.doublePit?.(tyres.own[0],tyres.own[1],{totalLaps:tyres.totalLaps,life});
+   if(dp?.suggestion)actions.push(`Pit duplo: na próxima corrida nesta pista, teste o piloto ${dp.suggestion.pilot} parando ao final da volta ${dp.suggestion.to} em vez da ${dp.suggestion.from}; os stints resultantes cabem na durabilidade que você cadastrou. Ganho de tempo não é modelado.`);
+   else actions.push('Pit duplo: planeje paradas em voltas diferentes para os dois pilotos. Cadastre a durabilidade dos pneus desta pista para o app avaliar uma defasagem de 1 volta.');
+  }
   const cmp=window.GBRStrategyReference?.comparePilots?.(tyres,reference)||[];
   if(reference?.status==='revisada'){
    facts.push(`Referência AllClash revisada em ${reference.verifiedAt}: ${cmp.filter(x=>x.same).length}/2 estratégia(s) de pilotos coincidiram integralmente.`);

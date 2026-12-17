@@ -51,10 +51,10 @@ html[data-theme="light"] :is(.gate-copy h1,.gate-metrics b,.auth-card h2){color:
 html[data-theme="light"] :is(.gate-copy p,.auth-card p,.gate-metrics small){color:#4c6674!important}
 html[data-theme="light"] .auth-card{background:#fff!important;border-color:#cbdee5!important;color:#16303c!important}
 html[data-theme="light"] :is(.auth-links button,.field label){color:#006f6b!important}
-html[data-theme="light"] :is(.panel,.stat,.track,.track-part,.track-priority,.track-setup-metrics,.track-metric,.team-card,.team-panel,.info-panel,.side-feature,.gbr-backup-panel,.gbr-sheet-panel,.gbr-build-controls,.gbr-bld-driver,.gbr-part-chips>div,.gbr-saved-row,.gbr-boost-card,.gbr-notice,.rl-panel,.rl-highlights>div,.rl-driver-fieldset,.rl-driver-card,.rl-evidence,.fav-record,.fav-card,.fav-slot,.fav-editor,.fav-setup-card,.gp-panel,.gp-event-choice,.gp-event-status,.gp-circuit,.gp-tier,.gp-track-option,.gp-race-plan,.gp-circuit-index,.chest-entry,.chest-stat,.chest-next,.chest-pattern li,.chest-candidate,.chest-history-row,.telemetry-panel,.telemetry-team-card,.telemetry-shortcut,.telemetry-focus-card,.gbr-learning-panel,.help-dialog,.help-item,.help-step){background:#fff!important;border-color:#cbdde3!important;color:#173744!important;box-shadow:0 5px 22px #1737440c}
-html[data-theme="light"] :is(.panel p,.stat small,.small-note,.muted,.gp-note,.gp-event-choice small,.gp-tier small,.telemetry-panel p,.telemetry-panel small,.help-intro,.help-item p,.help-tip,.rl-panel p,.fav-record p,.fav-record small,.chest-next small,.track-source-note,.track-priority small){color:#49636f!important}
-html[data-theme="light"] :is(.panel h2,.panel h3,.panel h4,.gp-race-plan h3,.gp-race-plan h4,.section-heading h2,.page-head h1,.chest-head h1,.tracks-head h1,.help-dialog h2,.track-part b,.stat b,.rl-panel h2,.fav-record b){color:#173744!important}
-html[data-theme="light"] :is(.field input,.field select,.field textarea,.help-area-select,#helpSearch,.gp-pre-gp-textarea,.track-tyre-inputs input,.rl-panel input,.rl-panel select,.fav-editor input,.fav-editor select,.gbr-part-filters select){background:#fff!important;color:#173744!important;border-color:#99b8c4!important}
+
+
+
+
 html[data-theme="light"] :is(.btn,.small-button,.gp-action,.track-tile,.track-compare-row,.pill,.chest-number-control input){background:#edf5f8!important;border-color:#bcd6df!important;color:#17414d!important}
 html[data-theme="light"] :is(.btn.primary,.primary,.gbr-primary-btn){background:#00b3a7!important;border-color:#008e83!important;color:#042623!important}
 html[data-theme="light"] .help-overlay{background:rgba(232,240,246,.84)!important}
@@ -139,14 +139,11 @@ html[data-theme='dark'] body{background:
 }
 html[data-theme='light'] .hero,
 html[data-theme='light'] .page-head,
-html[data-theme='light'] .featured-panel,
 html[data-theme='light'] .track-spotlight,
 html[data-theme='light'] .help-dialog,
 html[data-theme='light'] .auth-card,
 html[data-theme='light'] .track-map-panel,
 html[data-theme='light'] .telemetry-panel,
-html[data-theme='light'] .team-panel,
-html[data-theme='light'] .side-feature,
 html[data-theme='light'] .panel,
 html[data-theme='light'] .stat,
 html[data-theme='light'] .track-tile,
@@ -216,20 +213,18 @@ html[data-theme='light'] .help-item p,
 html[data-theme='light'] .help-tip,
 html[data-theme='light'] .field label{color:#48666C!important}
 /* brand lockup */
-.gbr-header-brand{display:flex;align-items:center;gap:12px;min-width:0}
-.gbr-header-brand img{height:34px;width:auto;display:block}
-.gbr-header-brand--mobile img{height:28px}
-.gbr-theme-settings-row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.gbr-appearance-card{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border:1px solid var(--stroke);border-radius:18px;background:var(--panel2)}
-.gbr-appearance-options{display:flex;gap:10px;flex-wrap:wrap}
-.gbr-appearance-btn{padding:10px 14px;border-radius:14px;border:1px solid var(--stroke);background:var(--panel);color:var(--text);font-weight:800;letter-spacing:.4px}
-.gbr-appearance-btn.active{background:linear-gradient(180deg,var(--red2),var(--red));color:#092022;border-color:var(--red)}
+
+
+
+
+
+
+
+
 .gbr-menu-icon-img,.gbr-tab-icon-img{width:20px;height:20px;display:inline-block;object-fit:contain;flex:none}
 .gbr-brand-signature{display:flex;align-items:center;gap:10px}
 .gbr-brand-signature img{height:24px;width:auto}
-@media(max-width:820px){
-  .gbr-header-brand{display:none}
-}
+
 
 
 .brand-lockup{display:flex;align-items:center;gap:12px;min-width:0}
@@ -281,8 +276,8 @@ html[data-theme="light"] #dashboard .stats-dashboard .stat small { color:#395c68
 html[data-theme="light"] #dashboard .stats-dashboard .stat .telemetry-stat-detail { color:#426773 !important; }
 html[data-theme="light"] #dashboard .telemetry-panel {background:linear-gradient(160deg,#edf4f5,#e1ecef) !important;border-color:#a1bbc2 !important;}
 html[data-theme="light"] #dashboard :is(.telemetry-panel-heading,.telemetry-event-bottom,.telemetry-activity-row,.telemetry-activity-actions,.telemetry-team-owner) {border-color:#b4cbd1 !important;}
-html[data-theme="light"] #dashboard :is(.telemetry-panel-heading h2,.telemetry-event-main h3,.telemetry-shortcut-copy strong,.telemetry-activity-copy strong,.telemetry-team-name,.telemetry-help summary,.telemetry-event-bottom,.telemetry-team-owner) {color:#102b36 !important;text-shadow:none !important;}
-html[data-theme="light"] #dashboard :is(.telemetry-event-main p,.telemetry-team-count,.telemetry-shortcut-copy small,.telemetry-activity-copy small,.telemetry-event-bottom span,.telemetry-team-owner #dashTeamText) {color:#496773 !important;}
+
+
 html[data-theme="light"] #dashboard :is(.telemetry-overline,.telemetry-panel-heading-text .telemetry-mini-icon,.telemetry-help summary span) {color:#006f68 !important;}
 html[data-theme="light"] #dashboard :is(.telemetry-event-bottom button,button.telemetry-text-button) {color:#006e68 !important;}
 html[data-theme="light"] #dashboard .telemetry-shortcut-card,

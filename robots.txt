@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Disallow: /auditoria-imagens.html
+Sitemap: https://gbr-racing-lab.pages.dev/sitemap.xml

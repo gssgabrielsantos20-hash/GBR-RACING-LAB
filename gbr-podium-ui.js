@@ -84,7 +84,8 @@ function render(){const result=$('gbrpw-podium-report'),history=$('gbrpw-podium-
 function init(){if(initialized||!$('gbrpw-podium-form')||!model())return;initialized=true;
  const todayDate=new Date(),today=[todayDate.getFullYear(),String(todayDate.getMonth()+1).padStart(2,'0'),String(todayDate.getDate()).padStart(2,'0')].join('-');
  const suggested=events().find(e=>e.starts<=today&&e.ends>=today)||events().find(e=>e.starts>today)||events()[0];
- updateSelect('gbrpw-podium-event',events().map(e=>({id:e.id,label:e.name})),suggested?.id);
+ const openEv=events().filter(e=>e.ends>=today).sort((a,b)=>a.starts.localeCompare(b.starts)),closedEv=events().filter(e=>e.ends<today).sort((a,b)=>b.starts.localeCompare(a.starts));
+ updateSelect('gbrpw-podium-event',[...openEv.map(e=>({id:e.id,label:e.name})),...closedEv.map(e=>({id:e.id,label:e.name+' · encerrado'}))],suggested?.id);
  updateSelect('gbrpw-podium-category',categories().map(c=>({id:c.id,label:c.label+' (Série '+c.series+')'})),'campeao');
  updateTracks();$('gbrpw-podium-date').value=today;
  $('gbrpw-podium-event').addEventListener('change',()=>{updateTracks();render()});

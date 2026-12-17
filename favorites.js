@@ -74,13 +74,19 @@ function drawForm(){
 }
 function trackName(record){return tracks().find(t=>t.id===record.trackId)?.name||'Setup livre';}
 function openNew(){if(items().length>=model.MAX)return;window.GBRSetupPrint?.close?.();editing=null;draftCopy=null;mode='new';if(document.querySelector('#nav [data-tab="favorites"]'))window.GBRFavorites?.open?.();$('favEditor')?.replaceChildren();$('favFeedback')&&($('favFeedback').textContent='');render();$('favName')?.focus();}
+// Montador → Meus setups: abre o editor de novo favorito já preenchido; nada é salvo sem o usuário confirmar.
+function openFromBuilder(snap){
+ if(items().length>=model.MAX){if($('favFeedback'))$('favFeedback').textContent='Limite de 8 favoritos atingido. Exclua um para salvar outro.';window.GBRFavorites?.open?.();return false;}
+ window.GBRSetupPrint?.close?.();editing=null;mode='new';
+ draftCopy={name:String(snap?.name||'').slice(0,64),trackId:snap?.trackId||'',notes:'',parts:(snap?.parts||[]).map(p=>({id:p.id,category:p.category})),drivers:(snap?.drivers||[]).filter(Boolean).map(d=>({id:d.id}))};
+ window.GBRFavorites?.open?.();$('favEditor')?.replaceChildren();if($('favFeedback'))$('favFeedback').textContent='Confira as cartas vindas do Montador e toque em Salvar favorito.';render();$('favName')?.focus();return true;
+}
 function openEdit(recordOrId){
  const record=typeof recordOrId==='string'?items().find(x=>x.id===recordOrId):recordOrId;
  if(!record)return;
  selectedId=String(record.id);
  editing=record;draftCopy=null;mode='edit';if(document.querySelector('#nav [data-tab="favorites"]'))window.GBRFavorites?.open?.();$('favEditor')?.replaceChildren();$('favFeedback')&&($('favFeedback').textContent='');render();$('favName')?.focus();
 }
-function cardDetails(c,kind){return `<span class="fav-card-thumb">${window.GBRCardArt?.thumb?.(c,kind)||''}</span><span class="fav-item-text"><b>${esc(c.name||'Carta não identificada')}</b><small>${esc(c.rarity||'')} · Nv. ${val(c.level)} · Série ${val(c.series)}</small></span>`;}
 function toPNGSnap(rec){
  const track=tracks().find(t=>t.id===rec.trackId)||null;
  const parts=rec.parts||[],drivers=(rec.drivers||[]).slice(0,2);
@@ -274,6 +280,6 @@ const previousSet=window.F1App.setGarage;
 window.F1App.setGarage=function(state){window.GBRSetupPrint?.close?.();editing=null;draftCopy=null;mode='list';selectedId='';const result=previousSet.call(this,state);render();$('favFeedback').textContent='';return result;};
 const previousRefresh=window.F1App.refresh;
 window.F1App.refresh=function(){const result=previousRefresh.apply(this,arguments);render();return result;};
-window.GBRFavorites=Object.freeze({render,renderGarageSpotlight,openPrintImporter,open:()=>document.querySelector('#nav [data-tab="favorites"]')?.click(),openNew,openEdit,count:()=>items().length});
+window.GBRFavorites=Object.freeze({render,renderGarageSpotlight,openPrintImporter,openFromBuilder,open:()=>document.querySelector('#nav [data-tab="favorites"]')?.click(),openNew,openEdit,count:()=>items().length});
 render();
 })();

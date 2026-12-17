@@ -892,5 +892,24 @@
       "verified_at": "2026-11-09T17:39:47Z"
     }
   ],
-  "sharedBoostImageCount": 1
+  "sharedBoostImageCount": 1,
+  "allclashExtraNames": [
+    "Livewire Plus",
+    "Glamour",
+    "Nuke Boost",
+    "Mushroom",
+    "Nightmare Fuel",
+    "Tango"
+  ],
+  "recheckedOn": "2026-12-01",
+  "correcoes": [
+    {
+      "data": "2026-12-11",
+      "nota": "Livewire (Sob Tensão) existe junto com Livewire Lite (Sob Tensão Lite) e Livewire Plus (Sob Tensão Plus), conforme captura do jogo enviada pelo responsável. Livewire Lite entra como nome visto no jogo."
+    }
+  ],
+  "gameCaptureNames": [
+    "Peru",
+    "Livewire Lite"
+  ]
 }

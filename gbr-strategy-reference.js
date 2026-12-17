@@ -3,17 +3,13 @@
    Esta versão NÃO informa vigência oficial do evento; aplica limite interno de frescor. */
 (()=>{'use strict';
 const SOURCES=Object.freeze({
- event:'https://www.allclash.com/f1-clash-nightmare-fuel-event-2026-guide-junior-challenger-contender-champion/',
+ event:'',
  series12:'https://www.allclash.com/beat-series-12-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/'
 });
 // Referências de exemplo verificadas em 17/10/2026 no conteúdo aberto da corrida 1 de 8.
 // Uma matriz completa exige nova conferência semanal, sobretudo para eventos.
-const RACES=Object.freeze([
- {id:'nf26-junior-1',mode:'event',eventId:'nightmare-fuel-2026',category:'junior',race:1,trackId:'mexico',context:'seco',laps:9,source:'event',verifiedAt:'2026-10-17',stints:[[['medium',3],['medium',3],['medium',3]],[['soft',2],['medium',3],['hard',4]]]},
- {id:'nf26-challenger-1',mode:'event',eventId:'nightmare-fuel-2026',category:'challenger',race:1,trackId:'mexico',context:'seco',laps:9,source:'event',verifiedAt:'2026-10-17',stints:[[['soft',3],['soft',3],['soft',3]],[['soft',2],['medium',3],['hard',4]]]},
- {id:'nf26-contender-1',mode:'event',eventId:'nightmare-fuel-2026',category:'contender',race:1,trackId:'mexico',context:'seco',laps:9,source:'event',verifiedAt:'2026-10-17',stints:[[['medium',4],['hard',5]],[['hard',5],['medium',4]]]},
- {id:'nf26-champion-1',mode:'event',eventId:'nightmare-fuel-2026',category:'champion',race:1,trackId:'mexico',context:'seco',laps:9,source:'event',verifiedAt:'2026-10-17',stints:[[['medium',4],['hard',5]],[['hard',5],['medium',4]]]}
-]);
+// Estratégias de evento só entram aqui com fonte revisada há no máximo 7 dias (a de Nightmare Fuel, 17/10, venceu e saiu em 08/12/2026).
+const RACES=Object.freeze([]);
 // Série/voltas vêm de GBRIntelligence após a inicialização dos scripts,
 // evitando duas tabelas divergentes. Nunca estimar stints só pelas voltas.
 function activeSeries(asOf){

@@ -1,138 +1,120 @@
-/* GBR Racing Lab 5.5.4 — Inteligência de duelos 2026, modo de leitura; nenhuma alteração no Supabase ou nas garagens. */
+/* GBR Racing Lab — Inteligência de duelos 2026, modo de leitura; nenhuma alteração no Supabase ou nas garagens. */
 (()=>{
 'use strict';
-const LEGACY_SERIES_ROTATIONS={
-  10:{
-    guide:'https://www.allclash.com/BEAT-SERIES-10-IN-F1-CLASH-BEST-CAR-SETUP-DRIVERS-PIT-STOP-STRATEGY-REC-BOOSTERS/',
-    updated:'2026-09-23',
-    checked:'16/10/2026',
-    label:'Duelos — Série 10',
-    notice:'A página do AllClash indicava nova rotação prevista para 08/10/2026. Use esta lista como referência validada da última atualização disponível e confirme no jogo caso a rotação já tenha mudado.',
-    rotation:[{id:'madrid',name:'Madri'},{id:'zandvoort',name:'Zandvoort'},{id:'austin',name:'Austin - COTA'},{id:'suzuka',name:'Suzuka'}]
-  },
-  11:{
-    guide:'https://www.allclash.com/beat-series-11-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/',
-    updated:'2026-10-07',
-    checked:'16/10/2026',
-    label:'Duelos — Série 11',
-    notice:'Rotação comunitária consultada no AllClash e ainda dentro da janela quinzenal de revisão mencionada pela fonte.',
-    rotation:[{id:'shanghai',name:'Shanghai'},{id:'monza',name:'Monza'},{id:'monaco',name:'Monaco'},{id:'zandvoort',name:'Zandvoort'}]
-  },
-  12:{
-    guide:'https://www.allclash.com/beat-series-12-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/',
-    updated:'2026-10-07',
-    checked:'16/10/2026',
-    label:'Duelos — Série 12',
-    notice:'Rotação comunitária consultada no AllClash e ainda dentro da janela quinzenal de revisão mencionada pela fonte.',
-    rotation:[{id:'monza',name:'Monza'},{id:'abu-dhabi',name:'Abu Dhabi'},{id:'singapore',name:'Singapura'},{id:'jeddah',name:'Jeddah'}]
-  }
-};
-const PREVIOUS_SERIES_ROTATIONS={
-  10:{
-    guide:'https://www.allclash.com/BEAT-SERIES-10-IN-F1-CLASH-BEST-CAR-SETUP-DRIVERS-PIT-STOP-STRATEGY-REC-BOOSTERS/',
-    updated:'2026-10-19',checked:'19/10/2026',label:'Duelos — Série 10',
-    notice:'Rotação 21/10–03/11/2026 fornecida pelo responsável (tabela). Prioridades, clima e voltas são dados da tabela, não uma estratégia de pneus.',
-    rotation:[
-      {id:'shanghai',name:'Shanghai',driver:'defending',car:'power',weather:'mixed',laps:7},
-      {id:'sakhir',name:'Sakhir',driver:'tyreUse',car:'power',weather:'dry',laps:8},
-      {id:'baku',name:'Baku',driver:'tyreUse',car:'power',weather:'mixed',laps:7},
-      {id:'mexico',name:'Cidade do México',driver:'tyreUse',car:'power',weather:'mixed',laps:9}
-    ]
-  },
-  11:{
-    guide:'https://www.allclash.com/beat-series-11-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/',
-    updated:'2026-10-19',checked:'19/10/2026',label:'Duelos — Série 11',
-    notice:'Rotação 21/10–03/11/2026 fornecida pelo responsável (tabela). Prioridades, clima e voltas são dados da tabela, não uma estratégia de pneus.',
-    rotation:[
-      {id:'baku',name:'Baku',driver:'tyreUse',car:'power',weather:'mixed',laps:7},
-      {id:'mexico',name:'Cidade do México',driver:'tyreUse',car:'power',weather:'mixed',laps:9},
-      {id:'barcelona',name:'Barcelona',driver:'tyreUse',car:'speed',weather:'dry',laps:10},
-      {id:'silverstone',name:'Silverstone',driver:'tyreUse',car:'speed',weather:'mixed',laps:7}
-    ]
-  },
-  12:{
-    guide:'https://www.allclash.com/beat-series-12-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/',
-    updated:'2026-10-19',checked:'19/10/2026',label:'Duelos — Série 12',
-    notice:'Rotação 21/10–03/11/2026 fornecida pelo responsável (tabela). Prioridades, clima e voltas são dados da tabela, não uma estratégia de pneus.',
-    rotation:[
-      {id:'miami',name:'Miami',driver:'overtaking',car:'speed',weather:'mixed',laps:6},
-      {id:'las-vegas',name:'Las Vegas',driver:'overtaking',car:'speed',weather:'dry',laps:6},
-      {id:'spa',name:'Spa-Francorchamps',driver:'overtaking',car:'power',weather:'dry',laps:6},
-      {id:'hungaroring',name:'Hungaroring',driver:'overtaking',car:'corner',weather:'mixed',laps:8}
-    ]
-  }
-};
-// Gravação do jogo enviada em 04/11/2026: confirma circuito, voltas e focos.
+// Capturas do jogo enviadas em 18/11/2026: confirmam circuito, voltas e focos das Séries 10–12.
 // O vídeo NÃO exibe clima: usar null, nunca converter para seco ou misto por inferência.
-// Série 9 troca a cada ~7 dias; as Séries 10–12 mostram ~14 dias no vídeo.
+// Mantida como histórico da janela 18/11–01/12 (testes e auditoria); nunca exibida fora da janela.
 const SERIES_ROTATIONS={
- 9:{
-  updated:'2026-11-04',checked:'04/11/2026',label:'Duelos — Série 9',
-  notice:'Vídeo do jogo de 04/11/2026. Janela de 7 dias inferida do contador: verificar novamente em 11/11. Clima não informado no vídeo.',
-  rotation:[
-   {id:'barcelona',name:'Barcelona',driver:'tyreUse',car:'speed',weather:null,laps:7},
-   {id:'monza',name:'Monza',driver:'defending',car:'speed',weather:null,laps:4},
-   {id:'jeddah',name:'Jeddah',driver:'defending',car:'speed',weather:null,laps:6},
-   {id:'silverstone',name:'Silverstone',driver:'tyreUse',car:'speed',weather:null,laps:7}
-  ]
- },
  10:{
   guide:'https://www.allclash.com/BEAT-SERIES-10-IN-F1-CLASH-BEST-CAR-SETUP-DRIVERS-PIT-STOP-STRATEGY-REC-BOOSTERS/',
-  updated:'2026-11-04',checked:'04/11/2026',label:'Duelos — Série 10',
-  notice:'Rotação observada no vídeo de 04/11/2026. Janela de 14 dias inferida do contador; clima não informado no vídeo.',
+  updated:'2026-11-18',checked:'18/11/2026',label:'Duelos — Série 10',
+  notice:'Rotação registrada a partir das capturas do jogo enviadas em 18/11/2026. Janela de aproximadamente 14 dias indicada pelo contador. Clima não informado; não inferir.',
   rotation:[
-   {id:'baku',name:'Baku',driver:'tyreUse',car:'power',weather:null,laps:7},
-   {id:'mexico',name:'Cidade do México',driver:'tyreUse',car:'power',weather:null,laps:9},
+   {id:'miami',name:'Miami',driver:'overtaking',car:'speed',weather:null,laps:6},
+   {id:'las-vegas',name:'Las Vegas',driver:'overtaking',car:'speed',weather:null,laps:6},
+   {id:'singapore',name:'Singapura',driver:'raceStart',car:'speed',weather:null,laps:6},
    {id:'barcelona',name:'Barcelona',driver:'tyreUse',car:'speed',weather:null,laps:10},
-   {id:'silverstone',name:'Silverstone',driver:'tyreUse',car:'speed',weather:null,laps:7}
+   {id:'lusail',name:'Lusail',driver:'raceStart',car:'speed',weather:null,laps:5}
   ]
  },
  11:{
   guide:'https://www.allclash.com/beat-series-11-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/',
-  updated:'2026-11-04',checked:'04/11/2026',label:'Duelos — Série 11',
-  notice:'Rotação observada no vídeo de 04/11/2026. Janela de 14 dias inferida do contador; clima não informado no vídeo.',
+  updated:'2026-11-18',checked:'18/11/2026',label:'Duelos — Série 11',
+  notice:'Rotação registrada a partir das capturas do jogo enviadas em 18/11/2026. Janela de aproximadamente 14 dias indicada pelo contador. Clima não informado; não inferir.',
   rotation:[
-   {id:'miami',name:'Miami',driver:'overtaking',car:'speed',weather:null,laps:6},
-   {id:'las-vegas',name:'Las Vegas',driver:'overtaking',car:'speed',weather:null,laps:6},
-   {id:'spa',name:'Spa-Francorchamps',driver:'overtaking',car:'power',weather:null,laps:6},
-   {id:'hungaroring',name:'Hungaroring',driver:'overtaking',car:'corner',weather:null,laps:8}
+   {id:'spielberg',name:'Spielberg',driver:'raceStart',car:'corner',weather:null,laps:7},
+   {id:'melbourne',name:'Melbourne',driver:'raceStart',car:'corner',weather:null,laps:9},
+   {id:'madrid',name:'Madrid',driver:'overtaking',car:'corner',weather:null,laps:6},
+   {id:'suzuka',name:'Suzuka',driver:'tyreUse',car:'corner',weather:null,laps:5}
   ]
  },
  12:{
   guide:'https://www.allclash.com/beat-series-12-in-f1-clash-best-car-setup-drivers-pit-stop-strategy-rec-boosters/',
-  updated:'2026-11-04',checked:'04/11/2026',label:'Duelos — Série 12',
-  notice:'Rotação observada no vídeo de 04/11/2026. Janela de 14 dias inferida do contador; clima não informado no vídeo.',
+  updated:'2026-11-18',checked:'18/11/2026',label:'Duelos — Série 12',
+  notice:'Rotação registrada a partir das capturas do jogo enviadas em 18/11/2026. Janela de aproximadamente 14 dias indicada pelo contador. Clima não informado; não inferir.',
   rotation:[
-   {id:'montreal',name:'Montreal',driver:'raceStart',car:'power',weather:null,laps:8},
-   {id:'melbourne',name:'Melbourne',driver:'raceStart',car:'corner',weather:null,laps:9},
-   {id:'spielberg',name:'Spielberg',driver:'raceStart',car:'corner',weather:null,laps:7},
-   {id:'singapore',name:'Singapura',driver:'raceStart',car:'speed',weather:null,laps:6}
+   {id:'shanghai',name:'Shanghai',driver:'defending',car:'power',weather:null,laps:7},
+   {id:'sakhir',name:'Sakhir',driver:'tyreUse',car:'power',weather:null,laps:8},
+   {id:'baku',name:'Baku',driver:'tyreUse',car:'power',weather:null,laps:7},
+   {id:'mexico',name:'Cidade do México',driver:'tyreUse',car:'power',weather:null,laps:9}
   ]
  }
 };
-const IDEAL=[
- {category:'Asa dianteira',ideal:'Loose Fit',alternative:'Flashpoint'},
- {category:'Freios',ideal:'Pressure Point',alternative:'Stabilix'},
- {category:'Suspensão',ideal:'Bounce',alternative:'Curver 3-0'},
- {category:'Asa traseira',ideal:'Downforce',alternative:'Dominus'},
- {category:'Câmbio',ideal:'Lockdown',alternative:'Powerbox'},
- {category:'Motor',ideal:'Velocity',alternative:'Overdrive'},
- {category:'Bateria',ideal:'Spare Pack',alternative:'Energy Reserve'}
-];
+// Rotação 02/12–15/12/2026: pistas e atributos de guia em vídeo da comunidade (02/12/2026),
+// coerentes com o anúncio oficial (S10 Ultrapassagem, S11 Largada, S12 Defesa). Voltas só quando ditas no vídeo;
+// as hesitantes ficam marcadas e as ausentes ficam nulas. Clima não informado.
+const DEC_SERIES_ROTATIONS={
+ 10:{guide:'',updated:'2026-12-02',checked:'02/12/2026',communityGuide:{drivers:'Filtrar por Ultrapassagem: Lawson e Russell (Série 9) e Bortoleto (boa largada).',setup:'Quem está chegando: base mista de unidade de potência, velocidade e curvas. Quem já está na série: priorizar velocidade e curvas; DriveOS (10% no início) para mais qualificação, ou Hotfix/Axis 3000 no motor.',boosts:'Livewire Plus, Tango, Cranberry, Unstoppable, Ghoulfuel, Dragon, Rooster e Hex.'},label:'Duelos — Série 10',
+  notice:'Rotação de 02/12 a 15/12/2026 a partir de guia em vídeo da comunidade e do anúncio oficial da Hutch (atributo do piloto: Ultrapassagem). Voltas de Abu Dhabi não informadas; São Paulo com 5 voltas a confirmar no jogo. Clima não informado.',
+  rotation:[
+   {id:'hungaroring',name:'Hungaroring',driver:'overtaking',car:'corner',weather:null,laps:8,tips:{dry:'4 médios / 4 médios nas Séries 10–11 (macios na Série 12).',wet:'4 chuva / 4 chuva; com bons pilotos, 5 chuva ou undercut de 3 chuva.',plan:'Conservar nas duas áreas azuis, atacar nas curvas; Overtake Mode na reta dos boxes ou entre as curvas 4 e 5.'}},
+   {id:'spa',name:'Spa',driver:'overtaking',car:'power',weather:null,laps:6,tips:{dry:'3 médios / 3 médios abaixo de 75 de gerenciamento de pneus; 3 macios / 3 macios a partir de 75.',wet:'3 chuva / 3 chuva.',plan:'Conservar nas retas, atacar nas curvas e no setor do meio; Overtake Mode do topo da Eau Rouge até a subida.'}},
+   {id:'abu-dhabi',name:'Abu Dhabi',driver:'overtaking',car:'speed',weather:null,laps:null,tips:{dry:'4 duros / 4 duros a partir de ~65–70 de gerenciamento de pneus; abaixo disso, 2 paradas.',wet:'Sem chuva prevista no guia.',plan:'Três zonas de conservação; atacar com unidade de potência e usar Overtake Mode nas retas.'}},
+   {id:'sao-paulo',name:'São Paulo',driver:'overtaking',car:'power',weather:null,laps:5,lapsUncertain:true,tips:{dry:'Stints curtos 3–2.',wet:'3–2 também na chuva.',plan:'Conservar nas retas, atacar nas curvas; Overtake Mode na reta principal ou entre as curvas 3 e 4.'}}
+  ]},
+ 11:{guide:'',updated:'2026-12-02',checked:'02/12/2026',communityGuide:{drivers:'Filtrar por Largada: Pérez e Ocon para quem está chegando; Bearman e Antonelli (boa qualificação), Alonso e Bortoleto.',setup:'Base puxada para curvas (funciona bem também nas pistas de unidade de potência): Spare Pack, Bounce e Overdrive; DriveOS para mais qualificação ou Flashpoint no lugar de Leading Edge para equilibrar velocidade e curvas.',boosts:'Herald, Hook, Prince, Nazar, Timeless, Overcharge, Street Shark, Heartbreaker, Firework, Surf, Launch Pad e Rooster.'},label:'Duelos — Série 11',
+  notice:'Rotação de 02/12 a 15/12/2026 a partir de guia em vídeo da comunidade e do anúncio oficial da Hutch (atributo do piloto: Largada). Clima não informado.',
+  rotation:[
+   {id:'austin',name:'Austin',driver:'raceStart',car:'corner',weather:null,laps:6,tips:{dry:'3 macios / 3 macios com ~65 de gerenciamento de pneus; senão, médios.',wet:'3 chuva / 3 chuva.',plan:'Overtake Mode na reta de trás ou do último setor à reta principal; fora disso, conservar e atacar nos trechos vermelhos.'}},
+   {id:'melbourne',name:'Melbourne',driver:'raceStart',car:'corner',weather:null,laps:9,tips:{dry:'3 macios / 3 macios / 3 macios.',wet:'5 chuva é difícil; preferir 3–3–3 ou 4–3–2.',plan:'Conservar em dois pontos, atacar nos trechos vermelhos; Overtake Mode no setor do meio ou na reta principal.'}},
+   {id:'singapore',name:'Singapura',driver:'raceStart',car:'speed',weather:null,laps:6,tips:{dry:'3 duros / 3 duros ou 2 médios / 2 médios / 2 médios (médios em 2 stints só com ~85 de pneus).',wet:'3 chuva / 3 chuva a partir de 85; senão, 2 paradas.',plan:'Conservar nas retas e atacar nas curvas.'}},
+   {id:'montreal',name:'Montreal',driver:'raceStart',car:'power',weather:null,laps:8,tips:{dry:'4 médios / 4 médios ou 3 macios / 3 macios / 2 macios.',wet:'4 / 4; tentar overcut ou undercut se estiver atrás.',plan:'Overtake Mode na reta de trás; fora disso, conservar e atacar nos trechos vermelhos.'}}
+  ]},
+ 12:{guide:'',updated:'2026-12-02',checked:'02/12/2026',communityGuide:{drivers:'Filtrar por Defesa: Hadjar e Sainz para quem está chegando; Piastri, Hadjar, Stroll e Leclerc (pior em pneus); edições especiais com boa defesa, se houver.',setup:'Equilibrar velocidade e curvas: Adrenaline (10% no início), Stabilix, Loose Fit, Pressure Point; DriveOS para trocar velocidade por qualificação; Downforce no lugar de Fracture para mais velocidade.',boosts:'Rainbow, Vice, Genesis, Tulip, Warrior, Gladiator, Palm, Handlebar, Prince e Downforce.'},label:'Duelos — Série 12',
+  notice:'Rotação de 02/12 a 15/12/2026 a partir de guia em vídeo da comunidade e do anúncio oficial da Hutch (atributo do piloto: Defesa). Monza com 6 voltas a confirmar no jogo. Clima não informado.',
+  rotation:[
+   {id:'monza',name:'Monza',driver:'defending',car:'speed',weather:null,laps:6,lapsUncertain:true,tips:{dry:'3 macios / 3 macios ou 2 macios / 4 médios.',wet:'3 chuva / 3 chuva, 4–2 ou 2–4.',plan:'Conservar na reta principal e nas retas, atacar nas curvas; atacar com unidade de potência ao usar Overtake Mode.'}},
+   {id:'monaco',name:'Mônaco',driver:'defending',car:'corner',weather:null,laps:5,tips:{dry:'5 duros sem parada com ~85+ de gerenciamento de pneus; abaixo disso, 2 paradas.',wet:'5 chuva é difícil; avaliar antes.',plan:'Conservar nas retas e atacar no último setor; Overtake Mode também na saída da chicane.'}},
+   {id:'jeddah',name:'Jeddah',driver:'defending',car:'speed',weather:null,laps:4,tips:{dry:'4 duros sem parada (precisa de ~95 de gerenciamento de pneus); senão, estratégia com undercut.',wet:'Não detalhado no guia.',plan:'Atacar na primeira metade da volta e conservar na segunda; Overtake Mode na reta principal ou na curva longa de trás.'}},
+   {id:'zandvoort',name:'Zandvoort',driver:'defending',car:'corner',weather:null,laps:8,tips:{dry:'4 médios / 4 médios (mín. ~65 de pneus) ou 4 macios / 4 macios (mín. ~95).',wet:'4 chuva / 4 chuva, com espaço para overcut ou undercut.',plan:'Conservar nas retas, atacar nas curvas; Overtake Mode na reta principal ou na mini-reta de trás.'}}
+  ]}
+};
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 function same(a,b){return norm(a)===norm(b)}
 function garage(){return window.F1App?.getGarage?.()||{parts:[],drivers:[]}}
 function formatDate(iso){const [y,m,d]=String(iso||'').split('-');return d&&m&&y?`${d}/${m}/${y}`:String(iso||'')}
-const LEGACY_ROTATION_START='2026-10-07';
-const LEGACY_ROTATION_END='2026-10-20';
-const PREVIOUS_ROTATION_START='2026-10-21';
-const PREVIOUS_ROTATION_END='2026-11-03';
-const ROTATION_START='2026-11-04';
-const ROTATION_END='2026-11-17';
-// Fim inferido da contagem regressiva no jogo; não reusar a janela de S10–S12 para S9.
-const SERIES_WINDOW_END=Object.freeze({9:'2026-11-10',10:ROTATION_END,11:ROTATION_END,12:ROTATION_END});
+const ROTATION_START='2026-11-18';
+const ROTATION_END='2026-12-01';
+const DEC_ROTATION_START='2026-12-02';
+const DEC_ROTATION_END='2026-12-15';
+// Fonte única das rotações: para cadastrar uma nova, acrescente um período aqui.
+// Fora de qualquer período, o app mostra "sem rotação cadastrada" e não reaproveita pistas vencidas.
+// Rotação 16/12–29/12/2026 — capturas do jogo enviadas em 16/12/2026 (contador 13d 23h). Clima não aparece nas capturas: nulo.
+const DEC2_ROTATION_START='2026-12-16';
+const DEC2_ROTATION_END='2026-12-29';
+const DEC2_SERIES_ROTATIONS={
+ 10:{guide:'',updated:'2026-12-16',checked:'16/12/2026',label:'Duelos — Série 10',
+  notice:'Grand Slam de Bronze · rotação de 16/12 a 29/12/2026 conforme capturas do jogo. Foco do carro: Curvas. Clima não informado.',
+  rotation:[
+   {id:'madrid',name:'Madrid',driver:'overtaking',car:'corner',weather:null,laps:6},
+   {id:'zandvoort',name:'Zandvoort',driver:'defending',car:'corner',weather:null,laps:8},
+   {id:'austin',name:'Austin',driver:'raceStart',car:'corner',weather:null,laps:6},
+   {id:'suzuka',name:'Suzuka',driver:'tyreUse',car:'corner',weather:null,laps:5}
+  ]},
+ 11:{guide:'',updated:'2026-12-16',checked:'16/12/2026',label:'Duelos — Série 11',
+  notice:'Grand Slam de Prata · rotação de 16/12 a 29/12/2026 conforme capturas do jogo. Foco do carro: Unidade de potência. Clima não informado.',
+  rotation:[
+   {id:'sao-paulo',name:'São Paulo',driver:'overtaking',car:'power',weather:null,laps:5},
+   {id:'baku',name:'Baku',driver:'tyreUse',car:'power',weather:null,laps:7},
+   {id:'spa',name:'Spa',driver:'overtaking',car:'power',weather:null,laps:6},
+   {id:'mexico',name:'Cidade do México',driver:'tyreUse',car:'power',weather:null,laps:9}
+  ]},
+ 12:{guide:'',updated:'2026-12-16',checked:'16/12/2026',label:'Duelos — Série 12',
+  notice:'Grand Slam de Ouro · rotação de 16/12 a 29/12/2026 conforme capturas do jogo. Sakhir com 8 voltas (captura recebida às 07:57 de 16/12). Clima não informado.',
+  rotation:[
+   {id:'suzuka',name:'Suzuka',driver:'tyreUse',car:'corner',weather:null,laps:5},
+   {id:'silverstone',name:'Silverstone',driver:'tyreUse',car:'speed',weather:null,laps:7},
+   {id:'barcelona',name:'Barcelona',driver:'tyreUse',car:'speed',weather:null,laps:10},
+   {id:'sakhir',name:'Sakhir',driver:'tyreUse',car:'power',weather:null,laps:8}
+  ]}
+};
+const ROTATION_PERIODS=Object.freeze([
+ {start:ROTATION_START,end:ROTATION_END,rotations:SERIES_ROTATIONS,phase:'vigente',origin:'game',source:'Capturas do F1 Clash enviadas em 18/11/2026; pista, voltas e atributos visíveis'},
+ {start:DEC_ROTATION_START,end:DEC_ROTATION_END,rotations:DEC_SERIES_ROTATIONS,phase:'vigente',origin:'community',source:'Guia em vídeo da comunidade (02/12/2026) e anúncio oficial da Hutch; voltas incertas marcadas, ausentes nulas; clima não informado'},
+ {start:DEC2_ROTATION_START,end:DEC2_ROTATION_END,rotations:DEC2_SERIES_ROTATIONS,phase:'vigente',origin:'game',source:'Capturas do F1 Clash enviadas em 16/12/2026; pista, voltas e atributos visíveis '}
+]);
 const STAT_DRIVER=Object.freeze({defending:'Defesa',raceStart:'Largada',tyreUse:'Gerenciamento de pneus',overtaking:'Ultrapassagem'});
 const STAT_CAR=Object.freeze({power:'Unidade de potência',speed:'Velocidade',corner:'Curvas'});
 const STAT_WEATHER=Object.freeze({mixed:'Misto',dry:'Seco'});
@@ -141,50 +123,33 @@ function localDay(now=new Date()){
 }
 // Nenhuma pista fora da sua janela própria entra nas recomendações do Montador/Engenheiro.
 function rotationAt(today=localDay()){
- if(today>=ROTATION_START&&today<=ROTATION_END){
-  const rotations=Object.fromEntries(Object.entries(SERIES_ROTATIONS).filter(([series])=>today<=SERIES_WINDOW_END[series]));
-  return {rotations,start:ROTATION_START,end:ROTATION_END,source:'Vídeo do F1 Clash gravado em 04/11/2026; pista, voltas e atributos visíveis',phase:'vigente'};
- }
- if(today>=PREVIOUS_ROTATION_START&&today<=PREVIOUS_ROTATION_END)
-  return {rotations:PREVIOUS_SERIES_ROTATIONS,start:PREVIOUS_ROTATION_START,end:PREVIOUS_ROTATION_END,source:'Tabela de rotação 21/10–03/11/2026 fornecida pelo responsável',phase:'vigente'};
- // Dados 07–20/10 não trazem todos os metadados necessários ao engenheiro de Duelos.
- return null;
+ const p=ROTATION_PERIODS.find(x=>today>=x.start&&today<=x.end);
+ return p?{rotations:p.rotations,start:p.start,end:p.end,source:p.source,phase:p.phase,origin:p.origin}:null;
 }
+function lastPeriodBefore(today){return ROTATION_PERIODS.filter(p=>p.end<today).sort((a,b)=>a.end<b.end?1:-1)[0]||null}
 function rotationPeriodStatus(today=localDay(),series=12){
  const chosen=Number(series),active=rotationAt(today);
- if(chosen===9&&today<ROTATION_START){
-  return {status:'Série 9: rotação anterior não verificada',upcoming:'Prévia: 04/11/2026 a 10/11/2026 (vídeo fornecido)',unverified:true};
- }
- if(chosen===9&&today> SERIES_WINDOW_END[9]&&today<=ROTATION_END){
-  return {status:'Vigência encerrada: 04/11/2026 a 10/11/2026 · Série 9',upcoming:'A Série 9 rotaciona antes de S10–S12. Consulte a nova lista no jogo; não usar estes circuitos como vigentes.',expired:true};
- }
  if(active&&active.rotations[chosen]){
-  const periodEnd=active.start===ROTATION_START?SERIES_WINDOW_END[chosen]:active.end;
-  const current=`${formatDate(active.start)} a ${formatDate(periodEnd)}`;
-  const upcoming=active.end===PREVIOUS_ROTATION_END?
-   `Próxima rotação prevista: ${formatDate(ROTATION_START)} a ${formatDate(SERIES_WINDOW_END[chosen]||ROTATION_END)} (vídeo do jogo)`:
-   'Pistas/voltas/atributos observados no jogo. Clima não confirmado; verifique no duelo.';
-  return {status:`Rotação vigente: ${current}`,upcoming,period:{...active,end:periodEnd}};
+  const current=`${formatDate(active.start)} a ${formatDate(active.end)}`;
+  const upcoming=active.origin==='community'?'Pistas e atributos de guia da comunidade e do anúncio oficial; algumas voltas a confirmar. Clima não informado; verifique no duelo.':'Pistas, voltas e atributos observados no jogo. Clima não informado; verifique no duelo.';
+  return {status:`Rotação vigente: ${current}`,upcoming,period:active};
  }
- if(today<PREVIOUS_ROTATION_START){
-  const dates=`${formatDate(LEGACY_ROTATION_START)} a ${formatDate(LEGACY_ROTATION_END)}`;
-  return {status:today<LEGACY_ROTATION_START?`Última rotação cadastrada: ${dates}`:`Rotação vigente: ${dates}`,upcoming:`Próxima rotação arquivada: ${formatDate(PREVIOUS_ROTATION_START)} a ${formatDate(PREVIOUS_ROTATION_END)}`,legacy:true};
- }
- const end=SERIES_WINDOW_END[chosen]||ROTATION_END;
- return {status:`Vigência encerrada: ${formatDate(ROTATION_START)} a ${formatDate(end)} · aguardando nova rotação`,upcoming:'Não utilizar as prioridades desta série como rotação vigente após o encerramento.',expired:true};
+ const last=lastPeriodBefore(today);
+ const ended=last?` A última rotação cadastrada terminou em ${formatDate(last.end)}.`:'';
+ return {status:`Sem rotação cadastrada para a Série ${chosen}`,upcoming:`Confira as pistas da semana no jogo antes de usar as recomendações.${ended}`,missing:true};
 }
 function rotationEntry(series,trackId,asOf=localDay()){
  return rotationAt(asOf)?.rotations[Number(series)]?.rotation.find(row=>row.id===trackId)||null;
 }
 function duelContext(series,trackId,asOf=localDay()){
  const active=rotationAt(asOf),chosen=Number(series),row=active?.rotations[chosen]?.rotation.find(r=>r.id===trackId);
- if(!row)return null;
- const periodEnd=active.start===ROTATION_START?SERIES_WINDOW_END[chosen]:active.end;
- return {...row,series:chosen,mode:'duel',phase:active.phase,periodStart:active.start,periodEnd,source:active.source};
+ // Pista sem foco capturado (pendingCapture) não gera plano: nada de foco presumido.
+ if(!row||!row.driver||!row.car)return null;
+ return {...row,series:chosen,mode:'duel',phase:active.phase,periodStart:active.start,periodEnd:active.end,source:active.source};
 }
 function priorityFor(series,trackId,asOf=localDay()){
  const row=rotationEntry(series,trackId,asOf);
- return row?[row.driver,row.car]:null;
+ return row&&row.driver&&row.car?[row.driver,row.car]:null;
 }
 function listNewSeries(asOf=localDay()){
  const active=rotationAt(asOf);
@@ -207,40 +172,37 @@ function syncDuelTrackOptions(series){
  const options=rows=>rows.map(row=>`<option value="${esc(row.id)}">${esc(row.name)}</option>`).join('');
  const current=rotation.length?`<optgroup label="Rotação vigente · Série ${series}">${options(rotation)}</optgroup>`:'';
  const other=tracks.filter(row=>!inRotation.has(row.id));
- select.innerHTML='<option value="">Sem pista específica</option>'+current+`<optgroup label="Outras pistas da biblioteca">${options(other)}</optgroup>`;
+ select.innerHTML='<option value="">Todas as pistas</option>'+current+`<optgroup label="Outras pistas da biblioteca">${options(other)}</optgroup>`;
  select.value=!changed&&tracks.some(row=>row.id===chosen)?chosen:'';
  previousDuelSeries=series;previousDuelDay=today;
 }
 function rotationRowsHTML(info,series,preview=false){
  if(!info)return '';
  return info.rotation.map((r,i)=>{
-  const details=r.laps?`<small class="gbr-intel-track-stats">${esc(STAT_DRIVER[r.driver])} · ${esc(STAT_CAR[r.car])} · ${esc(STAT_WEATHER[r.weather]||'Clima não informado')} · ${r.laps} voltas</small>`:'';
+  // Etiquetas por dado: foco do piloto, foco do carro, voltas e clima. Clima ausente continua explícito ("não informado"), só que discreto.
+  const weather=STAT_WEATHER[r.weather];
+  const details=r.pendingCapture?`<small class="gbr-intel-track-stats"><span class="gbr-intel-chip is-laps is-unknown">Voltas e focos a confirmar</span><span class="gbr-intel-chip is-weather is-unknown">Clima não informado</span></small>`:r.driver?`<small class="gbr-intel-track-stats"><span class="gbr-intel-chip is-driver">${esc(STAT_DRIVER[r.driver])}</span><span class="gbr-intel-chip is-car">${esc(STAT_CAR[r.car])}</span><span class="gbr-intel-chip is-laps${r.laps?'':' is-unknown'}">${r.laps?r.laps+' voltas':'Voltas a confirmar'}</span><span class="gbr-intel-chip is-weather${weather?'':' is-unknown'}">${esc(weather||'Clima não informado')}</span></small>`:'';
   const body=`<span class="gbr-intel-track-body"><b>${i+1}. ${esc(r.name)}</b>${details}</span>`;
   return preview?`<div class="gbr-intel-track-link" aria-label="Rotação não vigente: ${esc(r.name)}">${body}<small>Não vigente</small></div>`:
    `<button type="button" class="gbr-intel-track-link" data-gbr-duel-track="${esc(r.id)}" data-gbr-duel-series="${series}" aria-label="Abrir ${esc(r.name)} na Biblioteca de Pistas, Série ${series}" title="Abrir análise de ${esc(r.name)}">${body}<span class="gbr-intel-track-arrow" aria-hidden="true">↗</span></button>`;
  }).join('');
 }
+// Referência de guia da comunidade: texto orientativo, separado do cálculo do site (não substitui o Engenheiro).
+function communityGuideHTML(info){
+ if(!info?.communityGuide&&!info?.rotation?.some(r=>r.tips))return '';
+ const g=info.communityGuide||{};
+ const tracks=info.rotation.filter(r=>r.tips).map(r=>`<li><b>${esc(r.name)}</b><span><em>Seco:</em> ${esc(r.tips.dry)}</span><span><em>Chuva:</em> ${esc(r.tips.wet)}</span><span><em>Pilotagem:</em> ${esc(r.tips.plan)}</span></li>`).join('');
+ return `<details class="gbr-intel-guide"><summary>Referência de guia da comunidade</summary><p class="muted">Orientação externa, separada do cálculo do site. Ajuste aos níveis da sua garagem.</p>${g.drivers?`<p><b>Pilotos:</b> ${esc(g.drivers)}</p>`:''}${g.setup?`<p><b>Setup:</b> ${esc(g.setup)}</p>`:''}${g.boosts?`<p><b>Boosts citados:</b> ${esc(g.boosts)}</p>`:''}${tracks?`<ul class="gbr-intel-guide-tracks">${tracks}</ul>`:''}</details>`;
+}
 function rotationHTML(series,asOf=localDay()){
  const period=rotationPeriodStatus(asOf,series);
- const info=period.period?.rotations[series]||(period.legacy?LEGACY_SERIES_ROTATIONS[series]:SERIES_ROTATIONS[series]);
- if(!info)return '';
- const summary=period.unverified?'':rotationRowsHTML(info,series,Boolean(period.expired));
- const upcoming=asOf>=PREVIOUS_ROTATION_START&&asOf<ROTATION_START?
-  `<div class="gbr-intel-status"><strong>Prévia da próxima rotação · ${formatDate(ROTATION_START)} a ${formatDate(SERIES_WINDOW_END[series]||ROTATION_END)}</strong><small>Disponível para planejamento, NÃO vigente até 04/11.</small></div><div class="gbr-intel-rotation">${rotationRowsHTML(SERIES_ROTATIONS[series],series,true)}</div>`:'';
- return `<p class="gbr-intel-series-heading"><strong>Série ${series} · ${info.rotation.length} pistas</strong></p><div class="gbr-intel-status"><strong>${esc(period.status)}</strong><small>${esc(period.upcoming)}</small></div><div class="gbr-intel-rotation">${summary}</div><p class="muted mini">Esta é a lista da ${esc(info.label)}, não a lista completa de pistas nem o calendário dos GPs. ${esc(info.notice)} As voltas são referências observadas, não estratégia de pit-stop.</p>${upcoming}`;
-}
-function bestOwned(set,parts){return parts.find(p=>p.owned&&Number(p.level)>0&&set.some(n=>same(p.name,n)))||null}
-function comparisonHTML(){const parts=garage().parts||[];let ideal=0,alternative=0;
- const rows=IDEAL.map((rule)=>{
-   const a=bestOwned([rule.ideal],parts),b=bestOwned([rule.alternative],parts),pick=a||b;
-   if(a)ideal++;else if(b)alternative++;
-   return `<tr><td>${esc(rule.category)}</td><td>${esc(rule.ideal)}<small>ou ${esc(rule.alternative)}</small></td><td>${pick?`${window.GBRCardArt?.thumb?.(pick,'parts')||''} ${esc(pick.name)} · Nv. ${Number(pick.level)||0}`:'Não identificada'}</td><td>${a?'<b>Principal</b>':b?'Alternativa':'Sem referência'}</td></tr>`;
- }).join('');
- return `<p class="muted mini">Compare a referência comunitária da Série 12 com os <b>seus níveis cadastrados</b>. ${ideal} principais, ${alternative} alternativas e ${7-ideal-alternative} categorias sem as peças de referência. A comparação não decide upgrades nem substitui o cálculo por atributos.</p><div class="gbr-intel-table-wrap"><table class="gbr-intel-table"><thead><tr><th>Tipo</th><th>Referência AllClash</th><th>Sua garagem</th><th>Disponibilidade</th></tr></thead><tbody>${rows}</tbody></table></div><p class="muted mini">Se uma alternativa estiver mais de dois níveis acima da peça principal, ela pode ser melhor. O Montador continua calculando pelos atributos reais da sua garagem, sem atribuir automaticamente as cartas ideais.</p>`;
+ const info=period.period?.rotations[series];
+ if(!info)return `<p class="gbr-intel-series-heading"><strong>Série ${series}</strong></p><div class="gbr-intel-status"><strong>${esc(period.status)}</strong><small>${esc(period.upcoming)}</small></div>`;
+ return `<p class="gbr-intel-series-heading"><strong>Série ${series} · ${info.rotation.length} pistas</strong></p><div class="gbr-intel-status"><strong>${esc(period.status)}</strong><small>${esc(period.upcoming)}</small></div><div class="gbr-intel-rotation">${rotationRowsHTML(info,series)}</div>${communityGuideHTML(info)}<p class="muted mini">Lista de duelos da ${esc(info.label.replace(/^Duelos — /,''))}; não é a lista completa de pistas nem o calendário dos GPs. ${esc(info.notice)} As voltas são referências observadas, não estratégia de pit-stop.</p>`;
 }
 function mount(){const duel=$('duel'),garageEl=$('garage');if(!duel||!garageEl)return;
  if(!$('gbrDuelRotation')){
-  const section=document.createElement('section');section.id='gbrDuelRotation';section.className='panel gbr-intel-card';section.innerHTML='<div class="kicker">ROTATIVIDADE / 2026</div><h2>Pistas dos duelos por série</h2><p class="muted mini">Rotações verificadas: Séries 9, 10, 11 e 12. A Série 9 possui período próprio.</p><div id="gbrDuelRotationBody" aria-live="polite"></div>';
+  const section=document.createElement('section');section.id='gbrDuelRotation';section.className='panel gbr-intel-card';section.innerHTML='<div class="kicker">ROTATIVIDADE / 2026</div><h2>Pistas dos duelos por série</h2><p class="muted mini">Pistas, voltas e atributos de cada série no período vigente.</p><div id="gbrDuelRotationBody" aria-live="polite"></div>';
   duel.prepend(section);
  }
  if(!$('gbrGarageFavoritesSpotlight')){
@@ -263,7 +225,7 @@ function mount(){const duel=$('duel'),garageEl=$('garage');if(!duel||!garageEl)r
  // assim que a rotação vigente fica disponível, sem alterar dados da garagem.
  window.F1Tracks?.render?.();
 }
-function refresh(){const s=Number($('duelSeries')?.value||12),r=$('gbrDuelRotationBody');syncDuelTrackOptions(s);if(r)r.innerHTML=(SERIES_ROTATIONS[s]||PREVIOUS_SERIES_ROTATIONS[s])?rotationHTML(s):`<p class="muted mini">As rotações verificadas nesta atualização são das Séries 9, 10, 11 e 12. Para a Série ${s}, consulte a rotação atual no jogo antes de usar a recomendação.</p>`;window.GBRFavorites?.renderGarageSpotlight?.('gbrGarageFavoritesBody')}
-window.GBRIntelligence=Object.freeze({refresh,rotations:SERIES_ROTATIONS,previousRotations:PREVIOUS_SERIES_ROTATIONS,rotationAt,rotationEntry,duelContext,priorityFor,listNewSeries,rotationPeriodStatus,source:'Vídeo do jogo: 04/11/2026; Série 9 com janela diferente de 10–12',updated:SERIES_ROTATIONS[12].updated});
+function refresh(){const s=Number($('duelSeries')?.value||12),r=$('gbrDuelRotationBody');syncDuelTrackOptions(s);if(r)r.innerHTML=rotationHTML(s);window.GBRFavorites?.renderGarageSpotlight?.('gbrGarageFavoritesBody')}
+window.GBRIntelligence=Object.freeze({refresh,rotations:SERIES_ROTATIONS,decemberRotations:DEC_SERIES_ROTATIONS,lateDecemberRotations:DEC2_SERIES_ROTATIONS,periods:ROTATION_PERIODS,rotationAt,rotationEntry,duelContext,priorityFor,listNewSeries,rotationPeriodStatus,source:'Períodos de rotação cadastrados em ROTATION_PERIODS',updated:DEC2_SERIES_ROTATIONS[12].updated});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();

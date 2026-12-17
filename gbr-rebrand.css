@@ -2,13 +2,13 @@
    Camada isolada: não muda regras do app, gráficos, imagens, handlers nem RLS.
    Tema escuro é o único habilitado na versão enviada pelo responsável. */
 :root{
-  --ux-ink:#dceef3;
-  --ux-muted:#a4bfc8;
-  --ux-accent:#13decf;
-  --ux-accent-dark:#002b31;
-  --ux-border:rgba(109,195,201,.24);
-  --ux-card:#102d3a;
-  --ux-fade:#0d2230;
+  --ux-ink:var(--gt-text, #dceef3);
+  --ux-muted:var(--gt-muted, #a4bfc8);
+  --ux-accent:var(--gt-acc, #13decf);
+  --ux-accent-dark:var(--gt-acc-ink, #002b31);
+  --ux-border:var(--gt-line, rgba(109,195,201,.24));
+  --ux-card:var(--gt-s1, #102d3a);
+  --ux-fade:var(--gt-s2, #0d2230);
 }
 body{font-feature-settings:'tnum';-webkit-font-smoothing:antialiased}
 /* Hierarquia de marca e navegação mais compreensível */
@@ -71,7 +71,7 @@ body{font-feature-settings:'tnum';-webkit-font-smoothing:antialiased}
 #dashboard .stats-dashboard{gap:13px}
 #dashboard .telemetry-panel{border-radius:16px!important}
 /* Estilos coerentes nos outros cards; não tocar em imagens dos jogadores */
-:where(.fav-record,.gp-event-overview-card,.rl-panel,.gbr-boost-card,.chest-entry,.team-card){border-radius:14px!important}
+
 :where(.rl-panel,.fav-editor,.gp-event-overview-card,.gbr-backup-panel){box-shadow:0 10px 30px rgba(0,13,23,.12)}
 /* Login: texto de confiança simples e ação mais fácil de identificar. */
 .access-gate .auth-card{border-radius:18px!important;box-shadow:0 30px 70px rgba(0,4,11,.35)!important}

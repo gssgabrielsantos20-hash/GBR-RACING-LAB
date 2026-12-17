@@ -31,7 +31,7 @@ function detailedPlan(result,plan){
   '<h3>'+esc(result.track.name)+' · '+esc(result.category.label)+'</h3>'+
   '<p><b>Setup:</b> '+result.parts.length+'/'+result.required.length+' peças próprias elegíveis. <b>Foco carro:</b> '+esc(carFocus)+'. <b>Foco piloto:</b> '+esc(driverFocus)+'.</p>'+
   '<p><b>Bônus destacado:</b> '+(result.bonusInEffect?'ativo nesta data':result.bonusProjected?'projetado para o GP; ainda não ativo':'não ativo nesta data')+'.</p>'+
-  '<p><b>Corrida:</b> '+(plan.laps===null?'voltas não informadas':plan.laps+' voltas')+' · '+esc(plan.weather==='wet'?'chuva (100% no guia)':plan.weather==='dry'?'seco (0% no guia)':plan.weather==='variable'?'clima variável':'clima não confirmado')+'. <small>'+esc(result.reportContext?.source||'Contexto ainda não verificado')+'</small></p>'+
+  '<p><b>Corrida:</b> '+(plan.laps===null?'voltas não informadas':plan.laps+' voltas')+' · '+esc(plan.weather==='wet'?'chuva (100% no guia)':plan.weather==='dry'?'seco (0% no guia)':plan.weather==='variable'?'clima variável':'clima não confirmado')+'. <small>'+esc(result.reportContext?.source?'Fonte: a mesma do calendário do evento, acima.':'Contexto ainda não verificado')+'</small></p>'+
   '<h4>Pneus e boxes</h4>'+tyreHTML+'<p>'+esc(plan.driverAdvice)+' '+esc(plan.pitAdvice)+'</p>'+
   '<h4>Gestão de potência e Overtake Mode</h4>'+wrap(plan.energy,true)+
   '<h4>Reforços / Boosts</h4><p>Prioridade de efeito: '+esc(plan.boostFocus)+'.</p>'+boostRecommendationsHTML(result)+

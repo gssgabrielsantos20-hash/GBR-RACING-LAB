@@ -145,11 +145,12 @@ function compareFavoriteDrivers(favorite,drivers){
 // Dados opcionais do evento. Série do jogador != categoria do evento.
 function cleanCompetition(input){
  if(input===undefined||input===null||input.mode==='series')return null;
- if(!input||input.mode!=='event'||input.eventId!=='nightmare-fuel-2026'||
+ // 08/12/2026: aceita qualquer evento do calendário (id em formato seguro), corrida 1–12.
+ if(!input||input.mode!=='event'||!/^[a-z0-9][a-z0-9-]{2,79}$/.test(String(input.eventId||''))||
   !['junior','challenger','contender','champion'].includes(input.category)||
-  !Number.isInteger(Number(input.race))||Number(input.race)<1||Number(input.race)>8)
-  throw Error('Confira evento, categoria e número da corrida (1–8).');
- return {mode:'event',eventId:'nightmare-fuel-2026',category:input.category,race:Number(input.race)};
+  !Number.isInteger(Number(input.race))||Number(input.race)<1||Number(input.race)>12)
+  throw Error('Confira evento, categoria e número da corrida.');
+ return {mode:'event',eventId:String(input.eventId),category:input.category,race:Number(input.race)};
 }
 // Marcar explicitamente quando o pit stop é calculado pelas sete peças, não
 // reconhecido no print. O mesmo valor numérico NÃO significa a mesma evidência.

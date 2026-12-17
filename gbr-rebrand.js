@@ -10,12 +10,12 @@
       steps:['Atualize sua garagem','Consulte a pista','Monte seu setup'], action:'Abrir minha garagem', go:'garage'
     },
     builder: {
-      title:'Monte seu carro ideal', nav:'Montar carro', navHint:'Peças e pilotos', icon:'montador',
+      title:'Monte seu carro ideal', nav:'Montador', navHint:'Peças e pilotos', icon:'montador',
       kicker:'ETAPA 02 · PREPARE O CARRO', lead:'Escolha a prioridade da corrida, confira a série e calcule a melhor combinação disponível.',
       steps:['Escolha o perfil','Confira a série','Calcule o setup'], action:'Configurar meu setup', focus:'preset'
     },
     raceLearning: {
-      title:'Aprenda com suas corridas', nav:'Analisar corridas', navHint:'Resultados e tendências', icon:'inteligencia',
+      title:'Aprenda com suas corridas', nav:'Inteligência GBR', navHint:'Resultados e tendências', icon:'inteligencia',
       kicker:'INTELIGÊNCIA GBR · DADOS REAIS', lead:'Registre a corrida, compare carros e pilotos e descubra padrões no seu próprio histórico.',
       steps:['Selecione a corrida','Revise os dados','Salve para comparar'], action:'Registrar uma corrida', focus:'rlSeries'
     },
@@ -30,7 +30,7 @@
       steps:['Busque o circuito','Confira as prioridades','Planeje seus pneus'], action:'Encontrar uma pista', focus:'trackSearch'
     },
     duel: {
-      title:'Planeje seu próximo duelo', nav:'Assistente de duelos', navHint:'Estratégia de corrida', icon:'duelos',
+      title:'Planeje seu próximo duelo', nav:'Duelos', navHint:'Estratégia de corrida', icon:'duelos',
       kicker:'CORRIDA RÁPIDA · DECISÕES MAIS CLARAS', lead:'Informe a série e a característica da pista para receber uma orientação estratégica.',
       steps:['Informe a série','Escolha a prioridade','Gere a recomendação'], action:'Preparar um duelo', focus:'duelSeries'
     },
@@ -45,7 +45,7 @@
       steps:['Pesquise suas cartas','Revise níveis e atributos','Use no montador'], action:'Buscar uma carta', focus:'garageSearch'
     },
     academy: {
-      title:'Seu perfil e sua equipe', nav:'Minha equipe', navHint:'Academia e perfil', icon:'equipes',
+      title:'Seu perfil e sua equipe', nav:'Equipes', navHint:'Academia e perfil', icon:'equipes',
       kicker:'CONTA · IDENTIDADE DO JOGADOR', lead:'Consulte seu vínculo na academia e mantenha o nome do jogo atualizado sem expor sua garagem.',
       steps:['Confira a equipe','Atualize o apelido','Salve o perfil'], action:'Editar meu nome', focus:'profileNickname'
     },

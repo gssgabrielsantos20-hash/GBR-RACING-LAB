@@ -68,7 +68,7 @@ function render(){
   '<p>A quantidade de voltas é conhecida na rotação, mas não há durabilidade de pneus validada para calcular stints seguros nesta garagem/série, ou o clima é variável.</p>';
  host.innerHTML='<div class="kicker">ENGENHEIRO DE DUELOS GBR · '+esc(duel.phase.toUpperCase())+'</div>'+
   '<h2>'+esc(result.track.name)+' · Série '+info.series+'</h2>'+
-  '<p><b>Rotação:</b> '+esc(duel.periodStart)+' a '+esc(duel.periodEnd)+' · '+esc(duel.laps)+' voltas · '+(duel.weather==='dry'?'clima seco informado':duel.weather==='mixed'?'clima misto informado, sem previsão de chuva por volta':'clima não informado no vídeo; confirme no jogo')+'.</p>'+
+  '<p><b>Rotação:</b> '+esc(duel.periodStart)+' a '+esc(duel.periodEnd)+' · '+(duel.laps?esc(duel.laps)+' voltas':'voltas a confirmar')+' · '+(duel.weather==='dry'?'clima seco informado':duel.weather==='mixed'?'clima misto informado, sem previsão de chuva por volta':'clima não informado no vídeo; confirme no jogo')+'.</p>'+
   '<p><b>Foco da pista:</b> carro — '+esc(carName)+'; pilotos — '+esc(driverName)+'.</p>'+
   '<p><b>Seu carro:</b> '+result.parts.length+'/'+result.required.length+' peças elegíveis. '+(result.parts.length?esc(result.parts.map(p=>p.name+' Nv.'+p.level).join(' · ')):'Cadastre peças da série')+'.</p>'+
   '<p><b>Sua dupla:</b> '+(result.drivers.length?esc(result.drivers.map(p=>p.name+' Nv.'+p.level).join(' + ')):'Cadastre dois pilotos diferentes e elegíveis')+'.</p>'+

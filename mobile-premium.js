@@ -10,7 +10,7 @@ const support={
  duel:{title:'Duelos · como usar',intro:'Compare cartas permitidas na série e use o Engenheiro de Duelos nas pistas da rotação cadastrada.',steps:['Cadastre na garagem pelo menos dois pilotos de identidades diferentes e todas as peças que possui.','Abra Duelos e escolha a série. Selecione a pista e as prioridades.','Para a rotação ativa das séries 10 a 12, abra também Biblioteca de Pistas > Engenheiro de Duelos para consultar voltas, clima cadastrado e plano condicional.','Confira pneus, condições e boosters reais no jogo. Dados de GP não são reutilizados automaticamente como se fossem Duelo.']},
  chests:{title:'Baús · como usar',intro:'Controle a sequência de 240 posições. O app não lê automaticamente as vitórias do F1 Clash; você registra o progresso.',steps:['Selecione sua série e informe as vitórias totais e as vitórias de GP. Apenas vitórias de duelo avançam a sequência.','Use +1 Duelo após vencer ou ajuste a posição se já souber qual baú recebeu.','No Localizador, marque os baús anteriores para identificar possíveis posições. Confira e confirme antes de corrigir.']},
  garage:{title:'Garagem · como usar',intro:'A garagem é individual. O cadastro por print permite criar pilotos e peças sem alterar a tabela tradicional.',steps:['Toque em Importar print e selecione o tipo de carta, ou use a detecção automática.','Confira a leitura e corrija nome, raridade, nível, série e atributos antes de salvar. Lendário e Edição especial estão disponíveis.','As cartas permanecem na tabela padrão. Confira o estado de sincronização antes de trocar de aparelho.']},
- academy:{title:'Equipes · como usar',intro:'Seu convite de membro serve apenas ao ingresso. A equipe e o papel administrativo são controlados separadamente no banco.',steps:['Crie sua conta com e-mail e senha e confirme o e-mail, se solicitado. Para entrar na academia, informe seu nome no F1 Clash e um convite válido fornecido pela administração. O código 1 é reservado aos presidentes e associa à Equipe 1. O código 2 associa membros da academia à Equipe 2. Utilize somente o código correspondente ao convite recebido.','A Equipe 1 permanece reservada aos integrantes atuais e presidentes. O segundo código de acesso está cadastrado no banco e sua função de ingresso associa novos integrantes à Equipe 2. A seleção de equipe não é necessária e não altera permissões.','O administrador gerencia o código 2 no Supabase (academy_access_codes, id 2) e o distribui de forma privada após homologar o cadastro com uma conta de teste. Não compartilhe convites nem senhas publicamente. A emissão não concede papel administrativo.','Sua garagem e seus setups continuam individuais, mesmo que outros pilotos pertençam à mesma equipe.']},
+ academy:{title:'Equipes · como usar',intro:'Seu convite de membro serve apenas ao ingresso. A equipe e o papel administrativo são controlados separadamente no banco.',steps:['Crie sua conta com e-mail e senha e confirme o e-mail, se solicitado. Para entrar na academia, informe seu nome no F1 Clash e o convite recebido da administração por canal privado.','A equipe é definida pelo convite. A seleção de equipe não é necessária e não altera permissões.','Não compartilhe convites nem senhas publicamente. O convite não concede papel administrativo.','Sua garagem e seus setups continuam individuais, mesmo que outros pilotos pertençam à mesma equipe.']},
  login:{title:'Conta · como usar',intro:'Entre ou crie sua conta no GBR Racing Lab. Não informe sua senha a outros pilotos ou administradores.',steps:['Para criar uma conta, use um e-mail seu e defina uma senha segura.','Se esqueceu a senha, toque em Esqueci minha senha para receber o link por e-mail.','Após entrar, verifique o status de sincronização. Para testar sem conta, escolha Demonstração local (não sincroniza).']}
 };
 support.notices={title:'Central de Avisos · como usar',intro:'Veja comunicados e notícias da academia. Administradores podem publicar, editar e fixar mensagens.',steps:['Abra Avisos no menu principal ou em Mais no celular (iOS ou Android).','Filtre por Atualização, Academia, Evento GP, Manutenção ou Dica.','Marque as mensagens lidas. Se você for administrador, toque em Publicar aviso para cadastrar notícias e comunicados.','Os avisos do sistema acompanham o aplicativo. Comunicados compartilhados da academia dependem de login e das permissões de administrador; a demonstração guarda somente seus próprios rascunhos locais.']};
@@ -41,7 +41,7 @@ const faq=[
  {areas:['event','builder'],q:'As recomendações de boosts indicam um item oficial?',a:'Não necessariamente. O GBR mostra efeitos estratégicos sugeridos para o carro, piloto e pneus. Confira quais boosts reais estão disponíveis na sua coleção antes de usar.'},
  {areas:['garage','builder'],q:'Como preencher os atributos de uma carta?',a:'Ao selecionar o nível de uma carta com referência disponível, o GBR preenche os atributos. Se a referência não existir, insira os valores mostrados no seu jogo e confira antes de salvar.'},
  {areas:['academy'],q:'Quem define minha equipe?',a:'Sua equipe é atribuída pelo código de ingresso: código 1 para a Equipe 1; código 2 para a Equipe 2. Digitar um código novo não transfere quem já possui equipe.'},
- {areas:['academy','login'],q:'Qual código devo usar para entrar na academia?',a:'O código 2 destina novos membros à Equipe 2 e já consta do banco. O cadastro de teste foi homologado pela administração. O código de membros é distribuído apenas por canal privado. Não divulgue o código dos presidentes.'},
+ {areas:['academy','login'],q:'Qual código devo usar para entrar na academia?',a:'Use somente o convite que a administração enviou a você por canal privado. Ele já define a sua equipe. Não divulgue convites.'},
  {areas:['academy'],q:'Como gerar ou trocar o convite de membros?',a:'O código de membros (id 2) é cadastrado e administrado diretamente no Supabase. A geração automática pelo aplicativo permanece indisponível. Distribua o código por canal privado; nunca o publique no manual.'},
  {areas:['academy'],q:'O convite de membros me torna administrador?',a:'Não. Um convite não atribui permissões administrativas. A Equipe 1 é preservada, novos membros deverão ficar na Equipe 2; qualquer mudança posterior exige autorização no servidor.'},
  {areas:['login'],q:'Como recuperar meu acesso?',a:'Use Esqueci minha senha na tela de entrada. Informe seu e-mail e abra o link de recuperação enviado. Verifique também a pasta de spam.'},
@@ -59,10 +59,10 @@ const faq=[
  {areas:['favorites'],q:'Posso importar meus setups por print?',a:'Sim. Em Mais > Meus setups, use Importar prints, revise as sugestões de seis peças obrigatórias, bateria opcional e dois pilotos, e só então salve no editor. Uma imagem ilegível não vira seleção automática confirmada.'},
  {areas:['garage'],q:'Como atualizar fotos de pilotos e peças?',a:'Abra Minha garagem > Biblioteca Visual da Academia. As imagens podem ser consultadas no site; a edição compartilhada depende de permissão de administrador. Fotos e atributos de cartas são cadastros diferentes.'},
  {areas:['notices'],q:'Onde encontro as notas das versões mais recentes?',a:'Abra Avisos e selecione a categoria Atualizações. As notas do sistema aparecem para todos no aplicativo; os comunicados da academia são gerenciados por administradores autorizados.'},
- {areas:['dashboard','event','builder','favorites','duel','chests','garage','academy','notices','raceLearning','login','gp-events'],q:'Como consultar a ajuda de outro menu?',a:'Toque em ? no cabeçalho ou em Mais > Central de Ajuda. Escolha uma área, pesquise no FAQ e use Baixar Manual Completo (PDF). Consultar a ajuda não altera os seus dados.'},
+ {areas:['dashboard','event','builder','favorites','duel','chests','garage','academy','notices','raceLearning','login','gp-events'],q:'Como consultar a ajuda de outro menu?',a:'Toque em ? no cabeçalho ou em Mais > Central de Ajuda. Escolha uma área e pesquise nas perguntas frequentes. Consultar a ajuda não altera os seus dados.'},
  {areas:['dashboard','login'],q:'Como ativo o modo claro?',a:'Abra Configurações (no menu lateral ou em Mais no iPhone) e escolha Claro ou Escuro. A preferência fica salva neste aparelho e não altera a garagem nem seus dados.'},
  {areas:['dashboard','login'],q:'Por que no celular aparece apenas uma marca GBR no topo?',a:'A marca oficial GBR Racing Lab identifica o cabeçalho. O logotipo decorativo duplicado foi removido. Para outras opções, use o menu Mais e o botão de ajuda ?.'},
- {areas:['academy','login'],q:'O segundo código já coloca o integrante na Equipe 2?',a:'A função do banco já reconhece o código 2 e atribui a Equipe 2 sem modificar a Equipe 1. O ingresso de novos membros na Equipe 2 foi homologado com conta de teste.'},
+ 
  {areas:['login','garage'],q:'O que fazer se o cadastro ou a sincronização apresentar erro?',a:'Não repita o cadastro várias vezes nem apague a garagem. Anote a mensagem de erro sem compartilhar senha ou convite; confirme a conta, a conexão e o estado de sincronização. Se persistir, envie a mensagem à administração por canal privado.'},
  {areas:['garage','login'],q:'O que fazer em caso de conflito de sincronização?',a:'Evite editar a garagem em dois aparelhos ao mesmo tempo. Se houver aviso de conflito, exporte um backup antes de escolher entre carregar a nuvem ou enviar sua versão atual.'}
 
@@ -103,7 +103,9 @@ function closeHelp(){
 function setMoreActive(){
  const open=!$('mobileMorePanel').hidden;
  const tab=activeArea();
- const active=['builder','favorites','garage','academy','raceLearning'].includes(tab)||open;
+ const direct=new Set(Array.from(document.querySelectorAll('#mobileNav [data-tab]')).map(b=>b.dataset.tab));
+ // F2 17/12/2026: abrir o painel não marca o "Mais" como ativo; ele só destaca quando a tela atual pertence ao "Mais".
+ const active=tab!=='login'&&tab!=='gp-events'&&!direct.has(tab);
  $('mobileMoreBtn').classList.toggle('active',active);
  $('mobileMoreBtn').setAttribute('aria-expanded',String(open));
 }
@@ -124,6 +126,32 @@ $('mobileMoreBtn')?.addEventListener('click',toggleMore);
 $('mobileMoreClose')?.addEventListener('click',()=>{closeMore();$('mobileMoreBtn').focus()});
 $('mobileMoreBackdrop')?.addEventListener('click',closeMore);
 $('mobileHelpFromMore')?.addEventListener('click',openHelp);
+// 08/12/2026 — Apoio voluntário por Pix (chave e-mail). Só copia a chave; nenhum pagamento passa pelo app.
+function openSupport(auto=false){closeMore();const d=$('gbrSupportDialog');if(!d||d.open)return;if($('gbrSupportFeedback'))$('gbrSupportFeedback').textContent='';
+ if($('gbrSupportNever'))$('gbrSupportNever').hidden=!auto;if($('gbrSupportClose'))$('gbrSupportClose').textContent=auto?'Agora não':'Fechar';
+ try{d.showModal()}catch(_){d.setAttribute('open','')}$('gbrSupportCopy')?.focus()}
+// Lembrete automático, discreto: só com o app aberto (após o login), a partir da 3ª visita, depois de 25 s,
+// no máximo 1 vez a cada 14 dias, nunca sobre outra janela, e "Não mostrar novamente" vale para sempre neste aparelho.
+(function supportReminder(){
+ const K={visits:'gbr.support.visits',last:'gbr.support.lastShown',never:'gbr.support.never'};
+ const get=k=>{try{return localStorage.getItem(k)}catch(_){return null}},set=(k,v)=>{try{localStorage.setItem(k,String(v))}catch(_){}};
+ try{if(!sessionStorage.getItem('gbr.support.counted')){sessionStorage.setItem('gbr.support.counted','1');set(K.visits,Number(get(K.visits)||0)+1)}}catch(_){}
+ $('gbrSupportNever')?.addEventListener('click',()=>{set(K.never,'1');$('gbrSupportDialog')?.close?.()});
+ setTimeout(()=>{
+  if(get(K.never)==='1'||Number(get(K.visits)||0)<3)return;
+  if(Date.now()-Number(get(K.last)||0)<14*864e5)return;
+  const gate=$('accessGate');if(gate&&gate.offsetParent!==null&&!gate.classList.contains('hide'))return;
+  if(document.querySelector('dialog[open]')||$('mobileMorePanel')?.hidden===false||$('mobileHelpPanel')?.hidden===false)return;
+  if(document.visibilityState!=='visible')return;
+  set(K.last,Date.now());openSupport(true);
+ },25000);
+})();
+async function copySupportKey(){const key=$('gbrSupportKey')?.textContent.trim()||'',out=$('gbrSupportFeedback');
+ try{await navigator.clipboard.writeText(key);if(out)out.textContent='Chave copiada. Cole no app do seu banco.'}
+ catch(_){const r=document.createRange();r.selectNodeContents($('gbrSupportKey'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);if(out)out.textContent='Não foi possível copiar automaticamente. A chave está selecionada: copie manualmente.'}}
+$('gbrSupportFromMore')?.addEventListener('click',()=>openSupport(false));
+document.querySelectorAll('.gbr-support-open').forEach(b=>b.addEventListener('click',()=>openSupport(false)));
+$('gbrSupportCopy')?.addEventListener('click',copySupportKey);
 $('mobileMorePanel')?.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>{closeMore();setTimeout(setMoreActive,0)}));
 $('mobileNav')?.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>{closeMore();setTimeout(setMoreActive,0)}));
 $('nav')?.querySelectorAll('[data-tab]').forEach(el=>el.addEventListener('click',()=>setTimeout(setMoreActive,0)));
@@ -141,6 +169,21 @@ document.addEventListener('keydown',ev=>{
    else if(!ev.shiftKey&&document.activeElement===last){ev.preventDefault();first.focus()}
  }
 });
+// 08/12/2026 (auditoria M10): cada troca de aba entra no histórico; o botão/gesto Voltar volta à aba anterior em vez de sair do app.
+(function installTabHistory(){
+ let fromPop=false;
+ const install=()=>{
+  if(typeof window.tab!=='function'||window.tab.__gbrHistory)return;
+  const previous=window.tab;
+  const withHistory=function(name){const result=previous.apply(this,arguments);
+   try{if(!fromPop&&name&&history.state?.gbrTab!==name)history.pushState({gbrTab:name},'',location.pathname+location.search+'#'+encodeURIComponent(name));}catch(_){}
+   setTimeout(setMoreActive,0);return result};
+  withHistory.__gbrHistory=true;withHistory.__gbrIconSync=previous.__gbrIconSync;window.tab=withHistory;
+  try{if(!history.state?.gbrTab)history.replaceState({gbrTab:document.querySelector('.tab:not(.hide)')?.id||'dashboard'},'');}catch(_){}
+ };
+ window.addEventListener('popstate',event=>{const name=event.state?.gbrTab;if(!name||typeof window.tab!=='function'||!document.getElementById(name))return;fromPop=true;try{closeMore();window.tab(name)}finally{fromPop=false}});
+ if(document.readyState==='complete')setTimeout(install,0);else window.addEventListener('load',()=>setTimeout(install,0),{once:true});
+})();
 // Lightweight immutable-test surface; no access to garage or authentication data.
 window.GBRMobileHelp={open:()=>openHelp(),close:closeHelp,area:activeArea,faqCount:faq.length,menuCount:helpMenuOrder.length};
 })();

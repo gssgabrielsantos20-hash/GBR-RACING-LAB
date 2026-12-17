@@ -109,7 +109,7 @@ function init(){const tab=$('raceLearning');if(!tab)return;
  for(const id of ['rlSeries','rlTrack'])$(id).addEventListener('change',()=>{renderSummary();updateReference();});
  for(const id of ['rlEventName','rlEventRace','rlContext'])$(id).addEventListener('change',updateReference);
  $('rlEventCategory').addEventListener('change',syncEventSeries);
- $('rlRaceKind').addEventListener('change',()=>{$('rlEventFields').hidden=$('rlRaceKind').value!=='event';syncEventSeries();});
+ $('rlRaceKind').addEventListener('change',()=>{$('rlEventFields').hidden=$('rlRaceKind').value!=='event';fillEvents();syncEventSeries();});
  $('rlTotalLaps').addEventListener('input',updateStintPreview);
  $('rlRecords').addEventListener('click',event=>{
   const fix=event.target.closest?.('button[data-fix-id]');
@@ -391,6 +391,15 @@ function selectedTyres(){
   return {startCompound:$(tyreId(i,'start')).value,stops:Array.from({length:count},(_,j)=>({lap:$(tyreId(i,'lap',j)).value,compound:$(tyreId(i,'compound',j)).value}))};
  });
  return model.cleanTyreStrategy({totalLaps,own});
+}
+// Eventos do calendário (em andamento primeiro, depois os encerrados mais recentes); nenhum dado inventado.
+function fillEvents(){
+ const el=$('rlEventName');if(!el)return;const keep=el.value;
+ const d=new Date(),today=`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+ const all=(window.GBREvents?.all||[]).filter(e=>e.starts<=today);
+ const list=[...all.filter(e=>e.ends>=today),...all.filter(e=>e.ends<today).sort((a,b)=>b.starts.localeCompare(a.starts))].slice(0,12);
+ el.innerHTML='<option value="">Selecione o evento</option>'+list.map(e=>`<option value="${String(e.id).replace(/[^a-z0-9-]/g,'')}">${String(e.label||e.name).replace(/[&<>"']/g,'')}${e.ends<today?' · encerrado':''}</option>`).join('');
+ if(list.some(e=>e.id===keep))el.value=keep;else if(list[0]&&list[0].ends>=today)el.value=list[0].id;
 }
 function syncEventSeries(){
  if($('rlRaceKind').value==='event'){

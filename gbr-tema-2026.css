@@ -1,0 +1,188 @@
+/* GBR Racing Lab — temas 2026 (ADR 0026), carregado por último.
+   Escuro = "Transmissão de TV": preto, faixas de cronometragem, títulos condensados.
+   Claro  = "Boletim": branco, tabelas, leitura rápida.
+   Só cores, tipografia, bordas e raios; nenhuma regra de layout ou comportamento. */
+
+html:not([data-theme="light"]){
+ --gt-bg:#050607;--gt-s1:#0E1113;--gt-s2:#14181B;--gt-line:#262C30;--gt-text:#FFFFFF;--gt-muted:#B7C0C5;--gt-acc:#00D2BE;--gt-acc-ink:#050607;
+ --gt-head:'Barlow Condensed',Oxanium,system-ui,sans-serif;--gt-body:Barlow,Inter,system-ui,sans-serif;--gt-radius:4px;
+}
+html[data-theme="light"]{
+ --gt-bg:#F4F7F8;--gt-s1:#FFFFFF;--gt-s2:#F0F5F6;--gt-line:#D8E2E5;--gt-text:#0F2328;--gt-muted:#4A6168;--gt-acc:#006A6E;--gt-acc-ink:#FFFFFF;
+ --gt-head:Inter,system-ui,sans-serif;--gt-body:Inter,system-ui,sans-serif;--gt-radius:12px;
+}
+
+/* Base (":not(#t):not(#t2)" dá especificidade de id para vencer as camadas antigas com !important) */
+html:not(#t):not(#t2) body,html:not(#t):not(#t2) .workspace{background:var(--gt-bg)!important;color:var(--gt-text)!important;font-family:var(--gt-body)!important}
+html:not(#t):not(#t2) .topbar{background:var(--gt-s1)!important;border-color:var(--gt-line)!important;color:var(--gt-text)!important;backdrop-filter:none!important}
+html:not(#t):not(#t2) .rail{background:var(--gt-s1)!important;border-color:var(--gt-line)!important}
+
+/* Superfícies */
+html:not(#t):not(#t2) .panel,html:not(#t):not(#t2) .stat,html:not(#t):not(#t2) .telemetry-panel,html:not(#t):not(#t2) .telemetry-team-card,html:not(#t):not(#t2) .gbr-ux-guide,
+html:not(#t):not(#t2) .gbr-build-controls,html:not(#t):not(#t2) .gbr-intel-status,html:not(#t):not(#t2) .gbr-intel-track-link,html:not(#t):not(#t2) .builder-advanced,
+html:not(#t):not(#t2) .telemetry-event,html:not(#t):not(#t2) .auth-card,html:not(#t):not(#t2) .tracks-head,html:not(#t):not(#t2) .gp-view-switch{
+ background:var(--gt-s1)!important;background-image:none!important;border:1px solid var(--gt-line)!important;
+ border-radius:var(--gt-radius)!important;box-shadow:none!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) .gbr-intel-track-link:hover,html:not(#t):not(#t2) .telemetry-team-card:hover{border-color:var(--gt-acc)!important}
+
+/* Tipografia */
+html:not(#t):not(#t2) h1,html:not(#t):not(#t2) h2,html:not(#t):not(#t2) h3,html:not(#t):not(#t2) .hero h1,html:not(#t):not(#t2) .panel h2,html:not(#t):not(#t2) .telemetry-title,html:not(#t):not(#t2) #dashGpTitle{
+ font-family:var(--gt-head)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) small,html:not(#t):not(#t2) .muted,html:not(#t):not(#t2) .eyebrow,html:not(#t):not(#t2) .kicker,html:not(#t):not(#t2) .telemetry-overline,html:not(#t):not(#t2) .gbr-ux-eyebrow,html:not(#t):not(#t2) .auth-indicator{color:var(--gt-muted)!important}
+html:not(#t):not(#t2) .eyebrow,html:not(#t):not(#t2) .kicker,html:not(#t):not(#t2) .telemetry-overline,html:not(#t):not(#t2) .gbr-ux-eyebrow{color:var(--gt-acc)!important}
+
+/* Controles */
+html:not(#t):not(#t2) input,html:not(#t):not(#t2) select,html:not(#t):not(#t2) textarea{background:var(--gt-s2)!important;color:var(--gt-text)!important;border:1px solid var(--gt-line)!important;border-radius:calc(var(--gt-radius) / 2)!important}
+html:not(#t):not(#t2) input:focus,html:not(#t):not(#t2) select:focus,html:not(#t):not(#t2) textarea:focus{outline:2px solid var(--gt-acc)!important;outline-offset:1px}
+html:not(#t):not(#t2) .btn,html:not(#t):not(#t2) button.btn{background:var(--gt-s2)!important;background-image:none!important;color:var(--gt-text)!important;border:1px solid var(--gt-line)!important;border-radius:var(--gt-radius)!important;box-shadow:none!important}
+html:not(#t):not(#t2) .btn.primary,html:not(#t):not(#t2) button.btn.primary{background:var(--gt-acc)!important;color:var(--gt-acc-ink)!important;border-color:var(--gt-acc)!important}
+html:not(#t):not(#t2) .help-trigger,html:not(#t):not(#t2) .gbr-ux-guide-toggle,html:not(#t):not(#t2) #dashGpDetails{background:var(--gt-s2)!important;color:var(--gt-text)!important;border:1px solid var(--gt-line)!important}
+
+/* Menu inferior */
+html:not(#t):not(#t2) .mobile-nav{background:var(--gt-s1)!important;border-top:1px solid var(--gt-line)!important;backdrop-filter:none!important;box-shadow:none!important}
+html:not(#t):not(#t2) .mobile-nav .active,html:not(#t):not(#t2) .mobile-nav [aria-current="page"]{background:var(--gt-acc)!important;color:var(--gt-acc-ink)!important}
+
+/* Etiquetas e estados */
+html:not(#t):not(#t2) .gbr-intel-chip{background:transparent!important;border:1px solid var(--gt-line)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) .gbr-intel-chip.is-car,html:not(#t):not(#t2) .gbr-intel-chip.is-driver{border-color:var(--gt-acc)!important;color:var(--gt-acc)!important}
+html:not(#t):not(#t2) .telemetry-event-status{background:var(--gt-acc)!important;color:var(--gt-acc-ink)!important}
+
+/* ===== Escuro: linguagem de transmissão ===== */
+html:not([data-theme="light"]):not(#t):not(#t2) h1,html:not([data-theme="light"]):not(#t):not(#t2) h2,html:not([data-theme="light"]):not(#t):not(#t2) h3{text-transform:uppercase;letter-spacing:.01em;font-weight:800!important}
+html:not([data-theme="light"]):not(#t):not(#t2) .hero,html:not([data-theme="light"]):not(#t):not(#t2) .telemetry-event{border-top:3px solid var(--gt-acc)!important}
+html:not([data-theme="light"]):not(#t):not(#t2) .btn.primary{background:#FFFFFF!important;color:#050607!important;border-color:#FFFFFF!important;font-family:var(--gt-head)!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.04em}
+html:not([data-theme="light"]):not(#t):not(#t2) .eyebrow,html:not([data-theme="light"]):not(#t):not(#t2) .kicker,html:not([data-theme="light"]):not(#t):not(#t2) .telemetry-overline{font-family:var(--gt-head)!important;font-weight:700!important;letter-spacing:.1em!important}
+html:not([data-theme="light"]):not(#t):not(#t2) .gbr-intel-track-link{border-left:4px solid var(--gt-acc)!important}
+html:not([data-theme="light"]):not(#t):not(#t2) .mobile-nav a,html:not([data-theme="light"]):not(#t):not(#t2) .mobile-nav button{font-family:var(--gt-head)!important;font-weight:700!important;text-transform:uppercase;letter-spacing:.03em}
+
+/* ===== Claro: boletim ===== */
+html[data-theme="light"]:not(#t):not(#t2) h1,html[data-theme="light"]:not(#t):not(#t2) h2,html[data-theme="light"]:not(#t):not(#t2) h3{font-weight:700!important;letter-spacing:-.01em;text-transform:none}
+html[data-theme="light"]:not(#t):not(#t2) .btn.primary{background:#0F2328!important;color:#FFFFFF!important;border-color:#0F2328!important}
+html[data-theme="light"]:not(#t):not(#t2) .mobile-nav .active,html[data-theme="light"]:not(#t):not(#t2) .mobile-nav [aria-current="page"]{background:transparent!important;color:var(--gt-acc)!important;box-shadow:inset 0 3px 0 var(--gt-acc)!important}
+html[data-theme="light"]:not(#t):not(#t2) .stat strong,html[data-theme="light"]:not(#t):not(#t2) .stat b{font-family:'JetBrains Mono',ui-monospace,monospace!important}
+
+/* Etiqueta de país na análise de pista */
+html:not(#t):not(#t2) .track-flag{color:var(--gt-muted)!important;border-color:var(--gt-line)!important;background:var(--gt-s2)!important}
+
+/* Logo com texto escuro no tema claro (o original tem texto branco e some no fundo claro) */
+html[data-theme="light"]:not(#t):not(#t2) .brand-mark-image{content:url("assets/gbr-brand/logos/logo-horizontal-claro-transparente.svg")}
+
+/* Abas Biblioteca de pistas / Eventos de GP */
+html:not(#t):not(#t2) .gp-view-switch button{color:var(--gt-muted)!important;background:transparent!important;border-color:transparent!important}
+html:not(#t):not(#t2) .gp-view-switch button[aria-selected="true"]{background:var(--gt-acc)!important;color:var(--gt-acc-ink)!important;border-color:var(--gt-acc)!important}
+/* Textos dentro do Início herdam a tinta do tema */
+html:not(#t):not(#t2) #dashboard{--t-text:var(--gt-text);--t-surface:var(--gt-s1);--t-stroke:var(--gt-line)}
+html[data-theme="light"]:not(#t):not(#t2) #dashboard{--t-cyan:var(--gt-acc);--t-cyan-strong:var(--gt-acc)}
+html[data-theme="light"]:not(#t):not(#t2) .tracks-head h1 span,html[data-theme="light"]:not(#t):not(#t2) .tracks-head h1{-webkit-text-fill-color:currentColor}
+
+/* Destaque do Início mantém a foto; só a moldura segue o tema */
+html:not(#t):not(#t2) .hero{border:1px solid var(--gt-line)!important;border-radius:var(--gt-radius)!important;box-shadow:none!important}
+/* Aviso do login legível nos dois temas */
+html[data-theme="light"]:not(#t):not(#t2) .gbr-ux-login-helper span:not(.gbr-ux-login-dot){color:var(--gt-muted)!important}
+html[data-theme="light"]:not(#t):not(#t2) .gbr-ux-login-helper{background:var(--gt-s2)!important;border-color:var(--gt-line)!important}
+/* Item ativo do menu lateral (desktop) */
+html:not(#t):not(#t2) .rail .active,html:not(#t):not(#t2) .rail [aria-current="page"]{background:var(--gt-s2)!important;background-image:none!important;border-color:var(--gt-acc)!important;box-shadow:inset 3px 0 0 var(--gt-acc)!important}
+/* O destaque tem foto escura nos dois temas: texto e botões sempre claros sobre ela */
+html:not(#t):not(#t2) .hero h1,html:not(#t):not(#t2) .hero h2,html:not(#t):not(#t2) .hero p{color:#FFFFFF!important}
+html:not(#t):not(#t2) .hero h1 em,html:not(#t):not(#t2) .hero h1 i,html:not(#t):not(#t2) .hero h1 span{color:#3DE0D7!important;-webkit-text-fill-color:#3DE0D7}
+html:not(#t):not(#t2) .hero .btn.primary{background:#FFFFFF!important;color:#050607!important;border-color:#FFFFFF!important}
+html:not(#t):not(#t2) .hero .btn:not(.primary){background:rgba(5,6,7,.55)!important;color:#FFFFFF!important;border-color:rgba(255,255,255,.35)!important}
+html:not(#t):not(#t2) .hero .eyebrow,html:not(#t):not(#t2) .hero .kicker,html:not(#t):not(#t2) .hero small{color:#3DE0D7!important}
+
+/* ===== Correções da prévia 19/11 ===== */
+html:not(#t):not(#t2) .track-priority strong,
+html:not(#t):not(#t2) .gbr-boost-suggestion-line strong{color:var(--gt-text)!important}
+html:not(#t):not(#t2) .gbr-boost-suggestion-line{align-items:flex-start!important;gap:10px!important}
+html:not(#t):not(#t2) .gbr-boost-suggestion-line small{display:block!important;margin-top:2px;color:var(--gt-muted)!important;line-height:1.35}
+html:not(#t):not(#t2) .track-empty-strategy{background:var(--gt-s2)!important;border:1px solid var(--gt-line)!important;color:var(--gt-muted)!important}
+html:not(#t):not(#t2) .track-empty-strategy b{color:var(--gt-text)!important}
+html:not(#t):not(#t2) .mobile-more-panel{background:var(--gt-s1)!important;border-color:var(--gt-line)!important}
+html:not(#t):not(#t2) .mobile-more-panel>button{background:var(--gt-s2)!important;border-color:var(--gt-line)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) .mobile-more-panel>button :is(span,i,img,svg):first-child{background:var(--gt-bg)!important;border-color:var(--gt-line)!important;color:var(--gt-acc)!important}
+/* Nav ativo: barra superior + texto em destaque (sem bloco preenchido) */
+html:not(#t):not(#t2) .mobile-nav .active{background:transparent!important;color:var(--gt-acc)!important;box-shadow:inset 0 2px 0 var(--gt-acc)!important}
+html:not(#t):not(#t2) .mobile-nav .active::before{display:none!important}
+html:not(#t):not(#t2) .mobile-nav .active :is(span,small){color:var(--gt-acc)!important}
+html[data-theme="light"]:not(#t):not(#t2) .track-priority :is(small,em,.eyebrow){color:var(--gt-acc)!important}
+
+/* ===== Central de Eventos: verificador do patrocinador, histórico e foco por corrida (25/11) ===== */
+.gp-sponsor-checklist{list-style:none;margin:12px 0 6px;padding:0;display:grid;gap:8px}
+.gp-sponsor-check{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:10px;border:1px solid var(--gt-line,#262C30);background:var(--gt-s2,#14181B)}
+.gp-sponsor-check>span{flex:0 0 26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:800}
+.gp-sponsor-check.ok>span{background:var(--gt-acc,#00D2BE);color:var(--gt-bg,#050607)}
+.gp-sponsor-check.pending>span{background:transparent;border:2px solid #E0475B;color:#E0475B}
+.gp-sponsor-check b{display:block;color:var(--gt-text,#fff)}
+.gp-sponsor-check small{display:block;margin-top:2px;color:var(--gt-muted,#B7C0C5);line-height:1.35}
+.gp-event-history{grid-column:1/-1;margin-top:4px}
+.gp-event-history>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;padding:0 12px;border-radius:10px;border:1px dashed var(--gt-line,#262C30);color:var(--gt-muted,#B7C0C5);font-weight:600}
+.gp-event-history[open]>summary{margin-bottom:10px}
+.gp-event-history .gp-event-choice{opacity:.75}
+.gp-circuit .gp-circuit-focus{display:block;margin-top:3px;color:var(--gt-acc,#00D2BE)!important;font-weight:600}
+.gp-circuit.gp-circuit-wet{border-color:#3D8BFD!important;box-shadow:inset 3px 0 0 #3D8BFD}
+html[data-theme="light"] .gp-sponsor-check.pending>span{color:#B3261E;border-color:#B3261E}
+
+/* ===== Telas restantes no tema (25/11): Pit Wall, Montador, Garagem, Eventos ===== */
+.gbrpw-module{min-width:0;overflow-wrap:anywhere}
+.gbrpw-module table,.gbrpw-table{display:block;max-width:100%;overflow-x:auto}
+html:not(#t):not(#t2) :is(.gbrpw-module,.gbrpw-card,.gbrpw-result,.gbrpw-plan,.gp-featured-item,.gp-stat,.gbr-build-boosts>div,.garage-hint){background:var(--gt-s1)!important;border-color:var(--gt-line)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) :is(.gbrpw-module,.gbrpw-card) :is(h2,h3,h4,b,strong,label,summary){color:var(--gt-text)!important}
+html:not(#t):not(#t2) :is(.gbrpw-module,.gbrpw-card) :is(p,small,.gbrpw-sub,.gbrpw-muted,.gbrpw-note){color:var(--gt-muted)!important}
+html:not(#t):not(#t2) .gbrpw-metrics span{background:var(--gt-s2)!important;border-color:var(--gt-line)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) :is(.gbrpw-module,.gbrpw-card) :is(input,select,textarea){background:var(--gt-bg)!important;border-color:var(--gt-line)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) .gbr-build-boosts>div :is(small,span){color:var(--gt-muted)!important}
+html:not(#t):not(#t2) .gbr-build-boosts>div :is(b,strong){color:var(--gt-text)!important}
+html:not(#t):not(#t2) :is(.gp-stat strong,.gp-featured-item b){color:var(--gt-text)!important}
+html:not(#t):not(#t2) :is(.gp-stat small,.gp-featured-item small){color:var(--gt-muted)!important}
+html:not(#t):not(#t2) :is(.gp-featured-percentage,.gp-result-bonus,.gbr-box-chip,.fav-spot-count){background:transparent!important;border:1px solid var(--gt-acc)!important;color:var(--gt-acc)!important}
+/* Avisos: mesmo padrão nos dois temas — faixa lateral âmbar, texto legível */
+html:not(#t):not(#t2) :is(.warn,.gbr-incomplete,.gp-warning,.gbrpw-warning){background:var(--gt-s2)!important;border:1px solid var(--gt-line)!important;border-left:4px solid #F2A900!important;color:var(--gt-text)!important}
+html[data-theme="light"]:not(#t):not(#t2) :is(.warn,.gbr-incomplete,.gp-warning,.gbrpw-warning){background:#FFF7E0!important;border-color:#F0D48A!important;border-left-color:#B07800!important;color:#4A3500!important}
+html[data-theme="light"]:not(#t):not(#t2) :is(.gbr-row-edit){background:var(--gt-s2)!important;color:var(--gt-acc)!important;border:1px solid var(--gt-line)!important}
+html[data-theme="light"]:not(#t):not(#t2) :is(.gbr-row-remove){background:transparent!important;color:#B3261E!important;border:1px solid #E8C4C1!important}
+/* Botões de etapa do calendário */
+html:not(#t):not(#t2) .gp-stages button{background:var(--gt-s2)!important;border-color:var(--gt-line)!important;color:var(--gt-text)!important}
+html:not(#t):not(#t2) .gp-stages button:is(.active,.selected,[aria-pressed="true"]){background:var(--gt-acc)!important;border-color:var(--gt-acc)!important;color:var(--gt-bg)!important}
+html[data-theme="light"]:not(#t):not(#t2) .gp-stages button:is(.active,.selected,[aria-pressed="true"]){color:#fff!important}
+:is(.gbrpw-grid,.gbrpw-two,.gbrpw-profile-grid)>*{min-width:0}
+.gbrpw-scroll{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+html:not(#t):not(#t2) .gbr-build-sub b{color:var(--gt-text)!important}
+html:not(#t):not(#t2) .gbr-build-sub small{color:var(--gt-muted)!important}
+
+/* ===== Modo claro: ajustes finos após o gerador (26/11) ===== */
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gp-stages button:is(.active,.selected,[aria-pressed="true"]){background:var(--gt-acc)!important;border-color:var(--gt-acc)!important;color:#fff!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) :is(.gbrpw-eyebrow,.gbrpw-pill,.gbrpw-section-kicker,.gbr-thumb-placeholder){color:var(--gt-acc)!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gbrpw-pill{border-color:var(--gt-line)!important;background:var(--gt-s2)!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gbrpw-hero{background:var(--gt-s1)!important;border-color:var(--gt-line)!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) #dashboard .telemetry-team-number{filter:brightness(.55) saturate(1.4)}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gp-boost-recommendation{background:var(--gt-s1)!important;border-color:var(--gt-line)!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gp-boost-recommendation :is(b,strong){color:var(--gt-text)!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gp-boost-recommendation small{color:var(--gt-muted)!important}
+html[data-theme="light"]:not(#t):not(#t2):not(#t3) .gp-boost-placeholder{background:var(--gt-s2)!important;color:var(--gt-acc)!important}
+html:not(#t):not(#t2) :is(.content>footer.footer,.chest-map-header){color:var(--gt-muted)!important}
+.content>footer.footer{padding-inline:16px}
+html:not(#t):not(#t2) .gp-sponsor-check.pending>span{color:#FF6B7D;border-color:#FF6B7D}
+html[data-theme="light"]:not(#t):not(#t2) .gp-sponsor-check.pending>span{color:#B3261E!important;border-color:#B3261E!important}
+html:not(#t):not(#t2) #mobileNav #mobileMoreBtn.active{background:transparent!important;color:var(--gt-acc)!important;box-shadow:inset 0 2px 0 var(--gt-acc)!important}
+html:not(#t):not(#t2) #mobileNav #mobileMoreBtn.active :is(span,small){color:var(--gt-acc)!important}
+html:not(#t):not(#t2) .mobile-nav [aria-current="page"]{background:transparent!important;color:var(--gt-acc)!important;box-shadow:inset 0 2px 0 var(--gt-acc)!important}
+html:not(#t):not(#t2) .mobile-nav [aria-current="page"] :is(span,small){color:var(--gt-acc)!important}
+html:not(#t):not(#t2) .mobile-nav [aria-current="page"]::before{display:none!important}
+/* Banner de evento: véu sempre escuro sobre a arte, então o texto fica claro nos dois temas */
+html:not(#t):not(#t2):not(#t3) .gp-event-banner-body :is(h3,p){color:#fff!important}
+html:not(#t):not(#t2):not(#t3) .gp-event-banner-body>span:not(.gp-event-status){color:#5CF2E0!important}
+
+/* Garagem: resumo dos filtros (01/12) */
+.gbr-garage-filter-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:10px 0 4px}
+.gbr-garage-filter-summary #garageFilterCount{color:var(--gt-muted,#B7C0C5);font-weight:600}
+.gbr-garage-filter-summary .btn{min-height:40px}
+
+/* Duelos: referência de guia da comunidade (02/12) */
+.gbr-intel-guide{margin-top:14px;border:1px solid var(--gt-line,#262C30);border-radius:12px;background:var(--gt-s1,#0E1113);padding:0 14px}
+.gbr-intel-guide>summary{cursor:pointer;min-height:46px;display:flex;align-items:center;font-weight:700;color:var(--gt-text,#fff)}
+.gbr-intel-guide p{margin:6px 0;color:var(--gt-text,#fff);line-height:1.45}
+.gbr-intel-guide .muted{color:var(--gt-muted,#B7C0C5)}
+.gbr-intel-guide-tracks{list-style:none;padding:0;margin:10px 0 14px;display:grid;gap:10px}
+.gbr-intel-guide-tracks li{display:grid;gap:3px;padding:10px 12px;border-radius:10px;background:var(--gt-s2,#14181B);border:1px solid var(--gt-line,#262C30)}
+.gbr-intel-guide-tracks b{color:var(--gt-acc,#00D2BE)}
+.gbr-intel-guide-tracks span{color:var(--gt-text,#fff);font-size:.95em;line-height:1.4}
+.gbr-intel-guide-tracks em{font-style:normal;color:var(--gt-muted,#B7C0C5)}

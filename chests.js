@@ -40,7 +40,6 @@ function position(c){
   if(!wins && !c.offset && !c.calibrated)return 0;
   return loop(wins+c.offset-1)+1;
 }
-function distance(p,target){return loop(target-p)||TOTAL}
 function nextByType(p,kind){
   for(let steps=1;steps<=TOTAL;steps++){
     const dest=loop(p+steps-1)+1;
@@ -172,7 +171,7 @@ function undo(){
  c.series=last.before.series;c.totalWins=last.before.totalWins;c.gpWins=last.before.gpWins;c.offset=last.before.offset;c.calibrated=last.before.calibrated===true;
  window.F1Session?.scheduleSave?.();msg('');render();
 }
-function chestImage(kind,extra=''){return `<img class="chest-photo ${extra}" src="assets/chests/${kind}.png" width="76" height="76" alt="Baú ${TYPES[kind].short}" decoding="async">`}
+function chestImage(kind,extra=''){return `<img class="chest-photo ${extra}" src="assets/chests/${kind}.webp" width="76" height="76" alt="Baú ${TYPES[kind].short}" loading="lazy" decoding="async">`}
 function upcomingCards(p){
  const cards=[];
  for(let i=1;i<=5;i++){
@@ -215,18 +214,18 @@ function render(){
  $('chestGpWins').value=String(c.gpWins);
  $('chestPositionDisplay').textContent=p?p+' / 240':'— / 240';
  const duel=c.totalWins-c.gpWins;
- const platinum=nextByType(p,'platina'),legendary=nextByType(p,'lendario');
+ const platinum=nextByType(p,'platina'),legendary=nextByType(p,'lendario'),known=verified&&Boolean(p);
  const stat=(title,value,info='',kind='')=>`<div class="chest-stat${kind?' has-photo':''}">${kind?chestImage(kind,'chest-stat-photo'):''}<span>${title}</span><b>${value}</b>${info?`<small class="muted">${info}</small>`:''}</div>`;
  $('chestStats').innerHTML=[
    stat('Vitórias em duelos',duel.toLocaleString('pt-BR')),
    stat('Posição no ciclo',p||'—','de 240',p?TYPE_OF[p]:''),
-   stat('Próximo Platina',verified?platinum.in:'—',verified?'duelos restantes':'sequência não verificada','platina'),
-   stat('Próximo Lendário',verified?legendary.in:'—',verified?'duelos restantes':'sequência não verificada','lendario')
+   stat('Próximo Platina',known?platinum.in:'—',known?'duelos restantes':verified?'informe sua posição':'sequência não verificada','platina'),
+   stat('Próximo Lendário',known?legendary.in:'—',known?'duelos restantes':verified?'informe sua posição':'sequência não verificada','lendario')
  ].join('');
  $('chestSeriesNotice').textContent=verified
   ?'Sequência da série 12 conferida com a imagem enviada pela academia. Vitórias de GP não avançam os baús.'
   :'A sequência de 240 baús foi confirmada apenas para a série 12. Abaixo exibimos esse mapa como referência; previsões para a série selecionada estão suspensas até serem verificadas.';
- $('chestUpcoming').innerHTML=verified?upcomingCards(p):'<div class="warn">Aguardando validação da sequência de recompensas desta série. Seu progresso continua registrado normalmente.</div>';
+ $('chestUpcoming').innerHTML=verified&&!p?'<div class="warn">Informe a posição atual (ou use “Localizar minha posição”) para ver os próximos baús.</div>':verified?upcomingCards(p):'<div class="warn">Aguardando validação da sequência de recompensas desta série. Seu progresso continua registrado normalmente.</div>';
  $('chestSyncHint').textContent=document.getElementById('syncText')?.textContent?.includes('DEMONSTRAÇÃO')?'Demonstração local: sem sincronização.':'O progresso fica guardado junto à sua garagem particular na nuvem. Aguarde o status “Salvo na nuvem”.';
  renderMap(p);renderHistory(c);renderLocator(c);
 }

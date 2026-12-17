@@ -1,6 +1,6 @@
 /* GBR Racing Lab 5.5.11B — fiel ao mockup aprovado; sem mudar regras do jogo.
    Racing Sans One (Google Fonts/OFL 1.1) não é a fonte proprietária oficial da F1. */
-#dashboard{--t-cyan:#05dcd1;--t-cyan-strong:#00f1e3;--t-stroke:#244c5a;--t-text:#eef8ff;--t-surface:#071923;font-size:12px}
+#dashboard{--t-cyan:var(--gt-acc, #05dcd1);--t-cyan-strong:var(--gt-acc, #00f1e3);--t-stroke:var(--gt-line, #244c5a);--t-text:var(--gt-text, #eef8ff);--t-surface:var(--gt-s1, #071923);font-size:12px}
 #dashboard .telemetry-hero{border-radius:0;border:0;border-bottom:1px solid #184957;min-height:318px;padding:37px 32px;display:flex;align-items:center;background-color:#06131e;background-image:linear-gradient(90deg,#06121b 0%,rgba(6,18,27,.99) 14%,rgba(6,18,27,.89) 34%,rgba(6,18,27,.55) 46%,rgba(6,18,27,.01) 65%),url('assets/telemetry/hero-sidecar.webp');background-repeat:no-repeat;background-size:100% 100%,cover;background-position:center,right center;box-shadow:none}
 #dashboard .telemetry-hero:before{height:0}
 #dashboard .telemetry-hero .hero-copy{max-width:62%;min-width:380px}
@@ -51,9 +51,9 @@
 #dashboard .telemetry-team-card:before{content:'';height:3px;width:23px;position:absolute;left:0;top:0;background:var(--team-color,#00e8d8)}
 #dashboard .telemetry-team-head{position:relative;z-index:1;display:flex;align-items:baseline;gap:8px;line-height:1.2}
 #dashboard .telemetry-team-number{font:900 italic 22px/1 'Racing Sans One','Inter Display',Impact,sans-serif;color:var(--team-color,#00e8d8)}
-#dashboard .telemetry-team-name{font-size:10px;font-weight:900;letter-spacing:.15px;overflow:hidden;max-width:100%;text-overflow:ellipsis;white-space:nowrap}
+
 #dashboard .telemetry-team-car{height:45px;width:100%;object-fit:cover;object-position:center;mix-blend-mode:lighten;filter:saturate(1.13);border-radius:3px}
-#dashboard .telemetry-team-count{font-size:9px;color:#9cb8c4;position:relative;z-index:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
 
 #dashboard .telemetry-shortcut-card{justify-content:space-between}
 #dashboard .telemetry-shortcut-body{position:relative;z-index:1;display:flex;align-items:center;gap:10px;min-width:0;flex:1}
@@ -81,7 +81,7 @@
 /* Reduce excessive headline sizing throughout the rest of the site without changing layouts. */
 #favorites .fav-head h1,#event .tracks-head h1,.page-head h1{font-size:clamp(26px,3vw,38px)!important}
 .gp-panel h3,.gp-section-top h2,.section-heading h2{font-size:clamp(21px,2.2vw,28px)!important}
-.rail-brand strong{font-size:22px!important}.side-feature strong{font-size:22px!important}
+.rail-brand strong{font-size:22px!important}
 @media(max-width:1250px){
  #dashboard .telemetry-dashboard-panels{grid-template-columns:1.1fr .9fr}
  #dashboard .telemetry-activity{grid-column:1/-1;min-height:0}

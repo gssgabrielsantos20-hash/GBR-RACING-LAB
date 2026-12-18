@@ -50,7 +50,7 @@ body{background-color:var(--gbr-ink);background-image:radial-gradient(ellipse at
 .gbr-backup-copy{display:flex;align-items:center;gap:15px;min-width:0;flex:1}
 .gbr-box-chip{display:grid;place-items:center;text-align:center;line-height:1.25;width:60px;min-width:60px;height:52px;padding:5px;border:1px solid #275e5e;border-radius:9px;color:#35e3d2;background:#0e2e30;font-size:9px;font-weight:900;letter-spacing:.6px}
 .gbr-backup-copy h3{font-size:15px;margin:0 0 3px;line-height:1.1;color:#e7f5f4}
-.gbr-backup-copy p{font-size:11px;color:#9cb4b8;line-height:1.5;margin:0;max-width:510px}
+.gbr-backup-copy p{font-size:13px;color:#9cb4b8;line-height:1.5;margin:0;max-width:510px}
 .gbr-backup-actions{display:flex!important;flex-shrink:0;flex-wrap:wrap;gap:8px!important;margin:0!important}
 .gbr-backup-actions .btn{min-height:41px!important;font-size:11px!important;text-transform:none;white-space:nowrap;border-color:#386464;background:#142c31;color:#d5f9f5;display:inline-flex;align-items:center;gap:8px}
 .gbr-action-icon{font-size:18px;color:#30ebd8;line-height:1}
@@ -92,14 +92,14 @@ body{background-color:var(--gbr-ink);background-image:radial-gradient(ellipse at
  .gbr-backup-copy{gap:10px}
  .gbr-box-chip{width:52px;min-width:52px;height:50px}
  .gbr-backup-copy h3{font-size:14px}
- .gbr-backup-copy p{font-size:11px}
+ .gbr-backup-copy p{font-size:13px}
  .gbr-backup-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:8px!important}
  .gbr-backup-actions .btn{justify-content:center;min-width:0;white-space:normal;padding:10px 6px;font-size:11px!important;min-height:44px!important}
  .gbr-action-icon{font-size:16px}
  #garage>.panel>h2{font-size:26px}
  #garage .garage-hint{margin:12px 0;padding:10px}
  .mobile-nav{border-top:1px solid #326862;background:#111d25f8;box-shadow:0 -10px 30px #0008}
- .mobile-nav button small{font-size:10px!important}
+ .mobile-nav button small{font-size:11px!important}
  .mobile-nav button{min-height:57px;gap:2px;flex-basis:0}
  .mobile-more-panel{border-color:#347268;background:linear-gradient(150deg,#142b2e,#122027)}
  .mobile-more-panel>button{border-color:#2f5955}
@@ -109,8 +109,8 @@ body{background-color:var(--gbr-ink);background-image:radial-gradient(ellipse at
 }
 @media(max-width:390px){
  .content{padding-left:10px;padding-right:10px}
- .gbr-backup-copy p{font-size:10px}
- .mobile-nav button small{font-size:9px!important}
+ .gbr-backup-copy p{font-size:13px}
+ .mobile-nav button small{font-size:11px!important}
  .track-priority strong{font-size:20px}
 }
 @media(prefers-reduced-motion:reduce){.btn,.rail nav button{transition:none}}

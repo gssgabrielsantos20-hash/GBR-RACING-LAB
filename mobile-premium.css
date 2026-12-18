@@ -214,10 +214,11 @@ body.gbr-help-open{overflow:hidden}
 
 /* 19/11/2026 — legibilidade e toque no celular (ADR 0025): texto mínimo 11 px e alvos de 44 px. */
 @media(max-width:700px){
- .eyebrow,.kicker,.gbr-ux-eyebrow,.telemetry-overline,.telemetry-event-status,.telemetry-stat-detail,
- .telemetry-text-button,.telemetry-shortcut-caption,.auth-indicator,#dashGpTracks,#dashGpBoost,
- .btn.primary,.btn.outline,#dashboard small,.auth-card small,.gate small{font-size:11px!important;letter-spacing:.06em}
- #dashTeamName,#dashTeamText,.footer,#modeSignup,#forgotPassword,#demoBtn,.auth-card label,.gate label{font-size:12px!important}
+ .eyebrow,.kicker,.gbr-ux-eyebrow,.telemetry-overline,.telemetry-event-status,
+ .telemetry-text-button,.telemetry-shortcut-caption,.auth-indicator,
+ .btn.primary,.btn.outline,.auth-card small,.gate small{font-size:11px!important;letter-spacing:.06em}
+/* V5 18/12/2026: textos de apoio (detalhes do Painel) saíram do grupo de rótulos de 11 px; o piso deles (13 px) está em gbr-tema-2026.css. */
+ .footer,#modeSignup,#forgotPassword,#demoBtn,.auth-card label,.gate label{font-size:12px!important}
  .help-trigger{min-width:44px!important;min-height:44px!important}
  .telemetry-text-button,#dashGpDetails,#modeSignup,#forgotPassword,#demoBtn{min-height:44px;display:inline-flex;align-items:center}
  .gbr-ux-guide-toggle{min-height:44px}

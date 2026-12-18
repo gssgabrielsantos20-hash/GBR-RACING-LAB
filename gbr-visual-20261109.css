@@ -85,7 +85,7 @@ html[data-theme] #dashboard .telemetry-hero{
 }
 html[data-theme] #dashboard .telemetry-hero:before{content:'';height:3px!important;left:34px;top:auto;bottom:26px;width:82px!important;
   border-radius:2px;background:#34dad7!important;box-shadow:none!important;position:absolute;z-index:3}
-html[data-theme] #dashboard .telemetry-hero .eyebrow{color:#8cdfe2!important;font-size:10px!important;letter-spacing:2px!important}
+html[data-theme] #dashboard .telemetry-hero .eyebrow{color:#8cdfe2!important;font-size:11px!important;letter-spacing:2px!important}
 html[data-theme] #dashboard .telemetry-hero h1{
   color:#f7faff!important;font:650 clamp(39px,4.55vw,70px)/1.04 system-ui,-apple-system,'Segoe UI',sans-serif!important;
   text-transform:none!important;font-style:normal!important;letter-spacing:-.045em!important;
@@ -175,8 +175,8 @@ html[data-theme="light"] .gbr-audit-page :is(input,select,textarea){background:#
   html[data-theme] #dashboard .telemetry-hero:before{left:20px!important;bottom:17px!important;width:58px!important}
   html[data-theme] #dashboard .telemetry-hero .hero-copy{min-width:0!important;max-width:100%!important}
   html[data-theme] #dashboard .telemetry-hero h1{font-size:clamp(32px,8.8vw,49px)!important;line-height:1.07!important;margin:17px 0 13px!important}
-  html[data-theme] #dashboard .telemetry-hero p{font-size:12px!important;line-height:1.55!important;max-width:295px!important}
-  html[data-theme] #dashboard .telemetry-hero .eyebrow{font-size:9px!important;letter-spacing:1.2px!important}
+  html[data-theme] #dashboard .telemetry-hero p{font-size:13px!important;line-height:1.55!important;max-width:295px!important}
+  html[data-theme] #dashboard .telemetry-hero .eyebrow{font-size:11px!important;letter-spacing:1.2px!important}
   html[data-theme] #dashboard .telemetry-hero .hero-actions{margin-top:19px!important;gap:8px!important}
   html[data-theme] #dashboard .telemetry-hero .hero-actions .btn{min-height:44px!important;padding:11px 13px!important}
   html[data-theme="dark"] .mobile-nav{background:#0a1929f5!important;border-color:#314f65!important}

@@ -84,6 +84,16 @@ function ensureDriverSelectors(){
 }
 const r1=x=>Math.round(value(x)*10)/10;
 function rarity(r){return {Common:'Comum',Rare:'Raro',Epic:'Épico',Legendary:'Lendário',Special:'Edição especial'}[r]||r||'—'}
+// V3 17/12/2026 — destaque do setup: só lê os totais que o otimizador já calculou (s.setup.totals). Nenhum cálculo novo.
+const HERO_KEYS=[['speed','Velocidade'],['corner','Curvas'],['power','Potência'],['qualifying','Classificação']];
+function heroHTML(s){
+ const t=s?.setup?.totals;if(!t||!s.setup.chosen?.length)return '';
+ const vals=HERO_KEYS.map(([k,l])=>[k,l,Number(t[k])||0]);
+ const max=Math.max(...vals.map(v=>v[2]))||1;
+ const byFocus=vals.find(v=>v[0]===s.carFocus);
+ const main=byFocus||vals.slice().sort((a,b)=>b[2]-a[2])[0];
+ return `<div class="gbr-bld-hero"><div class="gbr-bld-score"><b>${main[2].toFixed(0)}</b><span>${esc(main[1])} total do carro<br>${byFocus?(s.track?'foco da pista':'foco do perfil'):'maior atributo'}</span></div><div class="gbr-bld-bars">${vals.map(([k,l,v])=>`<div class="gbr-bld-bar${k===main[0]?' is-main':''}"><span>${esc(l)}</span><i><em style="width:${Math.max(0,Math.min(100,v/max*100)).toFixed(1)}%"></em></i><b>${v.toFixed(0)}</b></div>`).join('')}</div><p class="gbr-bld-car"><b>Carro · ${s.setup.chosen.length} de ${s.setup.required.length} peças</b>${s.setup.chosen.map(p=>esc(p.name)).join(' · ')}</p></div>`;
+}
 function driverHTML(d,i){
  return `<div class="gbr-bld-driver"><span class="gbr-bld-number">${i+1}</span><div><small>PILOTO ${i+1}</small><strong>${d?esc(d.name):'Não selecionado'}</strong>${featuredBadge(d)}${levelBadge(d)}<span>${d?`${esc(rarity(d.rarity))}${d.editionLabel?' · '+esc(d.editionLabel):''} · Nv. ${value(d.level)} · Série ${value(d.series)}`:'Cadastre pilotos elegíveis em Minha garagem'}</span>${d?`<p>Ultrap. <b>${r1(d.overtaking)}</b> · Defesa <b>${r1(d.defending)}</b> · Classif. <b>${r1(d.qualifying)}</b> · Largada <b>${r1(d.raceStart)}</b> · Pneus <b>${r1(d.tyreUse)}</b></p>`:''}</div></div>`;
 }
@@ -136,6 +146,7 @@ function renderCurrent(){
  const insight=ctx.track?window.GBRRecommendations?.evidence?.(db(),{series:ctx.series,trackId:ctx.track.id,baseWeights:core.trackWeights(ctx.car)}):null;
  const isExperiment=$('gbrBuildRecommendationMode')?.value==='gbr'&&insight?.hasExperiment&&$('gbrFollowTrack')?.checked;
  host.innerHTML=`<div class="panel gbr-full-panel"><div class="gbr-build-head"><div><div class="kicker">SEU SETUP COMPLETO</div><h2>Carro + dupla de pilotos</h2><p class="muted mini">${s.track?`Pista: ${esc(s.track.name)}`:'Selecione um circuito para adaptar automaticamente o conjunto à pista.'} · Série ${s.series} · Foco: ${esc(core.TRACK_CAR[s.carFocus]||'Personalizado')} / ${esc(core.TRACK_DRIVER[s.driverFocus]||'piloto não definido')}</p>${insight?`<p class="gbr-bld-learning">${esc(isExperiment?'TESTE GBR • '+insight.message:insight.message)}</p>`:''}<p class="muted mini">${esc(ctx.source==='rotation'?'Focos da rotação vigente':ctx.source==='community'?'Focos da referência comunitária (não é rotação vigente)':'Focos indicativos ou manuais')} · ${esc(s.weather==='dry'?'Clima seco informado':s.weather==='wet'?'Chuva informada':s.weather==='variable'?'Clima variável informado':'Clima não informado; valide antes de planejar pneus')}</p></div><button id="gbrExportCurrent" class="btn primary" type="button">↓ EXPORTAR PNG</button></div>
+ ${heroHTML(s)}
  <div class="gbr-pilot-pair">${s.drivers.map(driverHTML).join('')}</div>
  <div class="gbr-build-sub"><b>Carro selecionado</b><span>${s.setup.chosen.length} de ${s.setup.required.length} posições preenchidas</span></div>
  ${optionSummary(s)}

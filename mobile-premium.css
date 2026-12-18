@@ -83,8 +83,8 @@ body.gbr-help-open{overflow:hidden}
  .mobile-nav button{flex:1;min-width:0;min-height:57px;display:flex;align-items:center;justify-content:center;gap:1px;padding:3px 1px 5px;transition:color .2s}
  .mobile-nav button .nav-icon{display:grid;place-items:center;font-size:22px;line-height:24px;height:25px}.mobile-nav button .nav-icon svg{display:block;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
  .mobile-nav button small{font-size:10px;line-height:1.2;font-weight:700;white-space:nowrap}
- .mobile-nav button.active{color:#0bedd8}
- .mobile-nav button.active .nav-icon{filter:drop-shadow(0 0 5px #00d2be6a)}
+ .mobile-nav button.active{color:var(--gt-acc)}
+ .mobile-nav button.active .nav-icon{filter:none}
  .mobile-more-backdrop{display:block;position:fixed;inset:0;background:#0009;z-index:43}
  .mobile-more-panel{display:grid;position:fixed;z-index:44;bottom:calc(65px + env(safe-area-inset-bottom));left:12px;right:12px;max-width:540px;margin:0 auto;padding:12px;gap:6px;border:1px solid #32665e;border-radius:14px;background:#121d23;box-shadow:0 17px 50px #000b}
  .more-title{display:flex;justify-content:space-between;align-items:center;margin:1px 2px 6px;color:#f3f6f8;font-size:14px}
@@ -248,3 +248,10 @@ body.gbr-help-open{overflow:hidden}
 .gbr-support-key .btn{min-height:42px}
 .gbr-support-feedback{min-height:1.4em;font-size:13px;color:#4fe4ac;margin:8px 0 4px}
 .gbr-support-actions{display:flex;justify-content:flex-end;margin-top:12px}
+/* V2 17/12/2026 — barra: Início, Montador, Pistas, Duelos, Mais. Ativo reforçado sem !important novo:
+   pílula atrás do ícone e rótulo em negrito (cor do ativo continua vindo de --gt-acc em gbr-tema-2026.css). */
+.mobile-nav button{min-height:max(44px,57px)}
+.mobile-nav button .nav-icon{width:44px;border-radius:999px}
+.mobile-nav button.active .nav-icon,.mobile-nav button[aria-current="page"] .nav-icon{background:color-mix(in srgb,var(--gt-acc) 18%,transparent)}
+.mobile-nav button.active small,.mobile-nav button[aria-current="page"] small{font-weight:800}
+html[data-theme="light"] .mobile-nav button.active .nav-icon,html[data-theme="light"] .mobile-nav button[aria-current="page"] .nav-icon{background:color-mix(in srgb,var(--gt-acc) 22%,transparent)}

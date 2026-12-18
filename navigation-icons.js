@@ -52,7 +52,9 @@
  }
  function currentTab(){return document.querySelector('.tab:not(.hide)')?.id||'dashboard'}
  function syncNavigation(next=currentTab()){
-  const secondary=['builder','garage','academy','notices','raceLearning'].includes(next);
+  // V2 17/12/2026: "Mais" ativo só quando a tela atual não está na barra inferior.
+  const direct=new Set(Array.from(document.querySelectorAll('#mobileNav button[data-tab]')).map(b=>b.dataset.tab));
+  const secondary=next!=='login'&&next!=='gp-events'&&!direct.has(next);
   const more=document.getElementById('mobileMoreBtn');
   if(more){ more.classList.toggle('active',secondary); if(secondary)more.setAttribute('aria-current','page');else more.removeAttribute('aria-current'); }
   document.querySelectorAll('#mobileNav button[data-tab]').forEach(button=>{

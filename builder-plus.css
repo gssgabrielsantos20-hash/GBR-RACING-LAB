@@ -21,3 +21,19 @@ body.gbr-png-open{overflow:hidden}
 html[data-theme="light"] .builder-advanced{border-color:#cadce3;background:#f7fbfc}
 /* F2 17/12/2026 — mobile (até 820 px): 1 coluna. Com 2 colunas, 55 de 116 nomes de piloto eram cortados a 390 px. */
 @media(max-width:820px){.gbr-build-fields{grid-template-columns:minmax(0,1fr)}}
+/* V3 17/12/2026 — setup em destaque. Só tokens --gt-*; sem hex e sem !important. */
+.gbr-bld-hero{display:grid;gap:12px;margin:12px 0;padding:16px;border:1px solid var(--gt-line);border-radius:16px;background:var(--gt-s1)}
+.gbr-bld-score{display:flex;align-items:center;gap:12px}
+.gbr-bld-score b{font:800 44px/48px 'Barlow Condensed',Oxanium,system-ui,sans-serif;color:var(--gt-acc);font-variant-numeric:tabular-nums}
+.gbr-bld-score span{font:700 11px/14px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gt-muted)}
+.gbr-bld-bars{display:grid;gap:8px}
+.gbr-bld-bar{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:8px;font:600 13px/18px Barlow,Inter,system-ui,sans-serif;color:var(--gt-text)}
+.gbr-bld-bar i{display:block;height:8px;border-radius:999px;background:var(--gt-s2);overflow:hidden}
+.gbr-bld-bar em{display:block;height:100%;border-radius:999px;background:var(--gt-acc)}
+.gbr-bld-bar:not(.is-main) em{opacity:.55}
+.gbr-bld-bar b{text-align:right;font-variant-numeric:tabular-nums}
+.gbr-pilot-pair .gbr-bld-driver strong{font-size:18px;line-height:24px}
+.gbr-bld-car{margin:0;padding-top:12px;border-top:1px solid var(--gt-line);font:500 13px/18px Barlow,Inter,system-ui,sans-serif;color:var(--gt-muted)}
+.gbr-bld-car b{display:block;margin-bottom:4px;font:700 11px/14px Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--gt-text)}
+@media(max-width:820px){.gbr-pilot-pair .gbr-bld-driver p{font-size:13px;line-height:18px;margin-top:4px}}
+

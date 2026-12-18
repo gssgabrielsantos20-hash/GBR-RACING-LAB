@@ -194,3 +194,23 @@ html:not(#t):not(#t2):not(#t3) .gp-event-banner-body>span:not(.gp-event-status){
 .tyre-badge--hard{background:var(--tyre-hard);color:var(--tyre-ink-dark);box-shadow:inset 0 0 0 1px var(--gt-line)}
 .tyre-badge--wet{background:var(--tyre-wet);color:var(--tyre-ink-light)}
 
+/* V5 18/12/2026 — legibilidade em Painel, Montador, Pistas e Garagem (+ barra inferior).
+   Pisos: rótulo 11 px · apoio 13 px · toque 44 px. Só tamanho e respiro; sem hex e sem !important novo.
+   Escopo por id para vencer regras de classe. .mini (race.css) foi de 11 para 13 px no próprio arquivo. */
+#mobileNav button small{font-size:11px;line-height:14px}
+#dashboard small{font-size:11px}
+#event .tracks-count span,#event .track-map-label,#builder .setup small{font-size:11px}
+:is(#dashboard,#builder,#event,#garage) :is(label,legend,.kicker,.eyebrow,.pill,.tag,.track-map-kicker,.track-recommend-tag,.track-flag,.gbr-boost-type,.gbr-box-chip,.gbr-opt-chip,.gbr-maxlevel-badge,.gbr-featured-badge,.gbr-thumb-placeholder,.gbr-ux-eyebrow,.telemetry-overline,.telemetry-event-status,#dashGpDetails,.track-tile-body small,.track-part small,.track-compare-score small,.track-priority small,.track-metric small,.gbr-bld-driver small,.gbr-part-chips small,.gbr-build-boosts b,.stat small){font-size:11px;line-height:14px}
+:is(#dashboard,#builder,#event,#garage) :is(.track-source-note,.gbr-build-sub span,.gbr-reco-summary,.gbr-reco-summary b,.telemetry-stat-detail,.gbr-ux-toggle-text,.track-tile-body b,.track-part span,.gbr-part-chips span,.gbr-part-chips b,.gbr-boost-top-text small,.telemetry-shortcut-copy strong,.telemetry-shortcut-copy small,.telemetry-activity-copy strong,.telemetry-activity-copy small,.track-compare-main small,.track-compare small,.track-source-links a,.gbr-bld-driver span:not(.gbr-bld-number):not(.gbr-featured-badge),.track-priority span,.hero-copy p,.gbr-build-title p,#dashGpDates,#dashGpTracks,#dashGpBoost,#dashTeamName,#dashTeamText,label.gbr-check-track,.gbr-reco-opt span,.gbr-reco-opt-note,.gbr-build-hint,summary small,.gbr-bld-learning,.gbr-bld-car,.track-driver-card small,#gbrBoostAIStatus,#event .track-drivers .warn,#event summary b,#garage .gbr-duplicate-summary,#garage .garage-hint p,#garage .garage-hint b,#garage .gbr-quick-bar small,#event .tracks-head p,#trackSubtitle,#event .gbr-boost-head p,#event .gbr-boost-card p,#event .gbr-boost-catalog > p,#event .gbr-boost-catalog > small,#event .gbr-boost-top > p,#event .gbr-boost-suggestion-line small,#event .gbr-reco-inline p,#event .gbr-reco-inline small,#event .gp-view-switch button,#dashboard .stat .telemetry-stat-detail,#dashboard .telemetry-shortcut-copy small,#dashboard .telemetry-activity-copy small,#dashboard .gbr-support-banner small,.gbr-inline-art b,.track-compare small,#event .gp-library p,#event .track-empty-strategy p,#event .gbr-boost-reco p,.gbr-row-edit,.gbr-row-remove,.btn,.gbr-boost-tab,.telemetry-text-button,#event .panel > p,#event .track-hero p,#garage .panel > p){font-size:13px;line-height:18px}
+#garage #garageTable td.garage-card-name b{font-size:15px;line-height:20px}
+:is(#dashboard,#builder,#event,#garage) .stats .stat b{font-size:15px}
+:is(#dashboard,#builder,#event,#garage) :is(button,.btn,select,summary,input:not([type=checkbox]):not([type=radio]):not([type=range])){min-height:44px}
+#garage #garageTable input[type=checkbox]{width:28px;height:28px;margin:8px}
+#builder #gbrFollowTrack{width:24px;height:24px}
+.gbrpw-metrics b{white-space:nowrap}
+#builder label.gbr-check-track,#builder .gbr-reco-opt{min-height:44px;display:flex;align-items:center;gap:8px}
+#garage #garageTable .gbr-own{display:flex;align-items:center;gap:8px;min-height:44px;margin:0;padding:0;cursor:pointer;font-size:13px;line-height:18px;text-transform:none;letter-spacing:0}
+#garage #garageTable .gbr-own input[type=checkbox]{margin:0}
+@media(min-width:701px){#garage #garageTable .gbr-own span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(max-width:700px){#garage #garageTable td[data-label="Possuo"]::after{content:none}}
+

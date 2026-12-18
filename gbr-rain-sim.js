@@ -10,6 +10,7 @@
    tempo de pit, desgaste por volta e probabilidade de chuva. Nada é salvo; sem rede. */
 (()=>{'use strict';
 const TYRE={soft:'Macio',medium:'Médio',hard:'Duro',wet:'Chuva',dry:'Seco (Macio/Médio/Duro)'};
+const badge=k=>({soft:1,medium:1,hard:1,wet:1})[k]?`<span class="tyre-badge tyre-badge--${k}" aria-hidden="true">${({soft:'S',medium:'M',hard:'H',wet:'W'})[k]}</span>`:'';
 const DRY=['soft','medium','hard'];
 const MAX_LAPS=100;
 const NOT_MODELED=Object.freeze([
@@ -119,8 +120,8 @@ function renderResult(){
  if(!r.valid){out.innerHTML=`<div class="gbrpw-warning" role="alert">${r.errors.map(e=>`<p>${esc(e)}</p>`).join('')}</div>`;return;}
  const team=teamPlan(r,lifeNum()),dp=team?.doublePit;
  const strip=`<div class="gbrrs-strip" role="img" aria-label="Condição por volta">${r.wetLaps.map((w,i)=>`<span class="gbrrs-lap ${w?'wet':'dry'}" title="Volta ${i+1}: ${w?'chuva':'seca'}">${i+1}</span>`).join('')}</div>`;
- const stints=r.stints.map(s=>`<li><b>${esc(TYRE[s.compound]||s.compound)}</b> · ${span(s.from,s.to)} · ${s.condition==='wet'?'chuva':'seco'}</li>`).join('');
- const stops=r.stops.length?r.stops.map(s=>`<li>Parar ao final da volta <b>${s.lap}</b> → ${esc(TYRE[s.compound]||s.compound)} <small>(${esc(s.reason)})</small></li>`).join(''):'<li>Sem paradas necessárias pelas condições informadas.</li>';
+ const stints=r.stints.map(s=>`<li>${badge(s.compound)}<b>${esc(TYRE[s.compound]||s.compound)}</b> · ${span(s.from,s.to)} · ${s.condition==='wet'?'chuva':'seco'}</li>`).join('');
+ const stops=r.stops.length?r.stops.map(s=>`<li>Parar ao final da volta <b>${s.lap}</b> → ${badge(s.compound)}${esc(TYRE[s.compound]||s.compound)} <small>(${esc(s.reason)})</small></li>`).join(''):'<li>Sem paradas necessárias pelas condições informadas.</li>';
  const alt=r.alternatives.map(a=>`<p class="gbrpw-muted">Voltas ${a.from}–${a.to}: ${esc(a.compounds.map(k=>TYRE[k]).join(', '))} dá o mesmo número de paradas; ritmo de cada composto não é modelado.</p>`).join('');
  let pit='';
  if(dp?.risk){pit=`<div class="gbrpw-warning gbrrs-pit"><b>Pit duplo:</b> ${esc(dp.message)}${dp.suggestion?'':'<br><small>Defasagem não sugerida: '+esc((dp.options.find(o=>o.status==='nao-avaliavel')?.reasons||['o modelo não consegue avaliar a troca com segurança.'])[0])+'</small>'}</div>`;}

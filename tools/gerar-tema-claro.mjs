@@ -14,7 +14,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SOURCES = ['race.css','mobile-premium.css','garage-plus.css','boosts-plus.css','builder-plus.css','favorites.css',
   'navigation-icons.css','f1-racing.css','events-gp.css','gbr-pit-wall.css','notices.css','gbr-intelligence.css',
   'telemetry-theme.css','dashboard-telemetry.css','ui-compact-5512.css','gbr-learning.css','gbr-recommendation.css',
-  'oxanium-theme.css','gbr-theme.css','gbr-rebrand.css','gbr-visual-20261109.css'];
+  'oxanium-theme.css','gbr-theme.css','gbr-rebrand.css','gbr-visual-20261109.css','gbr-optimizer.css'];
 // Seletores que devem continuar escuros: fotos/banners com texto claro por cima, botão principal, tela de login, splash.
 const KEEP_DARK = /chest-cell|chest-legend|hero|banner|cover|splash|access-gate|gate-|auth|btn\.primary|\.primary\b|primary-|brand-mark|logo|backdrop|toast|tooltip|data-theme|theme-light|::selection|scrollbar|mobile-nav|gp-event-choice|card-art|gbr-art|export|print|\.track-flag|placeholder-art|photo|thumb/i;
 const PREFIX = 'html[data-theme="light"]:not(#t):not(#t2)';

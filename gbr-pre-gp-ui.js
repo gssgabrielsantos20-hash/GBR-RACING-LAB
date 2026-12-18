@@ -5,6 +5,7 @@
 const $=id=>document.getElementById(id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const tyres=Object.freeze({soft:'Macio',medium:'Médio',hard:'Duro',wet:'Chuva'});
+const badge=k=>({soft:1,medium:1,hard:1,wet:1})[k]?'<span class="tyre-badge tyre-badge--'+k+'" aria-hidden="true">'+({soft:'S',medium:'M',hard:'H',wet:'W'})[k]+'</span>':'';
 function boostRecommendationsHTML(result){
  const catalog=window.GBRBoostCatalog;
  if(!catalog?.rank)return '<p>Catálogo de boosts indisponível; use as prioridades de efeito informadas.</p>';
@@ -24,7 +25,7 @@ function detailedPlan(result,plan){
  const carFocus=window.GBRCore?.TRACK_CAR?.[result.carFocus]||result.carFocus;
  const driverFocus=window.GBRCore?.TRACK_DRIVER?.[result.driverFocus]||result.driverFocus;
  const wrap=(items,ordered)=>'<'+(ordered?'ol':'ul')+'>'+items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</'+(ordered?'ol':'ul')+'>';
- const tyreHTML=plan.tyreOptions.length?plan.tyreOptions.map((o,i)=>'<p><b>'+(i===0?'Pneus':'Alternativa '+(i+1))+':</b> '+o.stints.map(x=>esc(tyres[x.compound]||x.compound)+' '+x.laps+'v').join(' → ')+' · '+o.stops+' parada(s)</p>').join(''):
+ const tyreHTML=plan.tyreOptions.length?plan.tyreOptions.map((o,i)=>'<p><b>'+(i===0?'Pneus':'Alternativa '+(i+1))+':</b> '+o.stints.map(x=>badge(x.compound)+esc(tyres[x.compound]||x.compound)+' '+x.laps+'v').join(' → ')+' · '+o.stops+' parada(s)</p>').join(''):
   '<p>Sem estratégia numérica individual calculada: confirme a durabilidade dos pneus no perfil desta pista/série. O calendário pode informar voltas e chuva, mas não desgaste de cada piloto.</p>';
  return '<section class="gp-race-plan gp-pre-gp-result" aria-label="Estratégia GBR individual">'+
   '<span class="kicker">ENGENHEIRO DE CORRIDA GBR</span>'+

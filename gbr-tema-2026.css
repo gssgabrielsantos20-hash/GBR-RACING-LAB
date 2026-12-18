@@ -186,3 +186,11 @@ html:not(#t):not(#t2):not(#t3) .gp-event-banner-body>span:not(.gp-event-status){
 .gbr-intel-guide-tracks b{color:var(--gt-acc,#00D2BE)}
 .gbr-intel-guide-tracks span{color:var(--gt-text,#fff);font-size:.95em;line-height:1.4}
 .gbr-intel-guide-tracks em{font-style:normal;color:var(--gt-muted,#B7C0C5)}
+/* V4 18/12/2026 — selos de pneu. Cores oficiais dos compostos, iguais nos dois temas. */
+:root{--tyre-soft:#E10600;--tyre-medium:#FFD12E;--tyre-hard:#F5F5F5;--tyre-wet:#0067AD;--tyre-ink-dark:#111111;--tyre-ink-light:#FFFFFF}
+.tyre-badge{display:inline-grid;place-items:center;flex:none;width:20px;height:20px;margin-right:6px;border-radius:999px;font:800 11px/1 Inter,system-ui,sans-serif;vertical-align:-4px;font-variant-numeric:tabular-nums}
+.tyre-badge--soft{background:var(--tyre-soft);color:var(--tyre-ink-light)}
+.tyre-badge--medium{background:var(--tyre-medium);color:var(--tyre-ink-dark)}
+.tyre-badge--hard{background:var(--tyre-hard);color:var(--tyre-ink-dark);box-shadow:inset 0 0 0 1px var(--gt-line)}
+.tyre-badge--wet{background:var(--tyre-wet);color:var(--tyre-ink-light)}
+

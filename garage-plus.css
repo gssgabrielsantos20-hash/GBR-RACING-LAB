@@ -55,3 +55,17 @@ body.gbr-sheet-open{overflow:hidden}
 .gbr-backup-preview .gbr-backup-warn{padding:9px 10px;border-radius:8px;background:#3b2f24;color:#f1c996;font-size:12px;line-height:1.5}
 .gbr-backup-preview label.gbr-backup-ack{display:flex;gap:9px;align-items:flex-start;font-size:13px;line-height:1.45}
 .gbr-backup-preview label.gbr-backup-ack input{width:22px;height:22px;flex:none}
+/* V4 18/12/2026 — cartão compacto no celular: mesmas células, inputs e data-field; só a grade muda.
+   Linha 1: Possuo + Excluir · Linha 2: carta · Linha 3: raridade, nível, série · Linha 4: os 5 atributos. */
+@media(max-width:700px){
+#garageTable tbody tr{grid-template-columns:repeat(30,minmax(0,1fr));gap:8px 6px}
+#garageTable td[data-label="Possuo"]{grid-column:span 20}
+#garageTable td.garage-card-actions{grid-column:span 10;order:-2;align-self:center}
+#garageTable td.garage-card-actions button{min-height:36px;padding:4px 10px}
+#garageTable td.garage-card-name{grid-column:1/-1}
+#garageTable td[data-label="Raridade"],#garageTable td:nth-child(4),#garageTable td:nth-child(5){grid-column:span 10}
+#garageTable td:nth-child(n+6):not(.garage-card-actions){grid-column:span 6}
+#garageTable td:nth-child(n+6):not(.garage-card-actions) input{padding-left:6px;padding-right:4px}
+#garageTable .gbr-row-edit{display:inline-flex;align-items:center;margin-top:6px;min-height:36px}
+}
+

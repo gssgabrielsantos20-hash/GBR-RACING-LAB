@@ -74,7 +74,13 @@ assert.equal(sf.sponsor.contendor.stageChecks.final[0].rarity,'Rare');assert.equ
 assert.equal(ny.eventBoost,'Firework');assert.equal(ny.partBoosts.join(','),'Flex XXL,Leading Edge,Flow 2K');
 assert.equal(ny.sponsor.campeao.stageChecks.final.map(c=>(c.key||c.name)+c.minLevel).join(','),'norris2,Flex XXL2');
 assert.equal(ny.sponsor.junior.final,'+2 troféus');
-for(const e of [sf,ny])assert(!e.stageRounds,'Ordem/voltas/clima não divulgados: não inventar');
+// 21/12/2026: Santa's Forge recebe ordem, voltas e clima das capturas; o Ano-Novo segue sem dados.
+assert.equal(sf.stageRounds.qualifying.map(r=>r.track+':'+r.laps).join(','),'barcelona:10,baku:7,silverstone:8,melbourne:9');
+assert.equal(sf.stageRounds.opening.map(r=>r.track+':'+r.laps).join(','),'barcelona:10,spielberg:10,baku:7,singapore:6,silverstone:8,mexico:9,melbourne:9,barcelona:10');
+assert.equal(sf.stageRounds.opening.find(r=>r.track==='silverstone').rain,100);assert.equal(sf.stageRounds.opening.filter(r=>r.rain!==0).length,1);
+assert.equal(JSON.stringify(sf.stageRounds.final),JSON.stringify(sf.stageRounds.opening));
+assert.equal(new Set(sf.stageRounds.opening.map(r=>r.track)).size,sf.tracks.length);
+assert(!ny.stageRounds,'Ano-Novo sem ordem/voltas/clima divulgados: não inventar');
 assert.equal(dateRangeLabel(get('new-years-event-2027')),'30/12/2026 — 03/01/2027');
 assert(dateRangeLabel(get('abu-dhabi-grand-prix-2026')).endsWith('de 2026'));
 console.log('PASS: calendário anunciado de dez/2026–jan/2027 sem dados inventados.');

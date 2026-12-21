@@ -52,8 +52,8 @@ const du=EVENTS.find(e=>e.id==='the-duelists-2-2026');
 assert.equal(du.stageRounds.qualifying.map(r=>r.track).join(','),'spa,miami,hungaroring,abu-dhabi');
 assert.equal(du.stageRounds.opening.length,8);
 
-// 3. Fonte: só a Final usa a marcação, exatamente nos 7 eventos verificados.
-assert.equal((raw.match(/^\s*final:'same-as-opening',?\s*\/\/ mesma pista/gm)||[]).length,7,'7 Finais declaradas como iguais à Abertura');
+// 3. Fonte: só a Final usa a marcação, exatamente nos 8 eventos verificados (Santa's Forge incluído em 21/12/2026).
+assert.equal((raw.match(/^\s*final:'same-as-opening',?\s*\/\/ mesma pista/gm)||[]).length,8,'8 Finais declaradas como iguais à Abertura');
 assert(!/(qualifying|opening):'same-as-opening'/.test(raw),'marcação nunca usada na Classificatória/Abertura');
 
 // 4. Semântica do resolvedor para cadastros futuros.

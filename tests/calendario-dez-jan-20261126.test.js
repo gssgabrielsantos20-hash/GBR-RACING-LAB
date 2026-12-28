@@ -80,7 +80,11 @@ assert.equal(sf.stageRounds.opening.map(r=>r.track+':'+r.laps).join(','),'barcel
 assert.equal(sf.stageRounds.opening.find(r=>r.track==='silverstone').rain,100);assert.equal(sf.stageRounds.opening.filter(r=>r.rain!==0).length,1);
 assert.equal(JSON.stringify(sf.stageRounds.final),JSON.stringify(sf.stageRounds.opening));
 assert.equal(new Set(sf.stageRounds.opening.map(r=>r.track)).size,sf.tracks.length);
-assert(!ny.stageRounds,'Ano-Novo sem ordem/voltas/clima divulgados: não inventar');
+// 28/12/2026: Ano-Novo recebe ordem, voltas e clima das capturas.
+assert.equal(ny.stageRounds.qualifying.map(r=>r.track+':'+r.laps).join(','),'sao-paulo:9,miami:6,hungaroring:9,abu-dhabi:8');
+assert.equal(ny.stageRounds.opening.map(r=>r.track+':'+r.laps).join(','),'sao-paulo:9,spa:6,miami:6,madrid:5,hungaroring:9,las-vegas:6,abu-dhabi:8,sao-paulo:9');
+assert.equal(ny.stageRounds.opening.filter(r=>r.rain!==0).map(r=>r.track).join(','),'hungaroring');
+assert.equal(JSON.stringify(ny.stageRounds.final),JSON.stringify(ny.stageRounds.opening));
 assert.equal(dateRangeLabel(get('new-years-event-2027')),'30/12/2026 — 03/01/2027');
 assert(dateRangeLabel(get('abu-dhabi-grand-prix-2026')).endsWith('de 2026'));
 console.log('PASS: calendário anunciado de dez/2026–jan/2027 sem dados inventados.');

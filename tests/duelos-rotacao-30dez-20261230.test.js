@@ -1,0 +1,22 @@
+// Rotação 30/12/2026–12/01/2027: dados das capturas do jogo enviadas em 30/12/2026; clima nulo.
+const fs=require('fs'),vm=require('vm'),assert=require('assert'),path=require('path');
+const src=fs.readFileSync(path.join(__dirname,'..','gbr-intelligence.js'),'utf8');
+const win={};const ctx={window:win,document:{getElementById:()=>null,querySelector:()=>null,querySelectorAll:()=>[],addEventListener(){},readyState:'complete'},console,setTimeout,clearTimeout};
+vm.createContext(ctx);vm.runInContext(src,ctx);
+const I=win.GBRIntelligence;assert(I,'GBRIntelligence exportado');
+const p=I.rotationAt('2026-12-30');assert(p&&p.start==='2026-12-30'&&p.end==='2027-01-12','período 30/12–12/01 ativo');
+assert.strictEqual(I.rotationAt('2027-01-12').start,'2026-12-30','12/01 ainda na rotação');
+assert.strictEqual(I.rotationAt('2027-01-13'),null,'após 12/01 sem rotação cadastrada');
+const ids=s=>p.rotations[s].rotation.map(r=>r.id).join(',');
+assert.strictEqual(ids(10),'montreal,melbourne,spielberg,singapore');
+assert.strictEqual(ids(11),'shanghai,monza,monaco,zandvoort');
+assert.strictEqual(ids(12),'monza,jeddah,singapore,abu-dhabi,lusail');
+const laps=s=>p.rotations[s].rotation.map(r=>r.laps).join(',');
+assert.strictEqual(laps(10),'8,9,7,6');assert.strictEqual(laps(11),'7,6,5,8');assert.strictEqual(laps(12),'6,4,6,8,5');
+for(const s of [10,11,12])for(const r of p.rotations[s].rotation)assert.strictEqual(r.weather,null,'clima nulo');
+for(const r of p.rotations[10].rotation)assert.strictEqual(r.driver,'raceStart','S10 foco do piloto: início de corrida');
+for(const r of p.rotations[11].rotation)assert.strictEqual(r.driver,'defending','S11 foco do piloto: defesa');
+for(const r of p.rotations[12].rotation)assert.strictEqual(r.car,'speed','S12 foco do carro: velocidade');
+assert.deepStrictEqual([...I.priorityFor(11,'monaco','2026-12-30')],['defending','corner']);
+const ps=[...I.periods].sort((a,b)=>a.start<b.start?-1:1);for(let i=1;i<ps.length;i++)assert(ps[i].start>ps[i-1].end,'períodos sem sobreposição');
+console.log('ok duelos-rotacao-30dez');

@@ -110,10 +110,41 @@ const DEC2_SERIES_ROTATIONS={
    {id:'sakhir',name:'Sakhir',driver:'tyreUse',car:'power',weather:null,laps:8}
   ]}
 };
+// Rotação 30/12/2026–12/01/2027 — capturas do jogo enviadas em 30/12/2026 (contador 13d 23h às 06:39). Clima não aparece nas capturas: nulo.
+const DEC3_ROTATION_START='2026-12-30';
+const DEC3_ROTATION_END='2027-01-12';
+const DEC3_SERIES_ROTATIONS={
+ 10:{guide:'',updated:'2026-12-30',checked:'30/12/2026',label:'Duelos — Série 10',
+  notice:'Grand Slam de Bronze · rotação de 30/12/2026 a 12/01/2027 conforme capturas do jogo. Foco do piloto: Início de corrida. Clima não informado.',
+  rotation:[
+   {id:'montreal',name:'Montreal',driver:'raceStart',car:'power',weather:null,laps:8},
+   {id:'melbourne',name:'Melbourne',driver:'raceStart',car:'corner',weather:null,laps:9},
+   {id:'spielberg',name:'Spielberg',driver:'raceStart',car:'corner',weather:null,laps:7},
+   {id:'singapore',name:'Singapura',driver:'raceStart',car:'speed',weather:null,laps:6}
+  ]},
+ 11:{guide:'',updated:'2026-12-30',checked:'30/12/2026',label:'Duelos — Série 11',
+  notice:'Grand Slam de Prata · rotação de 30/12/2026 a 12/01/2027 conforme capturas do jogo. Foco do piloto: Defesa. Clima não informado.',
+  rotation:[
+   {id:'shanghai',name:'Shanghai',driver:'defending',car:'power',weather:null,laps:7},
+   {id:'monza',name:'Monza',driver:'defending',car:'speed',weather:null,laps:6},
+   {id:'monaco',name:'Mônaco',driver:'defending',car:'corner',weather:null,laps:5},
+   {id:'zandvoort',name:'Zandvoort',driver:'defending',car:'corner',weather:null,laps:8}
+  ]},
+ 12:{guide:'',updated:'2026-12-30',checked:'30/12/2026',label:'Duelos — Série 12',
+  notice:'Grand Slam de Ouro · rotação de 30/12/2026 a 12/01/2027 conforme capturas do jogo. Foco do carro: Velocidade. Clima não informado.',
+  rotation:[
+   {id:'monza',name:'Monza',driver:'defending',car:'speed',weather:null,laps:6},
+   {id:'jeddah',name:'Jeddah',driver:'defending',car:'speed',weather:null,laps:4},
+   {id:'singapore',name:'Singapura',driver:'raceStart',car:'speed',weather:null,laps:6},
+   {id:'abu-dhabi',name:'Abu Dhabi',driver:'overtaking',car:'speed',weather:null,laps:8},
+   {id:'lusail',name:'Lusail',driver:'raceStart',car:'speed',weather:null,laps:5}
+  ]}
+};
 const ROTATION_PERIODS=Object.freeze([
  {start:ROTATION_START,end:ROTATION_END,rotations:SERIES_ROTATIONS,phase:'vigente',origin:'game',source:'Capturas do F1 Clash enviadas em 18/11/2026; pista, voltas e atributos visíveis'},
  {start:DEC_ROTATION_START,end:DEC_ROTATION_END,rotations:DEC_SERIES_ROTATIONS,phase:'vigente',origin:'community',source:'Guia em vídeo da comunidade (02/12/2026) e anúncio oficial da Hutch; voltas incertas marcadas, ausentes nulas; clima não informado'},
- {start:DEC2_ROTATION_START,end:DEC2_ROTATION_END,rotations:DEC2_SERIES_ROTATIONS,phase:'vigente',origin:'game',source:'Capturas do F1 Clash enviadas em 16/12/2026; pista, voltas e atributos visíveis '}
+ {start:DEC2_ROTATION_START,end:DEC2_ROTATION_END,rotations:DEC2_SERIES_ROTATIONS,phase:'vigente',origin:'game',source:'Capturas do F1 Clash enviadas em 16/12/2026; pista, voltas e atributos visíveis '},
+ {start:DEC3_ROTATION_START,end:DEC3_ROTATION_END,rotations:DEC3_SERIES_ROTATIONS,phase:'vigente',origin:'game',source:'Capturas do F1 Clash enviadas em 30/12/2026; pista, voltas e atributos visíveis'}
 ]);
 const STAT_DRIVER=Object.freeze({defending:'Defesa',raceStart:'Largada',tyreUse:'Gerenciamento de pneus',overtaking:'Ultrapassagem'});
 const STAT_CAR=Object.freeze({power:'Unidade de potência',speed:'Velocidade',corner:'Curvas'});
@@ -226,6 +257,6 @@ function mount(){const duel=$('duel'),garageEl=$('garage');if(!duel||!garageEl)r
  window.F1Tracks?.render?.();
 }
 function refresh(){const s=Number($('duelSeries')?.value||12),r=$('gbrDuelRotationBody');syncDuelTrackOptions(s);if(r)r.innerHTML=rotationHTML(s);window.GBRFavorites?.renderGarageSpotlight?.('gbrGarageFavoritesBody')}
-window.GBRIntelligence=Object.freeze({refresh,rotations:SERIES_ROTATIONS,decemberRotations:DEC_SERIES_ROTATIONS,lateDecemberRotations:DEC2_SERIES_ROTATIONS,periods:ROTATION_PERIODS,rotationAt,rotationEntry,duelContext,priorityFor,listNewSeries,rotationPeriodStatus,source:'Períodos de rotação cadastrados em ROTATION_PERIODS',updated:DEC2_SERIES_ROTATIONS[12].updated});
+window.GBRIntelligence=Object.freeze({refresh,rotations:SERIES_ROTATIONS,decemberRotations:DEC_SERIES_ROTATIONS,lateDecemberRotations:DEC2_SERIES_ROTATIONS,thirtyDecemberRotations:DEC3_SERIES_ROTATIONS,periods:ROTATION_PERIODS,rotationAt,rotationEntry,duelContext,priorityFor,listNewSeries,rotationPeriodStatus,source:'Períodos de rotação cadastrados em ROTATION_PERIODS',updated:DEC3_SERIES_ROTATIONS[12].updated});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
 })();
